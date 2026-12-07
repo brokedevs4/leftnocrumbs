@@ -1,0 +1,923 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Business Dashboard — LEFT NO CRUMBS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C2410C',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#832600',
+        'primary-bright': '#F97316',
+        'on-primary-bright': '#262626',
+        'primary-soft': '#FFEDE8',
+        'on-primary-soft': '#5D1800',
+        'sunny-yellow': '#FACC15',
+        'on-sunny-yellow': '#262626',
+        'yellow-soft': '#FFF0CA',
+        'on-yellow-soft': '#3C2F00',
+        'warm-cream': '#FFF7ED',
+        'on-warm-cream': '#262626',
+        'surface': '#FFFFFF',
+        'on-surface': '#262626',
+        'surface-muted': '#F3F0EF',
+        'on-surface-muted': '#6D6D6D',
+        'charcoal': '#262626',
+        'on-charcoal': '#FFFFFF',
+        'charcoal-muted': '#ADABAA',
+        'outline': '#E4E2E1',
+        'outline-warm': '#E9E1D8',
+        'success': '#16A34A',
+        'on-success': '#002109',
+        'success-soft': '#C5FFC8',
+        'on-success-soft': '#005320',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-soft': '#FFEDEA',
+        'on-error-soft': '#690005',
+        'warning': '#D97706',
+        'on-warning': '#262626',
+        'warning-soft': '#FEF3C7',
+        'on-warning-soft': '#78350F',
+        'info': '#2563EB',
+        'on-info': '#FFFFFF',
+        'info-soft': '#EFF6FF',
+        'on-info-soft': '#1E40AF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        'section': '80px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '800' }],
+        'headline-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-surface-muted text-on-surface font-body antialiased selection:bg-primary-soft selection:text-on-primary-soft" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- MOBILE / TABLET SIDEBAR BACKDROP -->
+  <div id="sidebar-backdrop" onclick="closeSidebar()" class="hidden fixed inset-0 z-40 bg-charcoal/50 lg:hidden"></div>
+
+  <!-- FIXED LEFT SIDEBAR (250px Desktop) -->
+  <aside id="dashboard-sidebar" aria-label="Business portal navigation" class="fixed inset-y-0 left-0 z-50 w-[250px] bg-surface border-r border-outline flex flex-col justify-between transform -translate-x-full lg:translate-x-0 transition-transform duration-surface-enter ease-surface-enter">
+    <!-- Top: Brand Logo + Navigation -->
+    <div class="flex flex-col gap-md p-md overflow-y-auto">
+      <div class="flex items-center justify-between gap-sm pb-sm border-b border-outline">
+        <a href="../landing/LeftNoCrumbsLanding.html" class="inline-flex items-center gap-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm">
+          <span class="w-9 h-9 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <i data-lucide="croissant" class="w-5 h-5" aria-hidden="true"></i>
+          </span>
+          <span class="flex flex-col">
+            <span data-design-text-token="label-lg" class="font-headline text-label-lg text-on-surface tracking-tight leading-none">LEFT NO CRUMBS</span>
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-primary mt-0.5">BUSINESS PORTAL</span>
+          </span>
+        </a>
+        <button type="button" onclick="closeSidebar()" aria-label="Close sidebar" class="lg:hidden p-1.5 rounded-sm text-on-surface-muted hover:bg-warm-cream">
+          <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <nav class="flex flex-col gap-xs">
+        <a href="#dashboard" class="flex items-center gap-sm px-3 py-2.5 rounded-md bg-primary-soft text-primary font-body text-label-lg">
+          <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span>Dashboard</span>
+        </a>
+        <a href="#listings" class="flex items-center gap-sm px-3 py-2.5 rounded-md text-on-surface hover:bg-warm-cream font-body text-label-lg transition-colors">
+          <i data-lucide="utensils" class="w-4 h-4 text-on-surface-muted shrink-0" aria-hidden="true"></i>
+          <span>My Food Listings</span>
+        </a>
+        <a href="#add-food" onclick="openAddListingModal(); return false;" class="flex items-center gap-sm px-3 py-2.5 rounded-md text-on-surface hover:bg-warm-cream font-body text-label-lg transition-colors">
+          <i data-lucide="plus-circle" class="w-4 h-4 text-on-surface-muted shrink-0" aria-hidden="true"></i>
+          <span>Add Leftover Food</span>
+        </a>
+        <a href="#orders" class="flex items-center gap-sm px-3 py-2.5 rounded-md text-on-surface hover:bg-warm-cream font-body text-label-lg transition-colors">
+          <i data-lucide="shopping-bag" class="w-4 h-4 text-on-surface-muted shrink-0" aria-hidden="true"></i>
+          <span>Orders</span>
+        </a>
+        <a href="#listings" class="flex items-center gap-sm px-3 py-2.5 rounded-md text-on-surface hover:bg-warm-cream font-body text-label-lg transition-colors">
+          <i data-lucide="boxes" class="w-4 h-4 text-on-surface-muted shrink-0" aria-hidden="true"></i>
+          <span>Inventory</span>
+        </a>
+        <a href="#performance" class="flex items-center gap-sm px-3 py-2.5 rounded-md text-on-surface hover:bg-warm-cream font-body text-label-lg transition-colors">
+          <i data-lucide="bar-chart-3" class="w-4 h-4 text-on-surface-muted shrink-0" aria-hidden="true"></i>
+          <span>Analytics</span>
+        </a>
+        <a href="#profile" class="flex items-center gap-sm px-3 py-2.5 rounded-md text-on-surface hover:bg-warm-cream font-body text-label-lg transition-colors">
+          <i data-lucide="store" class="w-4 h-4 text-on-surface-muted shrink-0" aria-hidden="true"></i>
+          <span>Business Profile</span>
+        </a>
+        <a href="#settings" class="flex items-center gap-sm px-3 py-2.5 rounded-md text-on-surface hover:bg-warm-cream font-body text-label-lg transition-colors">
+          <i data-lucide="settings" class="w-4 h-4 text-on-surface-muted shrink-0" aria-hidden="true"></i>
+          <span>Settings</span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- Bottom: Help, Logout & Business Profile Mini-Card -->
+    <div class="p-md border-t border-outline flex flex-col gap-sm bg-surface">
+      <div class="flex flex-col gap-xs">
+        <a href="#help" class="flex items-center gap-sm px-3 py-2 rounded-md text-on-surface-muted hover:bg-warm-cream hover:text-on-surface font-body text-body-sm transition-colors">
+          <i data-lucide="help-circle" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span>Help &amp; Support</span>
+        </a>
+        <a href="../business-login/BusinessLogin.html" class="flex items-center gap-sm px-3 py-2 rounded-md text-error hover:bg-error-soft font-body text-body-sm transition-colors">
+          <i data-lucide="log-out" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span>Logout</span>
+        </a>
+      </div>
+
+      <div class="p-sm rounded-md bg-warm-cream border border-outline-warm flex items-center gap-sm">
+        <span class="w-9 h-9 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0">
+          <i data-lucide="store" class="w-4 h-4" aria-hidden="true"></i>
+        </span>
+        <div class="min-w-0 flex-1">
+          <p class="font-headline text-label-md text-on-surface truncate">Sweet Crumbs Bakery</p>
+          <p class="font-body text-label-sm text-on-surface-muted truncate">Bakery • Gulberg III</p>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT SHELL -->
+  <div class="lg:pl-[250px] min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- TOP HEADER -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline px-md md:px-lg lg:px-xl py-md">
+      <div class="max-w-[1200px] mx-auto flex flex-wrap items-center justify-between gap-md">
+        <!-- Left: Mobile Toggle + Heading + Greeting -->
+        <div class="flex items-center gap-sm">
+          <button type="button" onclick="openSidebar()" aria-label="Open navigation menu" class="lg:hidden w-10 h-10 rounded-md border border-outline flex items-center justify-center hover:bg-warm-cream shrink-0">
+            <i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i>
+          </button>
+          <div>
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface leading-tight">Dashboard</h1>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Welcome back! Here&#39;s what&#39;s happening with your shop today.</p>
+          </div>
+        </div>
+
+        <!-- Right: Live Status, Date, Shop Active, Notifications, Profile -->
+        <div class="flex flex-wrap items-center gap-sm">
+          <!-- Live Updates Indicator -->
+          <span id="live-status-pill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-soft text-on-success-soft font-body text-label-sm">
+            <span class="w-2 h-2 rounded-full bg-success"></span>
+            <span>Live updates</span>
+          </span>
+
+          <!-- Shop Active Badge -->
+          <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-soft text-primary font-body text-label-sm">
+            <i data-lucide="check-circle-2" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
+            <span>Shop Active</span>
+          </span>
+
+          <!-- Current Date -->
+          <span class="hidden xl:inline-flex items-center gap-1.5 font-body text-body-sm text-on-surface-muted px-2">
+            <i data-lucide="calendar" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span>Mon, Dec 7, 2026</span>
+          </span>
+
+          <!-- Notification Bell + Dropdown -->
+          <div class="relative">
+            <button id="notif-bell-btn" type="button" onclick="toggleNotifDropdown()" aria-label="Open notifications" aria-expanded="false" class="relative w-10 h-10 rounded-md border border-outline bg-surface hover:bg-warm-cream flex items-center justify-center transition-colors">
+              <i data-lucide="bell" class="w-4 h-4 text-on-surface" aria-hidden="true"></i>
+              <span id="notif-badge" class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-primary text-on-primary font-body text-label-sm flex items-center justify-center tabular-nums">3</span>
+            </button>
+
+            <!-- Notification Dropdown Panel -->
+            <div id="notif-dropdown" class="hidden absolute right-0 mt-2 w-80 sm:w-96 bg-surface rounded-lg border border-outline shadow-lg z-50 overflow-hidden">
+              <div class="p-md border-b border-outline flex items-center justify-between">
+                <span class="font-headline text-title-md text-on-surface">Notifications</span>
+                <button type="button" onclick="markAllRead()" class="font-body text-label-md text-primary hover:underline">Mark all as read</button>
+              </div>
+              <div id="notif-list" class="divide-y divide-outline max-h-80 overflow-y-auto">
+                <div class="p-md bg-primary-soft/30 flex items-start gap-sm">
+                  <span class="w-2 h-2 rounded-full bg-info mt-2 shrink-0"></span>
+                  <div class="flex-1 min-w-0">
+                    <p class="font-body text-body-sm text-on-surface font-medium">New order #LNC1024 received</p>
+                    <p class="font-body text-label-sm text-on-surface-muted">Ahmed Khan ordered Chicken Patties x2 • Just now</p>
+                  </div>
+                </div>
+                <div class="p-md bg-primary-soft/30 flex items-start gap-sm">
+                  <span class="w-2 h-2 rounded-full bg-warning mt-2 shrink-0"></span>
+                  <div class="flex-1 min-w-0">
+                    <p class="font-body text-body-sm text-on-surface font-medium">Low stock: Butter Croissants</p>
+                    <p class="font-body text-label-sm text-on-surface-muted">Only 3 portions remaining • 12m ago</p>
+                  </div>
+                </div>
+                <div class="p-md bg-primary-soft/30 flex items-start gap-sm">
+                  <span class="w-2 h-2 rounded-full bg-success mt-2 shrink-0"></span>
+                  <div class="flex-1 min-w-0">
+                    <p class="font-body text-body-sm text-on-surface font-medium">Order #LNC1021 marked completed</p>
+                    <p class="font-body text-label-sm text-on-surface-muted">Ayesha Noor picked up Croissants x2 • 35m ago</p>
+                  </div>
+                </div>
+                <div class="p-md flex items-start gap-sm">
+                  <span class="w-2 h-2 rounded-full bg-surface-muted mt-2 shrink-0"></span>
+                  <div class="flex-1 min-w-0">
+                    <p class="font-body text-body-sm text-on-surface">Listing approaching pickup deadline</p>
+                    <p class="font-body text-label-sm text-on-surface-muted">Chicken Patties window closes at 10:30 PM</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Business Avatar Dropdown -->
+          <div class="relative">
+            <button type="button" onclick="toggleProfileDropdown()" aria-label="Business profile menu" class="inline-flex items-center gap-xs pl-1.5 pr-2.5 py-1.5 rounded-md border border-outline bg-surface hover:bg-warm-cream transition-colors">
+              <span class="w-7 h-7 rounded-sm bg-primary text-on-primary font-headline text-label-sm flex items-center justify-center">SC</span>
+              <i data-lucide="chevron-down" class="w-4 h-4 text-on-surface-muted" aria-hidden="true"></i>
+            </button>
+            <div id="profile-dropdown" class="hidden absolute right-0 mt-2 w-52 bg-surface rounded-lg border border-outline shadow-lg z-50 py-xs">
+              <div class="px-md py-sm border-b border-outline">
+                <p class="font-headline text-label-md text-on-surface">Sweet Crumbs Bakery</p>
+                <p class="font-body text-label-sm text-on-surface-muted">orders@sweetcrumbs.pk</p>
+              </div>
+              <a href="#profile" class="block px-md py-2 font-body text-body-sm text-on-surface hover:bg-warm-cream">Business Profile</a>
+              <a href="#settings" class="block px-md py-2 font-body text-body-sm text-on-surface hover:bg-warm-cream">Shop Settings</a>
+              <a href="../business-login/BusinessLogin.html" class="block px-md py-2 font-body text-body-sm text-error hover:bg-error-soft">Logout</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN DASHBOARD CONTENT -->
+    <main class="flex-1 px-md md:px-lg lg:px-xl py-lg">
+      <div class="max-w-[1200px] mx-auto flex flex-col gap-xl">
+
+        <!-- Live Connection / State Banner + Compact State Switcher -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-sm">
+          <div id="dashboard-live-banner" class="hidden flex-1"></div>
+          <div class="flex items-center gap-xs ml-auto min-w-0 max-w-full">
+            <label for="dash-state-select" class="font-body text-label-sm text-on-surface-muted shrink-0">State:</label>
+            <select id="dash-state-select" onchange="applyDashState(this.value)" class="min-w-0 max-w-full rounded-md border border-outline bg-surface px-2.5 py-1 font-body text-body-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-primary-soft focus:outline-none">
+              <option value="live">Live Dashboard (Default)</option>
+              <option value="new-order">Live: New Order Arriving</option>
+              <option value="qty-changed">Live: Listing Quantity Updated</option>
+              <option value="sold-out">Live: Listing Sold Out</option>
+              <option value="orders-loading">Orders: Loading Skeleton</option>
+              <option value="orders-empty">Orders: No Orders Yet</option>
+              <option value="orders-error">Orders: Error Loading</option>
+              <option value="connection-lost">Live: Connection Lost</option>
+              <option value="reconnecting">Live: Reconnecting…</option>
+              <option value="restored">Live: Updates Restored</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 1. SUMMARY STATISTICS (4 KPI CARDS) -->
+        <section aria-label="Today&#39;s summary statistics">
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-md items-stretch">
+            <!-- KPI 1: Active Listings -->
+            <article class="bg-surface rounded-lg border border-outline shadow-sm p-lg flex flex-col gap-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-body text-label-md text-on-surface-muted">Active Food Listings</span>
+                <span class="w-10 h-10 rounded-md bg-primary-soft text-primary flex items-center justify-center shrink-0">
+                  <i data-lucide="utensils" class="w-5 h-5" aria-hidden="true"></i>
+                </span>
+              </div>
+              <span id="kpi-listings" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface tabular-nums">12</span>
+              <span class="font-body text-body-sm text-on-surface-muted">Currently available deals</span>
+            </article>
+
+            <!-- KPI 2: Orders Today -->
+            <article class="bg-surface rounded-lg border border-outline shadow-sm p-lg flex flex-col gap-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-body text-label-md text-on-surface-muted">Orders Today</span>
+                <span class="w-10 h-10 rounded-md bg-info-soft text-on-info-soft flex items-center justify-center shrink-0">
+                  <i data-lucide="shopping-bag" class="w-5 h-5" aria-hidden="true"></i>
+                </span>
+              </div>
+              <span id="kpi-orders" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface tabular-nums">18</span>
+              <span class="font-body text-body-sm text-on-success-soft">+12% compared to yesterday</span>
+            </article>
+
+            <!-- KPI 3: Today's Revenue -->
+            <article class="bg-surface rounded-lg border border-outline shadow-sm p-lg flex flex-col gap-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-body text-label-md text-on-surface-muted">Today&#39;s Revenue</span>
+                <span class="w-10 h-10 rounded-md bg-success-soft text-on-success-soft flex items-center justify-center shrink-0">
+                  <i data-lucide="banknote" class="w-5 h-5" aria-hidden="true"></i>
+                </span>
+              </div>
+              <span id="kpi-revenue" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface tabular-nums">Rs. 8,450</span>
+              <span class="font-body text-body-sm text-on-surface-muted">From completed orders</span>
+            </article>
+
+            <!-- KPI 4: Food Items Rescued -->
+            <article class="bg-surface rounded-lg border border-outline shadow-sm p-lg flex flex-col gap-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-body text-label-md text-on-surface-muted">Food Items Rescued</span>
+                <span class="w-10 h-10 rounded-md bg-yellow-soft text-on-yellow-soft flex items-center justify-center shrink-0">
+                  <i data-lucide="leaf" class="w-5 h-5" aria-hidden="true"></i>
+                </span>
+              </div>
+              <span id="kpi-rescued" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface tabular-nums">34</span>
+              <span class="font-body text-body-sm text-on-surface-muted">Helping reduce food waste</span>
+            </article>
+          </div>
+        </section>
+
+        <!-- 2. QUICK ACTIONS -->
+        <section aria-label="Quick Actions" class="flex flex-col gap-md">
+          <h2 class="font-headline text-headline-sm text-on-surface">Quick Actions</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-md items-stretch">
+            <!-- Primary Quick Action: Add Leftover Food -->
+            <article class="bg-warm-cream rounded-lg border-2 border-primary-bright shadow-sm p-lg flex flex-col justify-between gap-md">
+              <div class="flex flex-col gap-xs">
+                <div class="flex items-center gap-sm">
+                  <span class="w-9 h-9 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0">
+                    <i data-lucide="plus" class="w-5 h-5" aria-hidden="true"></i>
+                  </span>
+                  <h3 class="font-headline text-title-md text-on-surface">Add Leftover Food</h3>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-muted">List your unsold food and attract nearby customers.</p>
+              </div>
+              <button type="button" onclick="openAddListingModal()" class="w-full inline-flex items-center justify-center gap-xs px-md py-2.5 rounded-md bg-primary text-on-primary font-body text-label-lg hover:bg-primary-hover transition-colors">
+                <span>+ Add Food Listing</span>
+              </button>
+            </article>
+
+            <!-- Quick Action 2: Manage Orders -->
+            <article class="bg-surface rounded-lg border border-outline shadow-sm p-lg flex flex-col justify-between gap-md">
+              <div class="flex flex-col gap-xs">
+                <div class="flex items-center gap-sm">
+                  <span class="w-9 h-9 rounded-md bg-info-soft text-on-info-soft flex items-center justify-center shrink-0">
+                    <i data-lucide="clipboard-list" class="w-5 h-5" aria-hidden="true"></i>
+                  </span>
+                  <h3 class="font-headline text-title-md text-on-surface">Manage Orders</h3>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-muted">View and process your incoming customer orders.</p>
+              </div>
+              <a href="#orders" class="w-full inline-flex items-center justify-center px-md py-2.5 rounded-md bg-surface text-on-surface border border-outline font-body text-label-lg hover:bg-warm-cream hover:border-primary transition-colors">
+                View Orders
+              </a>
+            </article>
+
+            <!-- Quick Action 3: Manage Inventory -->
+            <article class="bg-surface rounded-lg border border-outline shadow-sm p-lg flex flex-col justify-between gap-md">
+              <div class="flex flex-col gap-xs">
+                <div class="flex items-center gap-sm">
+                  <span class="w-9 h-9 rounded-md bg-primary-soft text-primary flex items-center justify-center shrink-0">
+                    <i data-lucide="boxes" class="w-5 h-5" aria-hidden="true"></i>
+                  </span>
+                  <h3 class="font-headline text-title-md text-on-surface">Manage Inventory</h3>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-muted">Update quantities and availability of your food listings.</p>
+              </div>
+              <a href="#listings" class="w-full inline-flex items-center justify-center px-md py-2.5 rounded-md bg-surface text-on-surface border border-outline font-body text-label-lg hover:bg-warm-cream hover:border-primary transition-colors">
+                Manage Inventory
+              </a>
+            </article>
+          </div>
+        </section>
+
+        <!-- 3. RECENT ORDERS -->
+        <section id="orders" class="bg-surface rounded-lg border border-outline shadow-sm overflow-hidden">
+          <div class="p-lg border-b border-outline flex flex-wrap items-center justify-between gap-sm">
+            <div class="flex items-center gap-sm">
+              <h2 class="font-headline text-headline-sm text-on-surface">Recent Orders</h2>
+              <span id="new-order-pill" class="hidden px-2.5 py-0.5 rounded-full bg-info text-on-info font-body text-label-sm">1 New</span>
+            </div>
+            <a href="#orders" class="font-body text-label-md text-primary hover:underline inline-flex items-center gap-xs">
+              <span>View All Orders</span>
+              <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+            </a>
+          </div>
+
+          <div id="orders-container">
+            <!-- Desktop/Tablet Table -->
+            <div class="hidden md:block overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-outline bg-surface-muted/60">
+                    <th class="px-lg py-3 font-body text-label-md text-on-surface-muted">Order ID</th>
+                    <th class="px-lg py-3 font-body text-label-md text-on-surface-muted">Customer</th>
+                    <th class="px-lg py-3 font-body text-label-md text-on-surface-muted">Food Items</th>
+                    <th class="px-lg py-3 font-body text-label-md text-on-surface-muted">Order Time</th>
+                    <th class="px-lg py-3 font-body text-label-md text-on-surface-muted">Total Amount</th>
+                    <th class="px-lg py-3 font-body text-label-md text-on-surface-muted">Order Status</th>
+                    <th class="px-lg py-3 font-body text-label-md text-on-surface-muted text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="orders-tbody" class="divide-y divide-outline">
+                  <tr class="hover:bg-warm-cream/40 transition-colors">
+                    <td class="px-lg py-3.5 font-headline text-label-lg text-on-surface tabular-nums">#LNC1024</td>
+                    <td class="px-lg py-3.5 font-body text-body-sm text-on-surface">Ahmed Khan</td>
+                    <td class="px-lg py-3.5 font-body text-body-sm text-on-surface-muted">Chicken Patties x2</td>
+                    <td class="px-lg py-3.5 font-body text-body-sm text-on-surface-muted tabular-nums">10:15 AM</td>
+                    <td class="px-lg py-3.5 font-headline text-label-lg text-on-surface tabular-nums">Rs. 300</td>
+                    <td class="px-lg py-3.5"><span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-info-soft text-on-info-soft font-body text-label-sm">New</span></td>
+                    <td class="px-lg py-3.5 text-right"><button type="button" onclick="openOrderModal(&#39;#LNC1024&#39;,&#39;Ahmed Khan&#39;,&#39;Chicken Patties x2&#39;,&#39;Rs. 300&#39;,&#39;New&#39;)" class="px-3 py-1.5 rounded-sm border border-outline font-body text-label-md text-on-surface hover:bg-warm-cream">View</button></td>
+                  </tr>
+                  <tr class="hover:bg-warm-cream/40 transition-colors">
+                    <td class="px-lg py-3.5 font-headline text-label-lg text-on-surface tabular-nums">#LNC1023</td>
+                    <td class="px-lg py-3.5 font-body text-body-sm text-on-surface">Sara Ali</td>
+                    <td class="px-lg py-3.5 font-body text-body-sm text-on-surface-muted">Chocolate Cake Slice x1</td>
+                    <td class="px-lg py-3.5 font-body text-body-sm text-on-surface-muted tabular-nums">10:05 AM</td>
+                    <td class="px-lg py-3.5 font-headline text-label-lg text-on-surface tabular-nums">Rs. 180</td>
+                    <td class="px-lg py-3.5"><span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-warning-soft text-on-warning-soft font-body text-label-sm">Preparing</span></td>
+                    <td class="px-lg py-3.5 text-right"><button type="button" onclick="openOrderModal(&#39;#LNC1023&#39;,&#39;Sara Ali&#39;,&#39;Chocolate Cake Slice x1&#39;,&#39;Rs. 180&#39;,&#39;Preparing&#39;)" class="px-3 py-1.5 rounded-sm border border-outline font-body text-label-md text-on-surface hover:bg-warm-cream">View</button></td>
+                  </tr>
+                  <tr class="hover:bg-warm-cream/40 transition-colors">
+                    <td class="px-lg py-3.5 font-headline text-label-lg text-on-surface tabular-nums">#LNC1022</td>
+                    <td class="px-lg py-3.5 font-body text-body-sm text-on-surface">Hamza Malik</td>
+                    <td class="px-lg py-3.5 font-body text-body-sm text-on-surface-muted">Vegetable Rolls x3</td>
+                    <td class="px-lg py-3.5 font-body text-body-sm text-on-surface-muted tabular-nums">09:45 AM</td>
+                    <td class="px-lg py-3.5 font-headline text-label-lg text-on-surface tabular-nums">Rs. 240</td>
+                    <td class="px-lg py-3.5"><span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success-soft text-on-success-soft font-body text-label-sm">Ready for Pickup</span></td>
+                    <td class="px-lg py-3.5 text-right"><button type="button" onclick="openOrderModal(&#39;#LNC1022&#39;,&#39;Hamza Malik&#39;,&#39;Vegetable Rolls x3&#39;,&#39;Rs. 240&#39;,&#39;Ready for Pickup&#39;)" class="px-3 py-1.5 rounded-sm border border-outline font-body text-label-md text-on-surface hover:bg-warm-cream">View</button></td>
+                  </tr>
+                  <tr class="hover:bg-warm-cream/40 transition-colors">
+                    <td class="px-lg py-3.5 font-headline text-label-lg text-on-surface tabular-nums">#LNC1021</td>
+                    <td class="px-lg py-3.5 font-body text-body-sm text-on-surface">Ayesha Noor</td>
+                    <td class="px-lg py-3.5 font-body text-body-sm text-on-surface-muted">Croissants x2</td>
+                    <td class="px-lg py-3.5 font-body text-body-sm text-on-surface-muted tabular-nums">09:30 AM</td>
+                    <td class="px-lg py-3.5 font-headline text-label-lg text-on-surface tabular-nums">Rs. 200</td>
+                    <td class="px-lg py-3.5"><span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-muted text-on-surface font-body text-label-sm">Completed</span></td>
+                    <td class="px-lg py-3.5 text-right"><button type="button" onclick="openOrderModal(&#39;#LNC1021&#39;,&#39;Ayesha Noor&#39;,&#39;Croissants x2&#39;,&#39;Rs. 200&#39;,&#39;Completed&#39;)" class="px-3 py-1.5 rounded-sm border border-outline font-body text-label-md text-on-surface hover:bg-warm-cream">View</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Mobile Stacked Order Cards -->
+            <div id="orders-mobile-cards" class="md:hidden divide-y divide-outline">
+              <div class="p-md flex flex-col gap-xs">
+                <div class="flex items-center justify-between">
+                  <span class="font-headline text-label-lg text-on-surface tabular-nums">#LNC1024 • Ahmed Khan</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-info-soft text-on-info-soft font-body text-label-sm">New</span>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-muted">Chicken Patties x2 • 10:15 AM</p>
+                <div class="flex items-center justify-between pt-xs">
+                  <span class="font-headline text-title-md text-primary tabular-nums">Rs. 300</span>
+                  <button type="button" onclick="openOrderModal(&#39;#LNC1024&#39;,&#39;Ahmed Khan&#39;,&#39;Chicken Patties x2&#39;,&#39;Rs. 300&#39;,&#39;New&#39;)" class="px-3 py-1.5 rounded-sm border border-outline font-body text-label-md">View</button>
+                </div>
+              </div>
+              <div class="p-md flex flex-col gap-xs">
+                <div class="flex items-center justify-between">
+                  <span class="font-headline text-label-lg text-on-surface tabular-nums">#LNC1023 • Sara Ali</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-warning-soft text-on-warning-soft font-body text-label-sm">Preparing</span>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-muted">Chocolate Cake Slice x1 • 10:05 AM</p>
+                <div class="flex items-center justify-between pt-xs">
+                  <span class="font-headline text-title-md text-primary tabular-nums">Rs. 180</span>
+                  <button type="button" onclick="openOrderModal(&#39;#LNC1023&#39;,&#39;Sara Ali&#39;,&#39;Chocolate Cake Slice x1&#39;,&#39;Rs. 180&#39;,&#39;Preparing&#39;)" class="px-3 py-1.5 rounded-sm border border-outline font-body text-label-md">View</button>
+                </div>
+              </div>
+              <div class="p-md flex flex-col gap-xs">
+                <div class="flex items-center justify-between">
+                  <span class="font-headline text-label-lg text-on-surface tabular-nums">#LNC1022 • Hamza Malik</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-success-soft text-on-success-soft font-body text-label-sm">Ready for Pickup</span>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-muted">Vegetable Rolls x3 • 09:45 AM</p>
+                <div class="flex items-center justify-between pt-xs">
+                  <span class="font-headline text-title-md text-primary tabular-nums">Rs. 240</span>
+                  <button type="button" onclick="openOrderModal(&#39;#LNC1022&#39;,&#39;Hamza Malik&#39;,&#39;Vegetable Rolls x3&#39;,&#39;Rs. 240&#39;,&#39;Ready for Pickup&#39;)" class="px-3 py-1.5 rounded-sm border border-outline font-body text-label-md">View</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. YOUR ACTIVE FOOD LISTINGS -->
+        <section id="listings" class="flex flex-col gap-md">
+          <div class="flex flex-wrap items-center justify-between gap-sm">
+            <h2 class="font-headline text-headline-sm text-on-surface">Your Active Food Listings</h2>
+            <a href="#listings" class="font-body text-label-md text-primary hover:underline inline-flex items-center gap-xs">
+              <span>View All Listings</span>
+              <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-md items-stretch">
+            <!-- Listing 1: Chicken Patties -->
+            <article class="bg-surface rounded-lg border border-outline shadow-sm overflow-hidden flex flex-col h-full">
+              <div class="relative aspect-[4/3] bg-surface-muted">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCpcPeEuMl9eidGyiqo9QyjqeTzEByyTOX1KEH-0b4C9drjTCWowT4BbOhN1PaSLvqe62RiIGX1iVjpaZBfGOcgTS1e_o_PrhGljMIL3dc8aWbPMvjk6Vk2SkzUM-ZZzNFBhSBDIBQpTV-335hSgpH-XtJDECAD2QFMpDtpcf_Eaj-5DAxFu9DFhSN_KwC1YSR8aGSkW-zSr_83PaEt_mumO8Ul0dl0z8xphlk1dL-ThihmDvTkdtYHGu5N1D8TeA" alt="Freshly baked golden chicken patties" class="w-full h-full object-cover block">
+                <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-sunny-yellow text-on-sunny-yellow font-body text-label-sm tabular-nums">50% OFF</span>
+                <span class="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full bg-success-soft text-on-success-soft font-body text-label-sm">Active</span>
+              </div>
+              <div class="p-md flex flex-col gap-xs flex-1">
+                <h3 class="font-headline text-title-md text-on-surface">Chicken Patties</h3>
+                <div class="flex items-baseline gap-sm">
+                  <span class="font-headline text-headline-sm text-primary tabular-nums">Rs. 150</span>
+                  <span class="font-body text-body-sm text-on-surface-muted line-through tabular-nums">Rs. 300</span>
+                </div>
+                <p id="qty-patties" class="font-body text-body-sm text-on-surface-muted tabular-nums mt-auto pt-xs">Available quantity: 8</p>
+              </div>
+              <div class="px-md pb-md">
+                <button type="button" onclick="openEditModal(&#39;Chicken Patties&#39;, 150, 8)" class="w-full px-md py-2 rounded-md border border-outline font-body text-label-md text-on-surface hover:bg-warm-cream transition-colors">Edit</button>
+              </div>
+            </article>
+
+            <!-- Listing 2: Chocolate Cake Slices -->
+            <article class="bg-surface rounded-lg border border-outline shadow-sm overflow-hidden flex flex-col h-full">
+              <div class="relative aspect-[4/3] bg-surface-muted">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDSHIZMW4FN7uKagtBphjyEPBAdSdbVQswK-XsFHSJnSt6iuf6ISEUhgpsrkiB363aqAmweNa3e0ZpAjPwV2fSGyDVl_ozMk6lYIAIa6f_h6hx0pw4XskFuUJ-zagIwxzB8NXGwpbVoU4qYJrmnOu683ZJoHtcTQK6n1EyfgG3qEX_NTEuPQApZ3qVcwCar42e9mGBLRXb-BjrhbMBwGueOvEIDIQa9TudwLRDKvF5ji-EmefR__pLwKw" alt="Layered dark chocolate fudge cake slices" class="w-full h-full object-cover block">
+                <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-sunny-yellow text-on-sunny-yellow font-body text-label-sm tabular-nums">60% OFF</span>
+                <span class="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full bg-success-soft text-on-success-soft font-body text-label-sm">Active</span>
+              </div>
+              <div class="p-md flex flex-col gap-xs flex-1">
+                <h3 class="font-headline text-title-md text-on-surface">Chocolate Cake Slices</h3>
+                <div class="flex items-baseline gap-sm">
+                  <span class="font-headline text-headline-sm text-primary tabular-nums">Rs. 160</span>
+                  <span class="font-body text-body-sm text-on-surface-muted line-through tabular-nums">Rs. 400</span>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-muted tabular-nums mt-auto pt-xs">Available quantity: 5</p>
+              </div>
+              <div class="px-md pb-md">
+                <button type="button" onclick="openEditModal(&#39;Chocolate Cake Slices&#39;, 160, 5)" class="w-full px-md py-2 rounded-md border border-outline font-body text-label-md text-on-surface hover:bg-warm-cream transition-colors">Edit</button>
+              </div>
+            </article>
+
+            <!-- Listing 3: Vegetable Rolls -->
+            <article class="bg-surface rounded-lg border border-outline shadow-sm overflow-hidden flex flex-col h-full">
+              <div class="relative aspect-[4/3] bg-surface-muted">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBLlPCRT69cu5EICwjxAa6LRGi9UBsyOOQyh2zO0hNnZaIoIM-G0P4qqHoyjGvMOiEyBvi0Yr4wJNKlAPGLm8LqmhIY58ADyfqcIxU02ljbcBHQMGuYnRgQbcG3rb8p8UNR9YsWvkkR_GGmJYl-DSwFo6lVRjiJAa6GitPZWEpjF_BtvfjyCwe-8o1fSeZ3uJr6_hD-s3v0ICBNrDFpVq7N9bEjpkIUPwU2pW5oZ3j28T-VQfp3z5aMFw" alt="Crispy golden baked vegetable rolls" class="w-full h-full object-cover block">
+                <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-sunny-yellow text-on-sunny-yellow font-body text-label-sm tabular-nums">50% OFF</span>
+                <span class="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full bg-success-soft text-on-success-soft font-body text-label-sm">Active</span>
+              </div>
+              <div class="p-md flex flex-col gap-xs flex-1">
+                <h3 class="font-headline text-title-md text-on-surface">Vegetable Rolls</h3>
+                <div class="flex items-baseline gap-sm">
+                  <span class="font-headline text-headline-sm text-primary tabular-nums">Rs. 100</span>
+                  <span class="font-body text-body-sm text-on-surface-muted line-through tabular-nums">Rs. 200</span>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-muted tabular-nums mt-auto pt-xs">Available quantity: 12</p>
+              </div>
+              <div class="px-md pb-md">
+                <button type="button" onclick="openEditModal(&#39;Vegetable Rolls&#39;, 100, 12)" class="w-full px-md py-2 rounded-md border border-outline font-body text-label-md text-on-surface hover:bg-warm-cream transition-colors">Edit</button>
+              </div>
+            </article>
+
+            <!-- Listing 4: Butter Croissants (Low Stock Warning) -->
+            <article id="card-croissants" class="bg-surface rounded-lg border border-outline shadow-sm overflow-hidden flex flex-col h-full">
+              <div class="relative aspect-[4/3] bg-surface-muted">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrD0zLa8GHnOnC1-krnzhlSL_L01VuuTiaS8ETyu9mjLoCXq7K7p8ZFx3xMwLOBO6oyncMr1Vt3KKtRjY3RWrXIx7NzUIEDxeGKuu2Tup4Z8FNs4I7DwLfmNhrg9GUzsHpDipbQNxgC1wd_tNGW4mgFknzuwiz5F3Cp2p2yIkiGf6duf_ow8Y1AszTH2yCETZKhKk4aceOAXPqKlAILwSDi8KBYHb7PkRMSjBxCvPHJBHHi3hGHJoLR8Xb2yG6H1JnaOtrgj" alt="Golden flaky butter croissants" class="w-full h-full object-cover block">
+                <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-sunny-yellow text-on-sunny-yellow font-body text-label-sm tabular-nums">70% OFF</span>
+                <span id="status-croissants" class="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full bg-warning-soft text-on-warning-soft font-body text-label-sm inline-flex items-center gap-1">
+                  <i data-lucide="alert-triangle" class="w-3 h-3 shrink-0" aria-hidden="true"></i>
+                  <span>Low Stock</span>
+                </span>
+              </div>
+              <div class="p-md flex flex-col gap-xs flex-1">
+                <h3 class="font-headline text-title-md text-on-surface">Butter Croissants</h3>
+                <div class="flex items-baseline gap-sm">
+                  <span class="font-headline text-headline-sm text-primary tabular-nums">Rs. 75</span>
+                  <span class="font-body text-body-sm text-on-surface-muted line-through tabular-nums">Rs. 250</span>
+                </div>
+                <p id="qty-croissants" class="font-body text-body-sm text-on-warning-soft font-medium tabular-nums mt-auto pt-xs">Available quantity: 3</p>
+              </div>
+              <div class="px-md pb-md">
+                <button type="button" onclick="openEditModal(&#39;Butter Croissants&#39;, 75, 3)" class="w-full px-md py-2 rounded-md border border-outline font-body text-label-md text-on-surface hover:bg-warm-cream transition-colors">Edit</button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- 5. TODAY'S PERFORMANCE + FOOD WASTE IMPACT CARD -->
+        <section id="performance" class="grid grid-cols-1 xl:grid-cols-12 gap-lg items-stretch">
+          <!-- Today's Performance Chart (7 cols) -->
+          <article class="xl:col-span-7 bg-surface rounded-lg border border-outline shadow-sm p-lg flex flex-col justify-between gap-lg">
+            <div class="flex flex-wrap items-center justify-between gap-sm">
+              <div>
+                <h2 class="font-headline text-headline-sm text-on-surface">Today&#39;s Performance</h2>
+                <p class="font-body text-body-sm text-on-surface-muted">Hourly order volume across your business hours</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-primary-soft text-primary font-body text-label-sm">Live Today</span>
+            </div>
+
+            <!-- Clean Bar Chart -->
+            <div class="grid grid-cols-6 gap-sm sm:gap-md items-end h-44 pt-md border-b border-outline pb-sm" role="img" aria-label="Bar chart showing orders peaking between 5 PM and 9 PM">
+              <div class="flex flex-col items-center gap-xs h-full justify-end">
+                <span class="font-body text-label-sm text-on-surface-muted tabular-nums">2</span>
+                <div class="w-full max-w-[44px] h-[22%] rounded-t-sm bg-primary-soft"></div>
+                <span class="font-body text-label-sm text-on-surface-muted">10 AM</span>
+              </div>
+              <div class="flex flex-col items-center gap-xs h-full justify-end">
+                <span class="font-body text-label-sm text-on-surface-muted tabular-nums">3</span>
+                <div class="w-full max-w-[44px] h-[34%] rounded-t-sm bg-primary-soft"></div>
+                <span class="font-body text-label-sm text-on-surface-muted">12 PM</span>
+              </div>
+              <div class="flex flex-col items-center gap-xs h-full justify-end">
+                <span class="font-body text-label-sm text-on-surface-muted tabular-nums">2</span>
+                <div class="w-full max-w-[44px] h-[22%] rounded-t-sm bg-primary-soft"></div>
+                <span class="font-body text-label-sm text-on-surface-muted">2 PM</span>
+              </div>
+              <div class="flex flex-col items-center gap-xs h-full justify-end">
+                <span class="font-body text-label-sm text-on-surface-muted tabular-nums">4</span>
+                <div class="w-full max-w-[44px] h-[48%] rounded-t-sm bg-primary-bright"></div>
+                <span class="font-body text-label-sm text-on-surface-muted">5 PM</span>
+              </div>
+              <div class="flex flex-col items-center gap-xs h-full justify-end">
+                <span class="font-body text-label-sm text-on-surface tabular-nums font-semibold">7</span>
+                <div class="w-full max-w-[44px] h-[82%] rounded-t-sm bg-primary"></div>
+                <span class="font-body text-label-sm text-on-surface font-medium">8 PM</span>
+              </div>
+              <div class="flex flex-col items-center gap-xs h-full justify-end">
+                <span class="font-body text-label-sm text-on-surface-muted tabular-nums">5</span>
+                <div class="w-full max-w-[44px] h-[60%] rounded-t-sm bg-primary-bright"></div>
+                <span class="font-body text-label-sm text-on-surface-muted">9 PM</span>
+              </div>
+            </div>
+
+            <!-- 4 Performance Metrics -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-md">
+              <div>
+                <p class="font-body text-label-sm text-on-surface-muted">Orders received</p>
+                <p class="font-headline text-title-md text-on-surface tabular-nums">18</p>
+              </div>
+              <div>
+                <p class="font-body text-label-sm text-on-surface-muted">Completed orders</p>
+                <p class="font-headline text-title-md text-on-success-soft tabular-nums">14</p>
+              </div>
+              <div>
+                <p class="font-body text-label-sm text-on-surface-muted">Pending orders</p>
+                <p class="font-headline text-title-md text-on-warning-soft tabular-nums">4</p>
+              </div>
+              <div>
+                <p class="font-body text-label-sm text-on-surface-muted">Revenue generated</p>
+                <p class="font-headline text-title-md text-primary tabular-nums">Rs. 8,450</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Food Waste Impact Card (5 cols, Warm Cream) -->
+          <article class="xl:col-span-5 bg-warm-cream rounded-lg border border-outline-warm shadow-sm p-lg flex flex-col justify-between gap-md">
+            <div class="flex items-start justify-between gap-md">
+              <div class="flex flex-col gap-xs">
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-success-soft text-on-success-soft font-body text-label-sm w-fit">
+                  <i data-lucide="leaf" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
+                  Community Impact
+                </span>
+                <h2 class="font-headline text-headline-sm text-on-surface">You&#39;re Making a Difference!</h2>
+              </div>
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBsPfc3hXhskqiOwJINpAEvdlxor8IqsNl6E84ocyZGhKM2Y288D596kgmdf1B4jy7f0mTCx8b4AT6FlU8NUN1Yje7pF3Gw7xzpa8vhgVFF2GKSczOc942I8Zh9kjC4BL2utQGH_XE4kUU6P26pRog0hugGUaeD4B050Xh3oFagvaTK6aCSJheadqhxJR3SYH37V1OnzT9RtUM00ZMxDAPqo1L0KYYbkTHyfQb7pUZ3jx0_m9IXhveCPyPz" alt="Rescued bakery takeaway bag" class="w-16 h-16 rounded-md object-cover border border-outline-warm shrink-0">
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 xl:grid-cols-1 gap-sm">
+              <div class="bg-surface rounded-md p-sm border border-outline-warm flex items-center justify-between">
+                <span class="font-body text-body-sm text-on-surface-muted">Food items rescued</span>
+                <span class="font-headline text-title-md text-primary tabular-nums">34</span>
+              </div>
+              <div class="bg-surface rounded-md p-sm border border-outline-warm flex items-center justify-between">
+                <span class="font-body text-body-sm text-on-surface-muted">Money saved by customers</span>
+                <span class="font-headline text-title-md text-on-success-soft tabular-nums">Rs. 5,200</span>
+              </div>
+              <div class="bg-surface rounded-md p-sm border border-outline-warm flex items-center justify-between">
+                <span class="font-body text-body-sm text-on-surface-muted">Estimated food waste reduced</span>
+                <span class="font-headline text-title-md text-on-surface tabular-nums">8 kg</span>
+              </div>
+            </div>
+
+            <p class="font-body text-body-sm text-on-surface-muted text-pretty">
+              Every rescued meal makes a difference. Keep turning surplus food into something valuable. (Illustrative sample values)
+            </p>
+          </article>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- ADD / EDIT LISTING MODAL -->
+  <div id="listing-modal" role="dialog" aria-modal="true" aria-labelledby="listing-modal-title" class="hidden fixed inset-0 z-50 bg-charcoal/60 flex items-center justify-center p-md">
+    <div class="bg-surface rounded-lg border border-outline shadow-xl w-full max-w-md p-lg flex flex-col gap-md">
+      <div class="flex items-center justify-between">
+        <h2 id="listing-modal-title" class="font-headline text-headline-sm text-on-surface">Add Leftover Food</h2>
+        <button type="button" onclick="closeListingModal()" aria-label="Close modal" class="p-1.5 rounded-sm border border-outline hover:bg-warm-cream"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div class="flex flex-col gap-sm">
+        <label class="flex flex-col gap-xs">
+          <span class="font-body text-label-md text-on-surface">Food Item Name</span>
+          <input id="modal-item-name" type="text" placeholder="e.g. Assorted Bakery Box" class="rounded-md border border-outline px-md py-2.5 font-body text-body-md">
+        </label>
+        <div class="grid grid-cols-2 gap-sm">
+          <label class="flex flex-col gap-xs">
+            <span class="font-body text-label-md text-on-surface">Discounted Price (Rs.)</span>
+            <input id="modal-item-price" type="number" placeholder="150" class="rounded-md border border-outline px-md py-2.5 font-body text-body-md tabular-nums">
+          </label>
+          <label class="flex flex-col gap-xs">
+            <span class="font-body text-label-md text-on-surface">Quantity</span>
+            <input id="modal-item-qty" type="number" placeholder="6" class="rounded-md border border-outline px-md py-2.5 font-body text-body-md tabular-nums">
+          </label>
+        </div>
+      </div>
+      <button type="button" onclick="saveListingModal()" class="w-full py-3 rounded-md bg-primary text-on-primary font-body text-label-lg hover:bg-primary-hover">Save Food Listing</button>
+    </div>
+  </div>
+
+  <!-- ORDER DETAIL MODAL -->
+  <div id="order-modal" role="dialog" aria-modal="true" aria-labelledby="order-modal-title" class="hidden fixed inset-0 z-50 bg-charcoal/60 flex items-center justify-center p-md">
+    <div class="bg-surface rounded-lg border border-outline shadow-xl w-full max-w-md p-lg flex flex-col gap-md">
+      <div class="flex items-center justify-between">
+        <h2 id="order-modal-title" class="font-headline text-headline-sm text-on-surface">Order #LNC1024</h2>
+        <button type="button" onclick="document.getElementById(&#39;order-modal&#39;).classList.add(&#39;hidden&#39;)" aria-label="Close modal" class="p-1.5 rounded-sm border border-outline hover:bg-warm-cream"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div class="p-md rounded-md bg-warm-cream border border-outline-warm flex flex-col gap-xs">
+        <p id="order-modal-customer" class="font-headline text-title-md text-on-surface">Ahmed Khan</p>
+        <p id="order-modal-items" class="font-body text-body-sm text-on-surface-muted">Chicken Patties x2</p>
+        <p id="order-modal-total" class="font-headline text-headline-sm text-primary tabular-nums">Rs. 300</p>
+      </div>
+      <button type="button" onclick="document.getElementById(&#39;order-modal&#39;).classList.add(&#39;hidden&#39;)" class="w-full py-2.5 rounded-md bg-primary text-on-primary font-body text-label-lg hover:bg-primary-hover">Mark Ready for Pickup</button>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+    });
+
+    // Sidebar Mobile/Tablet Drawer
+    const sidebar = document.getElementById('dashboard-sidebar');
+    const backdrop = document.getElementById('sidebar-backdrop');
+    function openSidebar() {
+      sidebar.classList.remove('-translate-x-full');
+      backdrop.classList.remove('hidden');
+    }
+    function closeSidebar() {
+      sidebar.classList.add('-translate-x-full');
+      backdrop.classList.add('hidden');
+    }
+
+    // Dropdowns
+    function toggleNotifDropdown() {
+      document.getElementById('profile-dropdown').classList.add('hidden');
+      document.getElementById('notif-dropdown').classList.toggle('hidden');
+    }
+    function toggleProfileDropdown() {
+      document.getElementById('notif-dropdown').classList.add('hidden');
+      document.getElementById('profile-dropdown').classList.toggle('hidden');
+    }
+    function markAllRead() {
+      document.getElementById('notif-badge').classList.add('hidden');
+      document.getElementById('notif-list').innerHTML = `
+        <div class="p-xl text-center flex flex-col items-center gap-xs">
+          <i data-lucide="bell-off" class="w-6 h-6 text-on-surface-muted"></i>
+          <p class="font-body text-body-sm text-on-surface-muted">You're all caught up! No unread notifications.</p>
+        </div>
+      `;
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // Modals
+    function openAddListingModal() {
+      document.getElementById('listing-modal-title').textContent = 'Add Leftover Food';
+      document.getElementById('modal-item-name').value = '';
+      document.getElementById('modal-item-price').value = '';
+      document.getElementById('modal-item-qty').value = '';
+      document.getElementById('listing-modal').classList.remove('hidden');
+    }
+    function openEditModal(name, price, qty) {
+      document.getElementById('listing-modal-title').textContent = `Edit ${name}`;
+      document.getElementById('modal-item-name').value = name;
+      document.getElementById('modal-item-price').value = price;
+      document.getElementById('modal-item-qty').value = qty;
+      document.getElementById('listing-modal').classList.remove('hidden');
+    }
+    function closeListingModal() { document.getElementById('listing-modal').classList.add('hidden'); }
+    function saveListingModal() {
+      closeListingModal();
+      showLiveBanner('success', 'check-circle-2', 'Listing saved and published to nearby customers.');
+    }
+    function openOrderModal(id, cust, items, total) {
+      document.getElementById('order-modal-title').textContent = `Order ${id}`;
+      document.getElementById('order-modal-customer').textContent = cust;
+      document.getElementById('order-modal-items').textContent = items;
+      document.getElementById('order-modal-total').textContent = total;
+      document.getElementById('order-modal').classList.remove('hidden');
+    }
+
+    // Live & Table State Switcher
+    const ordersContainer = document.getElementById('orders-container');
+    const defaultOrdersHTML = ordersContainer.innerHTML;
+    const liveBanner = document.getElementById('dashboard-live-banner');
+    const livePill = document.getElementById('live-status-pill');
+
+    function showLiveBanner(variant, icon, msg) {
+      const styles = {
+        info: 'bg-info-soft text-on-info-soft border-outline',
+        success: 'bg-success-soft text-on-success-soft border-outline',
+        warning: 'bg-warning-soft text-on-warning-soft border-outline-warm',
+        error: 'bg-error-soft text-on-error-soft border-outline'
+      };
+      liveBanner.className = `flex-1 flex items-center justify-between gap-sm px-md py-sm rounded-md border ${styles[variant]}`;
+      liveBanner.innerHTML = `
+        <div class="flex items-center gap-sm">
+          <i data-lucide="${icon}" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span class="font-body text-body-sm">${msg}</span>
+        </div>
+        <button type="button" onclick="this.parentElement.classList.add('hidden')" aria-label="Dismiss" class="p-0.5 rounded-sm hover:bg-surface"><i data-lucide="x" class="w-4 h-4"></i></button>
+      `;
+      liveBanner.classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function applyDashState(state) {
+      liveBanner.classList.add('hidden');
+      ordersContainer.innerHTML = defaultOrdersHTML;
+      document.getElementById('new-order-pill').classList.add('hidden');
+      livePill.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-soft text-on-success-soft font-body text-label-sm';
+      livePill.innerHTML = `<span class="w-2 h-2 rounded-full bg-success"></span><span>Live updates</span>`;
+
+      if (state === 'new-order') {
+        document.getElementById('new-order-pill').classList.remove('hidden');
+        document.getElementById('kpi-orders').textContent = '19';
+        showLiveBanner('info', 'bell-ring', 'New order #LNC1025 just arrived from Bilal Tariq (Butter Croissants x2).');
+      } else if (state === 'qty-changed') {
+        document.getElementById('qty-patties').textContent = 'Available quantity: 6 (updated)';
+        showLiveBanner('info', 'refresh-cw', 'Chicken Patties quantity automatically updated from 8 to 6 after order #LNC1024.');
+      } else if (state === 'sold-out') {
+        document.getElementById('qty-croissants').textContent = 'Available quantity: 0';
+        const st = document.getElementById('status-croissants');
+        st.className = 'absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full bg-error-soft text-on-error-soft font-body text-label-sm';
+        st.textContent = 'Sold Out';
+        showLiveBanner('warning', 'package-x', 'Butter Croissants just sold out!');
+      } else if (state === 'orders-loading') {
+        ordersContainer.innerHTML = `<div class="p-lg flex flex-col gap-sm animate-pulse">${Array(3).fill('<div class="h-10 rounded-md bg-surface-muted"></div>').join('')}</div>`;
+      } else if (state === 'orders-empty') {
+        ordersContainer.innerHTML = `<div class="p-2xl text-center flex flex-col items-center gap-xs"><i data-lucide="inbox" class="w-8 h-8 text-on-surface-muted"></i><p class="font-headline text-title-md text-on-surface">No orders yet</p><p class="font-body text-body-sm text-on-surface-muted">Incoming customer orders will appear here in real time.</p></div>`;
+      } else if (state === 'orders-error') {
+        ordersContainer.innerHTML = `<div class="p-xl text-center flex flex-col items-center gap-sm"><i data-lucide="alert-circle" class="w-8 h-8 text-error"></i><p class="font-headline text-title-md text-on-surface">Error loading orders</p><button type="button" onclick="applyDashState('live'); document.getElementById('dash-state-select').value='live';" class="px-md py-2 rounded-md bg-primary text-on-primary font-body text-label-md">Retry</button></div>`;
+      } else if (state === 'connection-lost') {
+        livePill.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-error-soft text-on-error-soft font-body text-label-sm';
+        livePill.innerHTML = `<i data-lucide="wifi-off" class="w-3.5 h-3.5"></i><span>Connection lost</span>`;
+        showLiveBanner('error', 'wifi-off', 'Live connection lost. Real-time order and inventory updates are paused.');
+      } else if (state === 'reconnecting') {
+        livePill.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-warning-soft text-on-warning-soft font-body text-label-sm';
+        livePill.innerHTML = `<i data-lucide="loader-2" class="w-3.5 h-3.5 animate-spin"></i><span>Reconnecting…</span>`;
+        showLiveBanner('warning', 'loader-2', 'Reconnecting to live order stream…');
+      } else if (state === 'restored') {
+        showLiveBanner('success', 'check-circle-2', 'Live updates restored! Orders and inventory are synced.');
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,729 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notifications — LEFT NO CRUMBS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C2410C',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#832600',
+        'primary-bright': '#F97316',
+        'on-primary-bright': '#262626',
+        'primary-soft': '#FFEDE8',
+        'on-primary-soft': '#5D1800',
+        'sunny-yellow': '#FACC15',
+        'on-sunny-yellow': '#262626',
+        'yellow-soft': '#FFF0CA',
+        'on-yellow-soft': '#3C2F00',
+        'warm-cream': '#FFF7ED',
+        'on-warm-cream': '#262626',
+        'surface': '#FFFFFF',
+        'on-surface': '#262626',
+        'surface-muted': '#F3F0EF',
+        'on-surface-muted': '#6D6D6D',
+        'charcoal': '#262626',
+        'on-charcoal': '#FFFFFF',
+        'charcoal-muted': '#ADABAA',
+        'outline': '#E4E2E1',
+        'outline-warm': '#E9E1D8',
+        'success': '#16A34A',
+        'on-success': '#002109',
+        'success-soft': '#C5FFC8',
+        'on-success-soft': '#005320',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-soft': '#FFEDEA',
+        'on-error-soft': '#690005',
+        'warning': '#D97706',
+        'on-warning': '#262626',
+        'warning-soft': '#FEF3C7',
+        'on-warning-soft': '#78350F',
+        'info': '#2563EB',
+        'on-info': '#FFFFFF',
+        'info-soft': '#EFF6FF',
+        'on-info-soft': '#1E40AF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        'section': '80px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '800' }],
+        'headline-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-surface-muted text-on-surface font-body antialiased selection:bg-primary-soft selection:text-on-primary-soft" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- 1. STICKY CUSTOMER NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 bg-surface border-b border-outline">
+    <div class="max-w-[1280px] mx-auto px-md md:px-lg lg:px-xl min-h-[76px] flex items-center justify-between gap-md">
+      <!-- Left: Brand Logo -->
+      <a href="../landing/LeftNoCrumbsLanding.html" class="inline-flex items-center gap-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary rounded-sm shrink-0">
+        <span class="w-10 h-10 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0">
+          <i data-lucide="croissant" class="w-5 h-5" aria-hidden="true"></i>
+        </span>
+        <span class="flex flex-col">
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface tracking-tight leading-none">LEFT NO CRUMBS</span>
+          <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-muted mt-0.5">Good food. Less waste.</span>
+        </span>
+      </a>
+
+      <!-- Center: Customer Links -->
+      <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-xl">
+        <a href="../explore-deals/ExploreDeals.html" class="font-body text-label-lg text-on-surface hover:text-primary transition-colors">Explore Deals</a>
+        <a href="../my-orders/MyOrders.html" class="font-body text-label-lg text-on-surface hover:text-primary transition-colors">My Orders</a>
+        <a href="../landing/LeftNoCrumbsLanding.html#impact" class="font-body text-label-lg text-on-surface hover:text-primary transition-colors">About</a>
+      </nav>
+
+      <!-- Right: Location Indicator, Active Notification Bell, Profile Avatar -->
+      <div class="hidden lg:flex items-center gap-sm shrink-0">
+        <a href="../explore-deals/ExploreDeals.html" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-md border border-outline bg-warm-cream hover:border-primary font-body text-label-md text-on-surface transition-colors">
+          <i data-lucide="map-pin" class="w-4 h-4 text-primary shrink-0" aria-hidden="true"></i>
+          <span class="max-w-[140px] truncate">Gulberg III, Lahore</span>
+        </a>
+
+        <a href="#notifications" aria-label="Notifications" aria-current="page" class="relative w-10 h-10 rounded-md border border-primary bg-primary-soft text-primary flex items-center justify-center transition-colors">
+          <i data-lucide="bell" class="w-4 h-4" aria-hidden="true"></i>
+          <span id="header-bell-badge" class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-primary text-on-primary font-body text-label-sm flex items-center justify-center tabular-nums">5</span>
+        </a>
+
+        <div class="relative">
+          <button type="button" id="profile-menu-btn" onclick="toggleProfileDropdown()" aria-expanded="false" aria-haspopup="true" class="inline-flex items-center gap-xs p-1 pr-2 rounded-md border border-outline bg-surface hover:bg-warm-cream transition-colors">
+            <span class="w-8 h-8 rounded-sm bg-primary text-on-primary font-headline text-label-sm flex items-center justify-center">AK</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-on-surface-muted" aria-hidden="true"></i>
+          </button>
+
+          <div id="profile-dropdown" class="hidden absolute right-0 mt-2 w-48 rounded-md bg-surface border border-outline shadow-lg py-1 z-50" role="menu">
+            <div class="px-3 py-2 border-b border-outline">
+              <p class="font-headline text-label-md text-on-surface">Ayesha Khan</p>
+              <p class="font-body text-label-sm text-on-surface-muted truncate">ayesha@example.com</p>
+            </div>
+            <a href="../my-orders/MyOrders.html" onclick="closeProfileDropdown()" class="flex items-center gap-2 px-3 py-2 font-body text-body-sm text-on-surface hover:bg-warm-cream" role="menuitem">
+              <i data-lucide="receipt" class="w-4 h-4 text-on-surface-muted" aria-hidden="true"></i>
+              <span>My Orders</span>
+            </a>
+            <a href="../customer-profile/CustomerProfile.html" onclick="closeProfileDropdown()" class="flex items-center gap-2 px-3 py-2 font-body text-body-sm text-on-surface hover:bg-warm-cream" role="menuitem">
+              <i data-lucide="user" class="w-4 h-4 text-on-surface-muted" aria-hidden="true"></i>
+              <span>My Profile</span>
+            </a>
+            <a href="../login/CustomerLogin.html" class="flex items-center gap-2 px-3 py-2 font-body text-body-sm text-error hover:bg-error-soft border-t border-outline" role="menuitem">
+              <i data-lucide="log-out" class="w-4 h-4" aria-hidden="true"></i>
+              <span>Logout</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile / Tablet Right Actions -->
+      <div class="flex lg:hidden items-center gap-xs">
+        <a href="#notifications" aria-label="Notifications" aria-current="page" class="relative w-10 h-10 rounded-md border border-primary bg-primary-soft text-primary flex items-center justify-center">
+          <i data-lucide="bell" class="w-4 h-4" aria-hidden="true"></i>
+          <span id="mobile-bell-badge" class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-primary text-on-primary font-body text-label-sm flex items-center justify-center tabular-nums">5</span>
+        </a>
+        <button id="mobile-menu-toggle" type="button" onclick="toggleMobileMenu()" aria-label="Toggle navigation menu" aria-expanded="false" class="w-10 h-10 rounded-md border border-outline bg-surface flex items-center justify-center hover:bg-warm-cream">
+          <i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile / Tablet Collapsible Drawer -->
+    <div id="mobile-nav-drawer" class="hidden lg:hidden border-t border-outline bg-surface px-md py-md">
+      <nav aria-label="Mobile navigation" class="flex flex-col gap-xs mb-md">
+        <a href="../explore-deals/ExploreDeals.html" class="px-sm py-2 rounded-sm font-body text-label-lg text-on-surface hover:bg-warm-cream">Explore Deals</a>
+        <a href="../my-orders/MyOrders.html" class="px-sm py-2 rounded-sm font-body text-label-lg text-on-surface hover:bg-warm-cream">My Orders</a>
+        <a href="../customer-profile/CustomerProfile.html" class="px-sm py-2 rounded-sm font-body text-label-lg text-on-surface hover:bg-warm-cream">My Profile</a>
+        <a href="../landing/LeftNoCrumbsLanding.html#impact" class="px-sm py-2 rounded-sm font-body text-label-lg text-on-surface hover:bg-warm-cream">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="notifications" class="py-lg min-h-[calc(1024px-160px)]" data-stitch-vh="min-h-[calc(1024px-160px)]===min-h-[calc(100vh-160px)]">
+    <div class="max-w-[960px] mx-auto px-md md:px-lg flex flex-col gap-lg">
+
+      <!-- 2. BREADCRUMB + TITLE + SUMMARY + STATE SWITCHER -->
+      <div class="flex flex-wrap items-end justify-between gap-md">
+        <div>
+          <nav aria-label="Breadcrumb" class="font-body text-body-sm text-on-surface-muted flex items-center gap-1 mb-1">
+            <a href="../landing/LeftNoCrumbsLanding.html" class="hover:text-primary">Home</a>
+            <span aria-hidden="true">/</span>
+            <span class="text-on-surface font-medium">Notifications</span>
+          </nav>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">Notifications</h1>
+          <p class="font-body text-body-md text-on-surface-muted mt-0.5">Stay updated on your orders and discover more food-saving deals.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-sm min-w-0 max-w-full">
+          <span id="ws-status-pill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-soft text-on-success-soft font-body text-label-sm">
+            <span class="w-2 h-2 rounded-full bg-success"></span>
+            <span>Live updates connected</span>
+          </span>
+
+          <div class="flex items-center gap-xs min-w-0 max-w-full">
+            <label for="notif-state-select" class="font-body text-label-sm text-on-surface-muted shrink-0">State:</label>
+            <select id="notif-state-select" onchange="applyNotifState(this.value)" class="min-w-0 max-w-full rounded-md border border-outline bg-surface px-2.5 py-1.5 font-body text-body-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-primary-soft focus:outline-none">
+              <option value="live">Notifications Loaded (Default)</option>
+              <option value="new-event">Live: New Notification Received</option>
+              <option value="all-read">All Caught Up (0 Unread)</option>
+              <option value="no-notifications">Empty: No Notifications Yet</option>
+              <option value="empty-category">Empty: Category Empty</option>
+              <option value="no-search">Empty: No Search Results</option>
+              <option value="loading">Loading Skeletons</option>
+              <option value="load-error">Error: Failed to Load</option>
+              <option value="mark-read-error">Error: Mark Read Failed</option>
+              <option value="delete-error">Error: Delete Failed</option>
+              <option value="count-error">Error: Unread Count Sync Failed</option>
+              <option value="duplicate">Duplicate Notification Prevented</option>
+              <option value="ws-paused">WebSocket: Live Notifications Paused</option>
+              <option value="offline">Error: Network Connection Lost</option>
+              <option value="server-error">Error: Server Error</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUMMARY BAR + MARK ALL AS READ -->
+      <section class="bg-surface rounded-lg border border-outline shadow-sm p-md flex flex-wrap items-center justify-between gap-md" aria-label="Notification summary">
+        <div class="flex flex-wrap items-center gap-md">
+          <div class="flex items-center gap-xs">
+            <span class="font-body text-label-md text-on-surface-muted">Unread:</span>
+            <span id="summary-unread" class="px-2.5 py-0.5 rounded-full bg-primary-soft text-on-primary-soft font-headline text-label-md tabular-nums">5</span>
+          </div>
+          <div class="flex items-center gap-xs">
+            <span class="font-body text-label-md text-on-surface-muted">Total:</span>
+            <span id="summary-total" class="px-2.5 py-0.5 rounded-full bg-surface-muted text-on-surface font-headline text-label-md tabular-nums">10</span>
+          </div>
+        </div>
+
+        <button type="button" id="mark-all-btn" onclick="markAllRead()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-primary hover:bg-primary-hover text-on-primary font-body text-label-md disabled:bg-surface-muted disabled:text-on-surface-muted disabled:cursor-not-allowed transition-colors">
+          <i data-lucide="check-check" class="w-4 h-4" aria-hidden="true"></i>
+          <span>Mark All as Read</span>
+        </button>
+      </section>
+
+      <!-- TOAST / ALERT BANNER -->
+      <div id="notif-banner" role="alert" aria-live="polite" class="hidden"></div>
+
+      <!-- 3. CATEGORY FILTER TABS + SEARCH -->
+      <section class="bg-surface rounded-lg border border-outline shadow-sm p-md flex flex-col sm:flex-row sm:items-center justify-between gap-md" aria-label="Notification filters">
+        <div id="notif-tabs" class="flex items-center gap-xs overflow-x-auto pb-1 sm:pb-0" role="tablist" aria-label="Notification categories">
+          <!-- Populated by JS -->
+        </div>
+
+        <div class="relative sm:w-56 shrink-0">
+          <i data-lucide="search" class="w-4 h-4 text-on-surface-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"></i>
+          <label for="notif-search-input" class="sr-only">Search notifications</label>
+          <input id="notif-search-input" type="text" oninput="renderNotifications()" placeholder="Search notifications…" class="w-full pl-9 pr-3 py-1.5 rounded-md border border-outline bg-surface font-body text-body-sm text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-2 focus:ring-primary-soft focus:outline-none">
+        </div>
+      </section>
+
+      <!-- LOADING SKELETON VIEW -->
+      <section id="notif-loading-view" class="hidden flex-col gap-md" aria-label="Loading notifications">
+        <div class="bg-surface rounded-lg border border-outline p-md animate-pulse h-24"></div>
+        <div class="bg-surface rounded-lg border border-outline p-md animate-pulse h-24"></div>
+        <div class="bg-surface rounded-lg border border-outline p-md animate-pulse h-24"></div>
+      </section>
+
+      <!-- ERROR VIEW -->
+      <section id="notif-error-view" class="hidden bg-surface rounded-lg border border-error/30 p-xl text-center flex-col items-center gap-md">
+        <span class="w-12 h-12 rounded-full bg-error-soft text-error flex items-center justify-center">
+          <i data-lucide="wifi-off" class="w-6 h-6" aria-hidden="true"></i>
+        </span>
+        <div class="max-w-md">
+          <h2 id="notif-error-title" class="font-headline text-headline-sm text-on-surface">Notifications failed to load</h2>
+          <p id="notif-error-desc" class="font-body text-body-md text-on-surface-muted mt-1">Please check your connection and try again.</p>
+        </div>
+        <button type="button" onclick="applyNotifState(&#39;live&#39;)" class="px-md py-2.5 rounded-md bg-primary hover:bg-primary-hover text-on-primary font-body text-label-lg transition-colors">Retry</button>
+      </section>
+
+      <!-- EMPTY STATES -->
+      <section id="notif-empty-view" class="hidden bg-surface rounded-lg border border-outline shadow-sm p-xl text-center flex-col items-center gap-md">
+        <img id="empty-img" src="https://lh3.googleusercontent.com/aida/ALJJyrBsPfc3hXhskqiOwJINpAEvdlxor8IqsNl6E84ocyZGhKM2Y288D596kgmdf1B4jy7f0mTCx8b4AT6FlU8NUN1Yje7pF3Gw7xzpa8vhgVFF2GKSczOc942I8Zh9kjC4BL2utQGH_XE4kUU6P26pRog0hugGUaeD4B050Xh3oFagvaTK6aCSJheadqhxJR3SYH37V1OnzT9RtUM00ZMxDAPqo1L0KYYbkTHyfQb7pUZ3jx0_m9IXhveCPyPz" alt="Left No Crumbs" class="w-24 h-24 rounded-lg object-cover border border-outline-warm">
+        <div class="max-w-md">
+          <h2 id="empty-title" class="font-headline text-headline-sm text-on-surface">You&#39;re all caught up!</h2>
+          <p id="empty-desc" class="font-body text-body-md text-on-surface-muted mt-1">We&#39;ll let you know when something important happens.</p>
+        </div>
+        <div id="empty-action-wrap">
+          <a href="../explore-deals/ExploreDeals.html" class="px-md py-2.5 rounded-md bg-primary hover:bg-primary-hover text-on-primary font-body text-label-lg transition-colors">Explore Deals</a>
+        </div>
+      </section>
+
+      <!-- 4. DATE-GROUPED NOTIFICATION LIST -->
+      <div id="notif-groups-container" class="flex flex-col gap-lg">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- 5. MANAGE NOTIFICATION PREFERENCES SHORTCUT CARD -->
+      <section class="bg-warm-cream rounded-lg border border-outline-warm p-md md:p-lg flex flex-wrap items-center justify-between gap-md" aria-labelledby="prefs-shortcut-heading">
+        <div class="flex items-center gap-sm">
+          <span class="w-10 h-10 rounded-md bg-primary-soft text-primary flex items-center justify-center shrink-0">
+            <i data-lucide="sliders-horizontal" class="w-5 h-5" aria-hidden="true"></i>
+          </span>
+          <div>
+            <h2 id="prefs-shortcut-heading" class="font-headline text-title-md text-on-surface">Manage Notification Preferences</h2>
+            <p class="font-body text-body-sm text-on-surface-muted">Choose which updates you want to receive.</p>
+          </div>
+        </div>
+        <a href="../customer-profile/CustomerProfile.html#account-preferences" class="px-4 py-2 rounded-md border border-outline bg-surface hover:border-primary font-body text-label-md text-on-surface transition-colors">
+          Manage Preferences
+        </a>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- DELETE CONFIRMATION MODAL -->
+  <div id="delete-notif-modal" class="hidden fixed inset-0 z-50 bg-charcoal/50 flex items-center justify-center p-md" role="dialog" aria-modal="true" aria-labelledby="del-notif-title">
+    <div class="w-full max-w-sm bg-surface rounded-lg border border-outline shadow-lg p-lg flex flex-col gap-md">
+      <h3 id="del-notif-title" class="font-headline text-title-md text-on-surface">Delete Notification?</h3>
+      <p class="font-body text-body-sm text-on-surface-muted">Are you sure you want to remove this notification from your list?</p>
+      <div class="flex justify-end gap-sm">
+        <button type="button" onclick="closeDeleteModal()" class="px-4 py-2 rounded-md border border-outline bg-surface hover:bg-warm-cream font-body text-label-md text-on-surface">Cancel</button>
+        <button type="button" onclick="confirmDeleteNotif()" class="px-4 py-2 rounded-md bg-error hover:bg-on-error-soft text-on-error font-body text-label-md">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-charcoal text-on-primary py-xl border-t border-outline">
+    <div class="max-w-[1280px] mx-auto px-md md:px-lg lg:px-xl flex flex-wrap items-center justify-between gap-md">
+      <div class="flex items-center gap-sm">
+        <span class="w-9 h-9 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0">
+          <i data-lucide="croissant" class="w-5 h-5" aria-hidden="true"></i>
+        </span>
+        <div>
+          <p class="font-headline text-title-md">LEFT NO CRUMBS</p>
+          <p class="font-body text-label-sm text-outline">Good food. Less waste.</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-lg font-body text-body-sm text-outline">
+        <a href="../landing/LeftNoCrumbsLanding.html" class="hover:text-on-primary">Home</a>
+        <a href="../explore-deals/ExploreDeals.html" class="hover:text-on-primary">Explore Deals</a>
+        <a href="../my-orders/MyOrders.html" class="hover:text-on-primary">My Orders</a>
+        <a href="../customer-profile/CustomerProfile.html" class="hover:text-on-primary">My Profile</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const CATEGORIES = ['All', 'Orders', 'Pickup & Delivery', 'Deals & Offers', 'Account'];
+
+    const BASE_NOTIFS = [
+      { id: 1, cat: 'Pickup & Delivery', group: 'Today', title: 'Ready for Pickup', msg: 'Your order is ready! You can collect it from Sweet Crumbs Bakery before 9:00 PM.', time: '10 mins ago', unread: true, icon: 'package-check', tone: 'success', actionLabel: 'View Pickup Details', actionHref: '../customer-order-details/CustomerOrderDetails.html' },
+      { id: 2, cat: 'Orders', group: 'Today', title: 'Order Preparing', msg: 'Your delicious food is being prepared by Sweet Crumbs Bakery.', time: '25 mins ago', unread: true, icon: 'chef-hat', tone: 'warning', actionLabel: 'View Order', actionHref: '../customer-order-details/CustomerOrderDetails.html' },
+      { id: 3, cat: 'Orders', group: 'Today', title: 'Order Accepted', msg: 'Sweet Crumbs Bakery has accepted your order #LNC1026.', time: '32 mins ago', unread: true, icon: 'check-circle-2', tone: 'success', actionLabel: 'Track Order', actionHref: '../customer-order-details/CustomerOrderDetails.html' },
+      { id: 4, cat: 'Orders', group: 'Today', title: 'Order Received', msg: 'Your order #LNC1026 has been placed successfully.', time: '35 mins ago', unread: false, icon: 'shopping-bag', tone: 'info', actionLabel: 'View Order', actionHref: '../customer-order-details/CustomerOrderDetails.html' },
+      { id: 5, cat: 'Deals & Offers', group: 'Today', title: 'New Discounted Food Nearby', msg: 'Fresh Oven Bakery listed Chicken Patties at 50% OFF (Rs. 150) in Gulberg III.', time: '2 hours ago', unread: true, icon: 'sparkles', tone: 'primary', actionLabel: 'Explore Deals', actionHref: '../food-details/FoodDetails.html' },
+      { id: 6, cat: 'Pickup & Delivery', group: 'Yesterday', title: 'Delivery Completed', msg: 'Your order #LNC1025 from Daily Brew Cafe has been delivered.', time: 'Yesterday, 8:05 PM', unread: false, icon: 'bike', tone: 'info', actionLabel: 'View Order', actionHref: '../customer-order-details/CustomerOrderDetails.html' },
+      { id: 7, cat: 'Deals & Offers', group: 'Yesterday', title: 'Favourite Shop Added Leftover Food', msg: 'Sugar Studio just added Chocolate Donuts at 60% OFF (Rs. 72).', time: 'Yesterday, 6:45 PM', unread: true, icon: 'heart', tone: 'primary', actionLabel: 'View Deal', actionHref: '../food-details/FoodDetails.html' },
+      { id: 8, cat: 'Orders', group: 'Earlier This Week', title: 'Order Completed', msg: 'Your order #LNC1023 has been completed. Thank you for rescuing food!', time: '3 days ago', unread: false, icon: 'award', tone: 'success', actionLabel: 'View Order', actionHref: '../customer-order-details/CustomerOrderDetails.html' },
+      { id: 9, cat: 'Orders', group: 'Earlier This Week', title: 'Order Rejected', msg: 'Unfortunately, Sugar Studio could not accept your order #LNC1021.', time: '5 days ago', unread: false, icon: 'x-circle', tone: 'error', actionLabel: 'View Details', actionHref: '../customer-order-details/CustomerOrderDetails.html' },
+      { id: 10, cat: 'Account', group: 'Older', title: 'Profile Updated Successfully', msg: 'Your contact phone number was updated in Account Settings.', time: '2 weeks ago', unread: false, icon: 'shield-check', tone: 'info', actionLabel: 'My Profile', actionHref: '../customer-profile/CustomerProfile.html' }
+    ];
+
+    let notifs = JSON.parse(JSON.stringify(BASE_NOTIFS));
+    let activeCat = 'All';
+    let openMenuId = null;
+    let pendingDeleteId = null;
+    let currentState = 'live';
+
+    function toggleMobileMenu() {
+      const drawer = document.getElementById('mobile-nav-drawer');
+      const btn = document.getElementById('mobile-menu-toggle');
+      const isHidden = drawer.classList.toggle('hidden');
+      btn.setAttribute('aria-expanded', String(!isHidden));
+    }
+
+    function toggleProfileDropdown() {
+      const dd = document.getElementById('profile-dropdown');
+      const btn = document.getElementById('profile-menu-btn');
+      const isHidden = dd.classList.toggle('hidden');
+      btn.setAttribute('aria-expanded', String(!isHidden));
+    }
+    function closeProfileDropdown() {
+      document.getElementById('profile-dropdown').classList.add('hidden');
+      document.getElementById('profile-menu-btn').setAttribute('aria-expanded', 'false');
+    }
+
+    function setWsPill(mode) {
+      const pill = document.getElementById('ws-status-pill');
+      if (mode === 'paused') {
+        pill.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-warning-soft text-on-warning-soft font-body text-label-sm';
+        pill.innerHTML = '<span class="w-2 h-2 rounded-full bg-warning"></span><span>Live notifications paused. Reconnecting…</span>';
+      } else if (mode === 'lost') {
+        pill.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-error-soft text-on-error-soft font-body text-label-sm';
+        pill.innerHTML = '<span class="w-2 h-2 rounded-full bg-error"></span><span>Disconnected</span>';
+      } else {
+        pill.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-soft text-on-success-soft font-body text-label-sm';
+        pill.innerHTML = '<span class="w-2 h-2 rounded-full bg-success"></span><span>Live updates connected</span>';
+      }
+    }
+
+    function showBanner(type, message) {
+      const banner = document.getElementById('notif-banner');
+      if (!message) {
+        banner.className = 'hidden';
+        banner.innerHTML = '';
+        return;
+      }
+      const styles = {
+        success: 'bg-success-soft border-success/30 text-on-success-soft',
+        warning: 'bg-warning-soft border-warning/30 text-on-warning-soft',
+        error: 'bg-error-soft border-error/30 text-on-error-soft',
+        info: 'bg-info-soft border-info/30 text-on-info-soft'
+      };
+      const icons = { success: 'check-circle-2', warning: 'alert-triangle', error: 'alert-circle', info: 'info' };
+      banner.className = `rounded-md border px-md py-sm flex items-center justify-between gap-sm font-body text-body-sm ${styles[type] || styles.info}`;
+      banner.innerHTML = `
+        <div class="flex items-center gap-sm">
+          <i data-lucide="${icons[type] || 'info'}" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span>${message}</span>
+        </div>
+        <button type="button" onclick="showBanner(null, '')" aria-label="Dismiss message" class="p-1 rounded-sm hover:bg-surface/40">
+          <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+      `;
+      lucide.createIcons();
+    }
+
+    function renderTabs() {
+      const container = document.getElementById('notif-tabs');
+      container.innerHTML = CATEGORIES.map(cat => {
+        const unreadInCat = cat === 'All'
+          ? notifs.filter(n => n.unread).length
+          : notifs.filter(n => n.cat === cat && n.unread).length;
+        const active = cat === activeCat;
+
+        return `
+          <button
+            type="button"
+            role="tab"
+            aria-selected="${active}"
+            onclick="selectCat('${cat.replace(/'/g, "\\'")}')"
+            class="shrink-0 inline-flex items-center gap-xs px-3 py-2 rounded-md font-body text-label-md whitespace-nowrap transition-colors ${active ? 'bg-primary text-on-primary' : 'bg-surface-muted text-on-surface hover:bg-warm-cream'}"
+          >
+            <span>${cat}</span>
+            ${unreadInCat > 0 ? `<span class="px-1.5 py-0.5 rounded-full text-label-sm tabular-nums ${active ? 'bg-surface text-primary' : 'bg-primary-soft text-on-primary-soft'}">${unreadInCat}</span>` : ''}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCat(cat) {
+      activeCat = cat;
+      renderTabs();
+      renderNotifications();
+    }
+
+    function toggleMenu(id) {
+      openMenuId = openMenuId === id ? null : id;
+      renderNotifications();
+    }
+
+    function toggleRead(id, markRead) {
+      openMenuId = null;
+      if (currentState === 'mark-read-error') {
+        showBanner('error', 'Failed to mark notification as read. Please try again.');
+        return;
+      }
+      const n = notifs.find(x => x.id === id);
+      if (!n) return;
+      n.unread = !markRead;
+      showBanner('success', markRead ? 'Notification marked as read.' : 'Notification marked as unread.');
+      renderTabs();
+      renderNotifications();
+    }
+
+    function markAllRead() {
+      if (currentState === 'count-error') {
+        showBanner('error', 'Failed to update unread count. Please retry.');
+        return;
+      }
+      notifs.forEach(n => { n.unread = false; });
+      showBanner('success', 'All notifications marked as read.');
+      renderTabs();
+      renderNotifications();
+    }
+
+    function openDeleteModal(id) {
+      openMenuId = null;
+      pendingDeleteId = id;
+      document.getElementById('delete-notif-modal').classList.remove('hidden');
+      renderNotifications();
+    }
+    function closeDeleteModal() {
+      pendingDeleteId = null;
+      document.getElementById('delete-notif-modal').classList.add('hidden');
+    }
+    function confirmDeleteNotif() {
+      if (currentState === 'delete-error') {
+        closeDeleteModal();
+        showBanner('error', 'Failed to delete notification. Please try again.');
+        return;
+      }
+      notifs = notifs.filter(n => n.id !== pendingDeleteId);
+      closeDeleteModal();
+      showBanner('success', 'Notification deleted.');
+      renderTabs();
+      renderNotifications();
+    }
+
+    function renderNotifications() {
+      const groupsEl = document.getElementById('notif-groups-container');
+      const emptyEl = document.getElementById('notif-empty-view');
+      const emptyTitle = document.getElementById('empty-title');
+      const emptyDesc = document.getElementById('empty-desc');
+      const emptyAction = document.getElementById('empty-action-wrap');
+
+      const unreadCount = notifs.filter(n => n.unread).length;
+      document.getElementById('summary-unread').textContent = unreadCount;
+      document.getElementById('summary-total').textContent = notifs.length;
+      document.getElementById('header-bell-badge').textContent = unreadCount;
+      document.getElementById('mobile-bell-badge').textContent = unreadCount;
+      document.getElementById('mark-all-btn').disabled = unreadCount === 0;
+
+      emptyEl.classList.add('hidden');
+      emptyEl.classList.remove('flex');
+      groupsEl.classList.remove('hidden');
+
+      const q = document.getElementById('notif-search-input').value.trim().toLowerCase();
+      const filtered = notifs.filter(n => {
+        if (activeCat !== 'All' && n.cat !== activeCat) return false;
+        if (q && !n.title.toLowerCase().includes(q) && !n.msg.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      if (notifs.length === 0) {
+        groupsEl.classList.add('hidden');
+        emptyEl.classList.remove('hidden');
+        emptyEl.classList.add('flex');
+        emptyTitle.textContent = "You're all caught up!";
+        emptyDesc.textContent = "We'll let you know when something important happens.";
+        emptyAction.innerHTML = '<a href="../explore-deals/ExploreDeals.html" class="px-md py-2.5 rounded-md bg-primary hover:bg-primary-hover text-on-primary font-body text-label-lg transition-colors">Explore Deals</a>';
+        return;
+      }
+
+      if (filtered.length === 0) {
+        groupsEl.classList.add('hidden');
+        emptyEl.classList.remove('hidden');
+        emptyEl.classList.add('flex');
+        if (q) {
+          emptyTitle.textContent = 'No matching notifications found.';
+          emptyDesc.textContent = 'Try another keyword or clear your search.';
+          emptyAction.innerHTML = '<button type="button" onclick="document.getElementById(\'notif-search-input\').value=\'\'; renderNotifications();" class="px-md py-2 rounded-md bg-primary hover:bg-primary-hover text-on-primary font-body text-label-md">Clear Search</button>';
+        } else {
+          emptyTitle.textContent = 'Nothing here yet.';
+          emptyDesc.textContent = 'New notifications will appear here.';
+          emptyAction.innerHTML = '';
+        }
+        return;
+      }
+
+      const groupOrder = ['Today', 'Yesterday', 'Earlier This Week', 'Older'];
+      const toneMap = {
+        primary: 'bg-primary-soft text-primary',
+        success: 'bg-success-soft text-on-success-soft',
+        warning: 'bg-warning-soft text-on-warning-soft',
+        info: 'bg-info-soft text-on-info-soft',
+        error: 'bg-error-soft text-error'
+      };
+
+      groupsEl.innerHTML = groupOrder.map(g => {
+        const items = filtered.filter(n => n.group === g);
+        if (items.length === 0) return '';
+        return `
+          <section aria-label="${g} notifications" class="flex flex-col gap-sm">
+            <h2 class="font-headline text-label-lg text-on-surface-muted uppercase tracking-wider px-1">${g}</h2>
+            <div class="flex flex-col gap-sm">
+              ${items.map(n => `
+                <article class="relative rounded-lg border p-md flex flex-col sm:flex-row sm:items-center justify-between gap-md transition-colors ${n.unread ? 'bg-warm-cream/70 border-primary/40 shadow-sm' : 'bg-surface border-outline'}">
+                  <div class="flex items-start gap-md min-w-0">
+                    <span class="w-10 h-10 rounded-md flex items-center justify-center shrink-0 ${toneMap[n.tone] || toneMap.info}">
+                      <i data-lucide="${n.icon}" class="w-5 h-5" aria-hidden="true"></i>
+                    </span>
+                    <div class="min-w-0">
+                      <div class="flex flex-wrap items-center gap-xs">
+                        ${n.unread ? '<span class="w-2 h-2 rounded-full bg-primary shrink-0" title="Unread"></span>' : ''}
+                        <h3 class="font-headline text-title-md text-on-surface">${n.title}</h3>
+                        <span class="font-body text-label-sm text-on-surface-muted">&bull; ${n.time}</span>
+                      </div>
+                      <p class="font-body text-body-sm text-on-surface-muted mt-0.5">${n.msg}</p>
+                    </div>
+                  </div>
+
+                  <div class="flex items-center gap-xs shrink-0 self-end sm:self-center">
+                    ${n.actionLabel ? `<a href="${n.actionHref}" onclick="toggleRead(${n.id}, true)" class="px-3 py-1.5 rounded-md border border-outline bg-surface hover:border-primary font-body text-label-md text-on-surface whitespace-nowrap transition-colors">${n.actionLabel}</a>` : ''}
+                    <div class="relative">
+                      <button type="button" onclick="toggleMenu(${n.id})" aria-label="Notification actions" class="w-9 h-9 rounded-md border border-outline bg-surface hover:bg-warm-cream flex items-center justify-center">
+                        <i data-lucide="more-vertical" class="w-4 h-4 text-on-surface-muted" aria-hidden="true"></i>
+                      </button>
+                      ${openMenuId === n.id ? `
+                        <div class="absolute right-0 mt-1 w-44 rounded-md bg-surface border border-outline shadow-lg py-1 z-30">
+                          <button type="button" onclick="toggleRead(${n.id}, ${n.unread})" class="w-full text-left px-3 py-2 font-body text-body-sm text-on-surface hover:bg-warm-cream">
+                            ${n.unread ? 'Mark as Read' : 'Mark as Unread'}
+                          </button>
+                          <button type="button" onclick="openDeleteModal(${n.id})" class="w-full text-left px-3 py-2 font-body text-body-sm text-error hover:bg-error-soft">
+                            Delete Notification
+                          </button>
+                        </div>
+                      ` : ''}
+                    </div>
+                  </div>
+                </article>
+              `).join('')}
+            </div>
+          </section>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    function applyNotifState(state) {
+      currentState = state;
+      notifs = JSON.parse(JSON.stringify(BASE_NOTIFS));
+      activeCat = 'All';
+      openMenuId = null;
+      document.getElementById('notif-search-input').value = '';
+      document.getElementById('notif-loading-view').classList.add('hidden');
+      document.getElementById('notif-loading-view').classList.remove('flex');
+      document.getElementById('notif-error-view').classList.add('hidden');
+      document.getElementById('notif-error-view').classList.remove('flex');
+      document.getElementById('notif-groups-container').classList.remove('hidden');
+      setWsPill('connected');
+      showBanner(null, '');
+
+      if (state === 'loading') {
+        document.getElementById('notif-groups-container').classList.add('hidden');
+        document.getElementById('notif-loading-view').classList.remove('hidden');
+        document.getElementById('notif-loading-view').classList.add('flex');
+        return;
+      }
+
+      if (state === 'load-error' || state === 'offline') {
+        document.getElementById('notif-groups-container').classList.add('hidden');
+        document.getElementById('notif-error-view').classList.remove('hidden');
+        document.getElementById('notif-error-view').classList.add('flex');
+        document.getElementById('notif-error-title').textContent = state === 'offline' ? 'Network connection lost' : 'Notifications failed to load';
+        document.getElementById('notif-error-desc').textContent = state === 'offline'
+          ? 'Please check your internet connection to receive live notifications.'
+          : 'We could not load your notifications right now. Please try again.';
+        setWsPill('lost');
+        return;
+      }
+
+      if (state === 'new-event') {
+        notifs.unshift({
+          id: 99,
+          cat: 'Pickup & Delivery',
+          group: 'Today',
+          title: 'Pickup Reminder',
+          msg: 'Reminder: Collect order #LNC1026 from Sweet Crumbs Bakery before 9:00 PM.',
+          time: 'Just now',
+          unread: true,
+          icon: 'clock',
+          tone: 'warning',
+          actionLabel: 'View Pickup Details',
+          actionHref: '../customer-order-details/CustomerOrderDetails.html'
+        });
+        showBanner('info', 'New notification received: Pickup Reminder for #LNC1026.');
+      } else if (state === 'all-read') {
+        notifs.forEach(n => { n.unread = false; });
+        showBanner('success', "All caught up! You've read all your notifications.");
+      } else if (state === 'no-notifications') {
+        notifs = [];
+      } else if (state === 'empty-category') {
+        notifs = notifs.filter(n => n.cat !== 'Account');
+        activeCat = 'Account';
+      } else if (state === 'no-search') {
+        document.getElementById('notif-search-input').value = 'Unknown Shop';
+      } else if (state === 'mark-read-error') {
+        showBanner('error', 'Failed to mark notification as read. Please try again.');
+      } else if (state === 'delete-error') {
+        showBanner('error', 'Failed to delete notification. Please try again.');
+      } else if (state === 'count-error') {
+        showBanner('error', 'Failed to update unread count.');
+      } else if (state === 'duplicate') {
+        showBanner('warning', 'Duplicate notification received and ignored.');
+      } else if (state === 'ws-paused') {
+        setWsPill('paused');
+        showBanner('warning', 'Live notifications paused. Reconnecting…');
+      } else if (state === 'server-error') {
+        showBanner('error', 'Server error while syncing notifications. Please retry.');
+      }
+
+      renderTabs();
+      renderNotifications();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      applyNotifState('live');
+      lucide.createIcons();
+    });
+  </script>
+
+
+</body></html>

@@ -1,0 +1,950 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LEFT NO CRUMBS — Good food. Less waste.</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C2410C',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#832600',
+        'primary-bright': '#F97316',
+        'on-primary-bright': '#262626',
+        'primary-soft': '#FFEDE8',
+        'on-primary-soft': '#5D1800',
+        'sunny-yellow': '#FACC15',
+        'on-sunny-yellow': '#262626',
+        'yellow-soft': '#FFF0CA',
+        'on-yellow-soft': '#3C2F00',
+        'warm-cream': '#FFF7ED',
+        'on-warm-cream': '#262626',
+        'surface': '#FFFFFF',
+        'on-surface': '#262626',
+        'surface-muted': '#F3F0EF',
+        'on-surface-muted': '#6D6D6D',
+        'charcoal': '#262626',
+        'on-charcoal': '#FFFFFF',
+        'charcoal-muted': '#ADABAA',
+        'outline': '#E4E2E1',
+        'outline-warm': '#E9E1D8',
+        'success': '#16A34A',
+        'on-success': '#002109',
+        'success-soft': '#C5FFC8',
+        'on-success-soft': '#005320',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-soft': '#FFEDEA',
+        'on-error-soft': '#690005',
+        'warning': '#D97706',
+        'on-warning': '#262626',
+        'warning-soft': '#FEF3C7',
+        'on-warning-soft': '#78350F',
+        'info': '#2563EB',
+        'on-info': '#FFFFFF',
+        'info-soft': '#EFF6FF',
+        'on-info-soft': '#1E40AF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        'section': '80px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '800' }],
+        'headline-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-surface text-on-surface font-body antialiased selection:bg-primary-soft selection:text-on-primary-soft" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- 1. STICKY NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 bg-surface border-b border-outline">
+    <div class="max-w-[1280px] mx-auto px-md md:px-lg lg:px-xl min-h-[76px] flex items-center justify-between gap-md">
+      <!-- Brand Logo -->
+      <a href="#home" class="inline-flex items-center gap-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary rounded-sm shrink-0">
+        <span class="w-10 h-10 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0">
+          <i data-lucide="croissant" class="w-5 h-5" aria-hidden="true"></i>
+        </span>
+        <span class="flex flex-col">
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface tracking-tight leading-none">LEFT NO CRUMBS</span>
+          <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-muted mt-0.5">Good food. Less waste.</span>
+        </span>
+      </a>
+
+      <!-- Desktop Center Links -->
+      <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-xl">
+        <a href="#home" data-design-text-token="label-lg" class="font-body text-label-lg text-primary hover:text-primary-hover transition-colors duration-state-change">Home</a>
+        <a href="#deals" data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change">Explore Deals</a>
+        <a href="#how-it-works" data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change">How It Works</a>
+        <a href="#impact" data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change">About Us</a>
+      </nav>
+
+      <!-- Desktop Right Auth Actions -->
+      <div class="hidden lg:flex items-center gap-sm shrink-0">
+        <!-- COMPONENT: button-nav-secondary -->
+        <button data-component-id="button-nav-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="openAuthModal(&#39;login&#39;)" class="inline-flex items-center justify-center px-md py-2.5 rounded-md bg-surface text-on-surface border border-outline font-body text-label-lg hover:bg-warm-cream hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">Log In</span>
+        </button>
+
+        <!-- COMPONENT: button-nav-primary -->
+        <button data-component-id="button-nav-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="openAuthModal(&#39;signup&#39;)" class="inline-flex items-center justify-center px-md py-2.5 rounded-md bg-primary text-on-primary font-body text-label-lg hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">Sign Up</span>
+        </button>
+      </div>
+
+      <!-- Mobile / Tablet Menu Toggle -->
+      <button id="mobile-menu-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-md bg-surface text-on-surface border border-outline hover:bg-warm-cream focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change">
+        <i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <!-- Mobile / Tablet Collapsible Navigation Drawer -->
+    <div id="mobile-nav-drawer" class="hidden lg:hidden border-t border-outline bg-surface px-md py-md">
+      <nav aria-label="Mobile navigation" class="flex flex-col gap-sm mb-md">
+        <a href="#home" class="px-sm py-2 rounded-sm font-body text-label-lg text-primary bg-primary-soft">Home</a>
+        <a href="#deals" class="px-sm py-2 rounded-sm font-body text-label-lg text-on-surface hover:bg-warm-cream">Explore Deals</a>
+        <a href="#how-it-works" class="px-sm py-2 rounded-sm font-body text-label-lg text-on-surface hover:bg-warm-cream">How It Works</a>
+        <a href="#impact" class="px-sm py-2 rounded-sm font-body text-label-lg text-on-surface hover:bg-warm-cream">About Us</a>
+      </nav>
+      <div class="grid grid-cols-2 gap-sm pt-sm border-t border-outline">
+        <button type="button" onclick="openAuthModal(&#39;login&#39;)" class="w-full inline-flex items-center justify-center px-md py-2.5 rounded-md bg-surface text-on-surface border border-outline font-body text-label-lg">Log In</button>
+        <button type="button" onclick="openAuthModal(&#39;signup&#39;)" class="w-full inline-flex items-center justify-center px-md py-2.5 rounded-md bg-primary text-on-primary font-body text-label-lg">Sign Up</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. HERO SECTION -->
+    <section id="home" class="bg-warm-cream pt-2xl pb-2xl lg:pt-3xl lg:pb-3xl">
+      <div class="max-w-[1280px] mx-auto px-md md:px-lg lg:px-xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-xl lg:gap-2xl">
+          <!-- Left Column -->
+          <div class="lg:col-span-6 flex flex-col items-start gap-lg">
+            <span data-design-text-token="label-sm" class="inline-flex items-center gap-xs px-3 py-1.5 rounded-full bg-primary-soft text-primary font-body text-label-sm uppercase tracking-wider">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
+              FIGHT FOOD WASTE. SAVE MONEY.
+            </span>
+
+            <h1 data-design-text-token="display-lg" class="font-headline text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
+              Good Food Deserves a <span class="text-primary">Second Chance.</span>
+            </h1>
+
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-muted max-w-prose text-pretty">
+              Discover delicious leftover food from your favourite local bakeries and restaurants at 50–70% off. Save money, enjoy great food, and help reduce food waste.
+            </p>
+
+            <!-- Hero CTAs -->
+            <div class="flex flex-wrap items-center gap-md w-full sm:w-auto">
+              <a href="#deals" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full sm:w-auto inline-flex items-center justify-center gap-sm px-lg py-3.5 rounded-md bg-primary text-on-primary font-body text-label-lg hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Explore Nearby Deals</span>
+                <i data-lucide="arrow-right" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              </a>
+
+              <a href="#how-it-works" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full sm:w-auto inline-flex items-center justify-center gap-sm px-lg py-3.5 rounded-md bg-surface text-on-surface border border-outline font-body text-label-lg hover:bg-surface-muted hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">How It Works</span>
+              </a>
+            </div>
+
+            <!-- Trust Indicators -->
+            <div class="flex flex-wrap items-center gap-lg pt-sm">
+              <div class="inline-flex items-center gap-xs text-on-surface">
+                <span class="w-7 h-7 rounded-full bg-sunny-yellow text-on-sunny-yellow flex items-center justify-center shrink-0">
+                  <i data-lucide="tag" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                </span>
+                <span data-design-text-token="label-md" class="font-body text-label-md">Up to 70% OFF</span>
+              </div>
+              <div class="inline-flex items-center gap-xs text-on-surface">
+                <span class="w-7 h-7 rounded-full bg-primary-soft text-primary flex items-center justify-center shrink-0">
+                  <i data-lucide="store" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                </span>
+                <span data-design-text-token="label-md" class="font-body text-label-md">Local Food Businesses</span>
+              </div>
+              <div class="inline-flex items-center gap-xs text-on-surface">
+                <span class="w-7 h-7 rounded-full bg-success-soft text-on-success-soft flex items-center justify-center shrink-0">
+                  <i data-lucide="leaf" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                </span>
+                <span data-design-text-token="label-md" class="font-body text-label-md">Less Food Waste</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Hero Food Photography + Floating Cards -->
+          <div class="lg:col-span-6 relative">
+            <div class="relative rounded-lg overflow-hidden shadow-lg border border-outline-warm bg-surface">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBfCpJjW9DMBB1fPaV7GsB5Tq_mueHmIWehtR-g-7NS80WO-JI0bP1CF2RruLq7ZYnRRm3Z6MUABCMMnEgE2A6VA9JgTLWqH2id9w5bec7hc9xctsWjz3GOULdAi33H79CpEQovBsg58iq80nEzDJ76ruePzFCkZmS6NQUzUcXFPx8J-WRlIWpWgGdTHmwBrsKf_pACgmyTpBe44QLCdD0T5NtKSUJ0z-z61qhCpbTaS2HtSUnjO59pBIbsX7w" alt="Assorted fresh bakery pastries, croissants, chocolate cupcakes, and artisan sandwiches arranged on a wooden table" class="w-full aspect-[4/3] object-cover block">
+            </div>
+
+            <!-- Floating Discount Card -->
+            <div class="mt-md sm:mt-0 sm:absolute sm:top-5 sm:right-5 bg-sunny-yellow text-on-sunny-yellow rounded-lg px-md py-sm shadow-md border border-outline-warm flex items-center gap-sm">
+              <span class="w-9 h-9 rounded-md bg-surface text-primary flex items-center justify-center shrink-0">
+                <i data-lucide="percent" class="w-4 h-4" aria-hidden="true"></i>
+              </span>
+              <div class="flex flex-col">
+                <span data-design-text-token="label-sm" class="font-body text-label-sm">Today&#39;s Special</span>
+                <span data-design-text-token="title-md" class="font-headline text-title-md tabular-nums">Up to 70% OFF</span>
+              </div>
+            </div>
+
+            <!-- Floating Nearby Deals Card -->
+            <div class="mt-sm sm:mt-0 sm:absolute sm:bottom-5 sm:left-5 bg-surface text-on-surface rounded-lg px-md py-sm shadow-md border border-outline flex items-center gap-sm">
+              <span class="w-9 h-9 rounded-md bg-primary-soft text-primary flex items-center justify-center shrink-0">
+                <i data-lucide="clock" class="w-4 h-4" aria-hidden="true"></i>
+              </span>
+              <div class="flex flex-col">
+                <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface">Fresh deals near you</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Find food before closing time</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. LOCATION SEARCH SECTION -->
+    <section aria-label="Location search" class="bg-surface py-xl border-b border-outline">
+      <div class="max-w-[1280px] mx-auto px-md md:px-lg lg:px-xl">
+        <form id="location-search-form" novalidate class="bg-surface rounded-lg border border-outline shadow-md p-md md:p-lg flex flex-col gap-md">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-sm items-stretch">
+            <!-- Location Input -->
+            <div class="lg:col-span-7 relative flex items-center">
+              <span aria-hidden="true" class="absolute left-4 text-primary pointer-events-none flex items-center">
+                <i data-lucide="map-pin" class="w-5 h-5"></i>
+              </span>
+              <label for="location-input" class="sr-only">Enter your area or allow location access</label>
+              <input id="location-input" type="text" placeholder="Enter your area or allow location access" aria-describedby="location-helper location-status-msg" class="w-full rounded-md border border-outline bg-surface pl-11 pr-md py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-2 focus:ring-primary-soft focus:outline-none">
+            </div>
+
+            <!-- Use My Location Button -->
+            <div class="lg:col-span-3">
+              <button id="use-location-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full h-full inline-flex items-center justify-center gap-sm px-md py-3 rounded-md bg-primary-soft text-on-primary-soft font-body text-label-lg hover:bg-warm-cream focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+                <i data-lucide="locate-fixed" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+                <span data-design-text-token="label-lg">Use My Location</span>
+              </button>
+            </div>
+
+            <!-- Find Deals Button -->
+            <div class="lg:col-span-2">
+              <button id="find-deals-btn" data-component-id="button-search-submit" data-component-type="button" data-component-variant="primary" type="submit" class="w-full h-full inline-flex items-center justify-center gap-sm px-lg py-3 rounded-md bg-primary text-on-primary font-body text-label-lg hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Find Deals</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-sm">
+            <p id="location-helper" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted inline-flex items-center gap-xs">
+              <i data-lucide="footprints" class="w-4 h-4 text-primary shrink-0" aria-hidden="true"></i>
+              Discover food deals within walking distance.
+            </p>
+
+            <!-- Quick Area Chips -->
+            <div class="flex flex-wrap items-center gap-xs">
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-muted mr-1">Popular:</span>
+              <button type="button" onclick="quickSelectArea(&#39;Gulberg III, Lahore&#39;)" class="px-2.5 py-1 rounded-full bg-warm-cream text-on-warm-cream border border-outline-warm font-body text-label-sm hover:border-primary transition-colors">Gulberg III</button>
+              <button type="button" onclick="quickSelectArea(&#39;Clifton Block 4, Karachi&#39;)" class="px-2.5 py-1 rounded-full bg-warm-cream text-on-warm-cream border border-outline-warm font-body text-label-sm hover:border-primary transition-colors">Clifton Block 4</button>
+              <button type="button" onclick="quickSelectArea(&#39;F-7 Markaz, Islamabad&#39;)" class="px-2.5 py-1 rounded-full bg-warm-cream text-on-warm-cream border border-outline-warm font-body text-label-sm hover:border-primary transition-colors">F-7 Markaz</button>
+            </div>
+          </div>
+
+          <!-- Dynamic Location & Search Inline Status Banner -->
+          <div id="location-status-msg" role="status" aria-live="polite" class="hidden"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 4. HOW IT WORKS SECTION -->
+    <section id="how-it-works" class="bg-surface py-2xl lg:py-section">
+      <div class="max-w-[1280px] mx-auto px-md md:px-lg lg:px-xl">
+        <div class="text-center max-w-2xl mx-auto mb-2xl flex flex-col items-center gap-sm">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
+            Saving food is easier than ever.
+          </h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted text-pretty">
+            Three simple steps to rescue fresh bakery boxes, sweets, and meals during a shop&#39;s final two hours.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-lg items-stretch">
+          <!-- Card 1 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-warm-cream text-on-warm-cream rounded-lg p-xl border border-outline-warm flex flex-col gap-md h-full">
+            <div class="w-12 h-12 rounded-md bg-surface text-primary border border-outline-warm flex items-center justify-center shrink-0">
+              <i data-lucide="store" class="w-6 h-6" aria-hidden="true"></i>
+            </div>
+            <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Discover Nearby Deals</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted text-pretty">
+              Find bakeries and restaurants selling their remaining food at amazing discounts.
+            </p>
+          </article>
+
+          <!-- Card 2 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-warm-cream text-on-warm-cream rounded-lg p-xl border border-outline-warm flex flex-col gap-md h-full">
+            <div class="w-12 h-12 rounded-md bg-surface text-primary border border-outline-warm flex items-center justify-center shrink-0">
+              <i data-lucide="shopping-bag" class="w-6 h-6" aria-hidden="true"></i>
+            </div>
+            <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Reserve Your Food</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted text-pretty">
+              Choose your favourite deals and place your order before the shop closes.
+            </p>
+          </article>
+
+          <!-- Card 3 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-warm-cream text-on-warm-cream rounded-lg p-xl border border-outline-warm flex flex-col gap-md h-full">
+            <div class="w-12 h-12 rounded-md bg-surface text-primary border border-outline-warm flex items-center justify-center shrink-0">
+              <i data-lucide="heart" class="w-6 h-6" aria-hidden="true"></i>
+            </div>
+            <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Enjoy &amp; Reduce Waste</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted text-pretty">
+              Collect delicious food while helping local businesses reduce food waste.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FEATURED DEALS SECTION -->
+    <section id="deals" class="bg-surface py-2xl lg:py-section border-t border-outline">
+      <div class="max-w-[1280px] mx-auto px-md md:px-lg lg:px-xl">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-md mb-xl">
+          <div class="flex flex-col gap-xs">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">
+              Deals worth grabbing.
+            </h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-muted">
+              Great food. Smaller prices. Less waste.
+            </p>
+          </div>
+
+          <!-- Compact State Switcher for Reviewing All Required UI States -->
+          <div class="flex flex-wrap items-center gap-xs">
+            <label for="ui-state-select" data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-muted">Preview state:</label>
+            <select id="ui-state-select" onchange="applyDemoState(this.value)" class="rounded-md border border-outline bg-surface px-3 py-1.5 font-body text-body-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-primary-soft focus:outline-none">
+              <option value="loaded">Deals Loaded (Default)</option>
+              <option value="loading">Deals Loading Skeleton</option>
+              <option value="empty">No Deals Available</option>
+              <option value="offline">Network Connection Lost</option>
+              <option value="loc-loading">Location Detecting…</option>
+              <option value="loc-detected">Location Detected</option>
+              <option value="loc-denied">Location Permission Denied</option>
+              <option value="loc-unavailable">Location Unavailable</option>
+              <option value="loc-error">Location Service Error</option>
+              <option value="search-failed">Search Request Failed</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Inline Deal Grid Status Banner (hidden by default) -->
+        <div id="deals-status-banner" class="hidden mb-lg"></div>
+
+        <!-- Responsive 4-Column Deal Grid -->
+        <div id="deals-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-lg items-stretch">
+          <!-- Card 1: Assorted Bakery Box (Closing Soon) -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface text-on-surface rounded-lg border border-outline shadow-sm overflow-hidden flex flex-col h-full hover:border-primary transition-colors duration-state-change">
+            <div class="relative aspect-[4/3] bg-surface-muted overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBwl5b4pEW_cJYxA51uxyU3mt7qWrQSxoJbJo4Y7-fdOtT484lZJPwbbN-o5UTN-v1LsMULPv81WFqw4FrqwLu7g_yuNIjGsghH0CVM2pQjCHASLhWuY0qUhJ2kp-ban4aodnGetkhglIPIoNx0DGwjSraqpjVUKRlgq6x89V45sIE4Bef2nbSXAlbwYtLBPqGizVPUyWn3b2E4xAnYPsriGg1-gshcmSfBZgPY5VIz9GiLxuielmMgbg" alt="Assorted Bakery Box filled with pastries and danishes" class="w-full h-full object-cover block">
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-sunny-yellow text-on-sunny-yellow font-body text-label-sm tabular-nums shadow-sm">
+                <span data-design-text-token="label-sm">58% OFF</span>
+              </span>
+              <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-yellow-soft text-on-yellow-soft font-body text-label-sm inline-flex items-center gap-1 shadow-sm">
+                <i data-lucide="clock" class="w-3 h-3 shrink-0" aria-hidden="true"></i>
+                <span data-design-text-token="label-sm">Closing soon</span>
+              </span>
+            </div>
+            <div class="p-md flex flex-col gap-sm flex-1">
+              <header class="flex flex-col gap-xs">
+                <h3 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Assorted Bakery Box</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Tehzeeb Bakers • Gulberg III</p>
+              </header>
+              <div class="flex items-baseline gap-sm">
+                <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-primary tabular-nums">Rs. 250</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted line-through tabular-nums">Rs. 600</span>
+              </div>
+              <div class="flex flex-col gap-xs pt-sm border-t border-outline text-on-surface-muted mt-auto">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm inline-flex items-center gap-xs tabular-nums">
+                  <i data-lucide="map-pin" class="w-4 h-4 text-primary shrink-0" aria-hidden="true"></i>
+                  0.6 km away • 4 left
+                </span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm inline-flex items-center gap-xs tabular-nums">
+                  <i data-lucide="clock" class="w-4 h-4 text-primary shrink-0" aria-hidden="true"></i>
+                  Pickup by 10:30 PM
+                </span>
+              </div>
+            </div>
+            <footer class="px-md pb-md">
+              <button type="button" onclick="openDealModal(&#39;Assorted Bakery Box&#39;, &#39;Tehzeeb Bakers • Gulberg III&#39;, &#39;Rs. 250&#39;, &#39;Rs. 600&#39;, &#39;Pickup by 10:30 PM&#39;, &#39;4 boxes left&#39;)" class="w-full inline-flex items-center justify-center px-md py-2.5 rounded-md bg-primary text-on-primary font-body text-label-lg hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">View Deal</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Card 2: Chocolate Cupcakes -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface text-on-surface rounded-lg border border-outline shadow-sm overflow-hidden flex flex-col h-full hover:border-primary transition-colors duration-state-change">
+            <div class="relative aspect-[4/3] bg-surface-muted overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBeqHS5y_g18h7vnzC43CuE9WpCYM-5NWaBz4yxkHAaJ5vgSIjNyLmtpFYbqflTQBHj-pIQepZR5qTzpZEWR4qGxMWrTmpoPhIT9q_XNUWEAP_Crqgiztuzsy9ELeUXQuiHLVYWKizCADcMrSwSKO5zYCEvnqSgjPTbY1_mjwcxyr6GhLBgbD9-XLN8kgwh0iaoRoTVavtBC5I2Knl5CpzmTkdqNAsbAYSqfmtjl7fH2DFkdRfgB_hdSc5U1PIiph1IWw" alt="Box of rich dark chocolate buttercream cupcakes" class="w-full h-full object-cover block">
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-sunny-yellow text-on-sunny-yellow font-body text-label-sm tabular-nums shadow-sm">
+                <span data-design-text-token="label-sm">65% OFF</span>
+              </span>
+            </div>
+            <div class="p-md flex flex-col gap-sm flex-1">
+              <header class="flex flex-col gap-xs">
+                <h3 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Chocolate Cupcakes</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Layers Bakeshop • DHA Phase 5</p>
+              </header>
+              <div class="flex items-baseline gap-sm">
+                <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-primary tabular-nums">Rs. 280</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted line-through tabular-nums">Rs. 800</span>
+              </div>
+              <div class="flex flex-col gap-xs pt-sm border-t border-outline text-on-surface-muted mt-auto">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm inline-flex items-center gap-xs tabular-nums">
+                  <i data-lucide="map-pin" class="w-4 h-4 text-primary shrink-0" aria-hidden="true"></i>
+                  1.1 km away • 3 left
+                </span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm inline-flex items-center gap-xs tabular-nums">
+                  <i data-lucide="clock" class="w-4 h-4 text-primary shrink-0" aria-hidden="true"></i>
+                  Pickup by 11:00 PM
+                </span>
+              </div>
+            </div>
+            <footer class="px-md pb-md">
+              <button type="button" onclick="openDealModal(&#39;Chocolate Cupcakes&#39;, &#39;Layers Bakeshop • DHA Phase 5&#39;, &#39;Rs. 280&#39;, &#39;Rs. 800&#39;, &#39;Pickup by 11:00 PM&#39;, &#39;3 boxes left&#39;)" class="w-full inline-flex items-center justify-center px-md py-2.5 rounded-md bg-primary text-on-primary font-body text-label-lg hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">View Deal</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Card 3: Fresh Sandwich Box -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface text-on-surface rounded-lg border border-outline shadow-sm overflow-hidden flex flex-col h-full hover:border-primary transition-colors duration-state-change">
+            <div class="relative aspect-[4/3] bg-surface-muted overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDgTLzHSf2SmR8GDJsQIqs_4dQ0M-f5RuOSswXDgTj5ZWQTihVrJ-fY0pdX-z8uQlUT5ETVQAp6eOy-KD204IbT63YsIXV9xJ83ErB-0z2ji4xw2aIjM-i5Pm_6SgzMW3aPBC3zUNUwQvAYRNgw35YOlWi52ienul_MMYOLXygNvKWD-xIb04HuIMz9X7OpkWqvULcWOpMHgStfkx9-XeoI0cBlwX7fH8ffHRJjefDVkhN-3lEKd7KrEUP-rQ" alt="Fresh gourmet chicken and herb sandwiches in a craft takeaway box" class="w-full h-full object-cover block">
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-sunny-yellow text-on-sunny-yellow font-body text-label-sm tabular-nums shadow-sm">
+                <span data-design-text-token="label-sm">64% OFF</span>
+              </span>
+            </div>
+            <div class="p-md flex flex-col gap-sm flex-1">
+              <header class="flex flex-col gap-xs">
+                <h3 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Fresh Sandwich Box</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Kitchen Cuisine • Clifton Block 4</p>
+              </header>
+              <div class="flex items-baseline gap-sm">
+                <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-primary tabular-nums">Rs. 270</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted line-through tabular-nums">Rs. 750</span>
+              </div>
+              <div class="flex flex-col gap-xs pt-sm border-t border-outline text-on-surface-muted mt-auto">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm inline-flex items-center gap-xs tabular-nums">
+                  <i data-lucide="map-pin" class="w-4 h-4 text-primary shrink-0" aria-hidden="true"></i>
+                  0.9 km away • 5 left
+                </span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm inline-flex items-center gap-xs tabular-nums">
+                  <i data-lucide="clock" class="w-4 h-4 text-primary shrink-0" aria-hidden="true"></i>
+                  Pickup by 10:45 PM
+                </span>
+              </div>
+            </div>
+            <footer class="px-md pb-md">
+              <button type="button" onclick="openDealModal(&#39;Fresh Sandwich Box&#39;, &#39;Kitchen Cuisine • Clifton Block 4&#39;, &#39;Rs. 270&#39;, &#39;Rs. 750&#39;, &#39;Pickup by 10:45 PM&#39;, &#39;5 boxes left&#39;)" class="w-full inline-flex items-center justify-center px-md py-2.5 rounded-md bg-primary text-on-primary font-body text-label-lg hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">View Deal</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Card 4: Croissant Collection (Expired Demo State Option / Active) -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface text-on-surface rounded-lg border border-outline shadow-sm overflow-hidden flex flex-col h-full hover:border-primary transition-colors duration-state-change">
+            <div class="relative aspect-[4/3] bg-surface-muted overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD0zLa8GHnOnC1-krnzhlSL_L01VuuTiaS8ETyu9mjLoCXq7K7p8ZFx3xMwLOBO6oyncMr1Vt3KKtRjY3RWrXIx7NzUIEDxeGKuu2Tup4Z8FNs4I7DwLfmNhrg9GUzsHpDipbQNxgC1wd_tNGW4mgFknzuwiz5F3Cp2p2yIkiGf6duf_ow8Y1AszTH2yCETZKhKk4aceOAXPqKlAILwSDi8KBYHb7PkRMSjBxCvPHJBHHi3hGHJoLR8Xb2yG6H1JnaOtrgj" alt="Golden flaky butter croissants and pain au chocolat on parchment" class="w-full h-full object-cover block">
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-sunny-yellow text-on-sunny-yellow font-body text-label-sm tabular-nums shadow-sm">
+                <span data-design-text-token="label-sm">67% OFF</span>
+              </span>
+              <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-error-soft text-on-error-soft font-body text-label-sm inline-flex items-center gap-1 shadow-sm">
+                <i data-lucide="x-circle" class="w-3 h-3 shrink-0" aria-hidden="true"></i>
+                <span data-design-text-token="label-sm">Expired</span>
+              </span>
+            </div>
+            <div class="p-md flex flex-col gap-sm flex-1">
+              <header class="flex flex-col gap-xs">
+                <h3 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Croissant Collection</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Mocambo Artisanal • F-7 Markaz</p>
+              </header>
+              <div class="flex items-baseline gap-sm">
+                <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-primary tabular-nums">Rs. 300</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted line-through tabular-nums">Rs. 900</span>
+              </div>
+              <div class="flex flex-col gap-xs pt-sm border-t border-outline text-on-surface-muted mt-auto">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm inline-flex items-center gap-xs tabular-nums">
+                  <i data-lucide="map-pin" class="w-4 h-4 text-primary shrink-0" aria-hidden="true"></i>
+                  1.4 km away • 0 left
+                </span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm inline-flex items-center gap-xs tabular-nums">
+                  <i data-lucide="clock" class="w-4 h-4 text-error shrink-0" aria-hidden="true"></i>
+                  Window ended at 10:15 PM
+                </span>
+              </div>
+            </div>
+            <footer class="px-md pb-md">
+              <button type="button" disabled class="w-full inline-flex items-center justify-center px-md py-2.5 rounded-md bg-surface-muted text-on-surface-muted font-body text-label-lg cursor-not-allowed">
+                <span data-design-text-token="label-lg">Listing Expired</span>
+              </button>
+            </footer>
+          </article>
+        </div>
+
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted mt-lg">
+          Sample listings shown for visual demonstration. Live inventory updates during each shop&#39;s final two business hours.
+        </p>
+      </div>
+    </section>
+
+    <!-- 6. IMPACT SECTION -->
+    <section id="impact" class="bg-warm-cream py-2xl lg:py-section border-t border-outline-warm">
+      <div class="max-w-[1280px] mx-auto px-md md:px-lg lg:px-xl">
+        <div class="text-center max-w-2xl mx-auto mb-2xl flex flex-col items-center gap-sm">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
+            Every saved meal makes a difference.
+          </h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">
+            Illustrative demo data — projected community impact across participating cities.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-lg items-stretch">
+          <article data-component-id="card-impact" data-component-type="card" data-component-variant="elevated" class="bg-surface text-on-surface rounded-lg p-xl border border-outline-warm shadow-sm flex flex-col items-start gap-sm h-full">
+            <span class="w-11 h-11 rounded-md bg-success-soft text-on-success-soft flex items-center justify-center shrink-0">
+              <i data-lucide="utensils" class="w-5 h-5" aria-hidden="true"></i>
+            </span>
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-primary tabular-nums">12,400+</span>
+            <h3 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Food rescued</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Fresh meals and bakery boxes saved from going unsold (demo figure).</p>
+          </article>
+
+          <article data-component-id="card-impact" data-component-type="card" data-component-variant="elevated" class="bg-surface text-on-surface rounded-lg p-xl border border-outline-warm shadow-sm flex flex-col items-start gap-sm h-full">
+            <span class="w-11 h-11 rounded-md bg-primary-soft text-primary flex items-center justify-center shrink-0">
+              <i data-lucide="store" class="w-5 h-5" aria-hidden="true"></i>
+            </span>
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-primary tabular-nums">85+</span>
+            <h3 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Local businesses supported</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Neighbourhood bakeries, sweet shops, and cafes recovering evening revenue (demo figure).</p>
+          </article>
+
+          <article data-component-id="card-impact" data-component-type="card" data-component-variant="elevated" class="bg-surface text-on-surface rounded-lg p-xl border border-outline-warm shadow-sm flex flex-col items-start gap-sm h-full">
+            <span class="w-11 h-11 rounded-md bg-yellow-soft text-on-yellow-soft flex items-center justify-center shrink-0">
+              <i data-lucide="wallet" class="w-5 h-5" aria-hidden="true"></i>
+            </span>
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-primary tabular-nums">Rs. 4.2M+</span>
+            <h3 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Money saved by customers</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Everyday savings at 50–70% off retail menu prices (demo figure).</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CALL TO ACTION SECTION -->
+    <section class="bg-primary text-on-primary py-2xl lg:py-3xl">
+      <div class="max-w-[1280px] mx-auto px-md md:px-lg lg:px-xl text-center flex flex-col items-center gap-md">
+        <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-primary text-balance">
+          Got an appetite for good deals?
+        </h2>
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-primary max-w-xl text-pretty">
+          Join Left No Crumbs and make every bite count.
+        </p>
+        <a href="#deals" class="mt-sm inline-flex items-center justify-center gap-sm px-xl py-3.5 rounded-md bg-sunny-yellow text-on-sunny-yellow font-body text-label-lg hover:bg-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-surface transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Start Exploring</span>
+          <i data-lucide="arrow-right" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- 8. CHARCOAL FOOTER -->
+  <footer class="bg-charcoal text-on-charcoal py-2xl">
+    <div class="max-w-[1280px] mx-auto px-md md:px-lg lg:px-xl">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-xl pb-xl border-b border-on-surface-muted/30">
+        <!-- Brand Column -->
+        <div class="md:col-span-5 flex flex-col gap-md">
+          <div class="inline-flex items-center gap-sm">
+            <span class="w-9 h-9 rounded-md bg-primary-bright text-on-primary-bright flex items-center justify-center shrink-0">
+              <i data-lucide="croissant" class="w-5 h-5" aria-hidden="true"></i>
+            </span>
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-on-charcoal">LEFT NO CRUMBS</span>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-charcoal-muted max-w-sm text-pretty">
+            Pakistan&#39;s food-rescue marketplace connecting you with local bakeries, sweet shops, and restaurants during their final two business hours. Good food. Less waste.
+          </p>
+        </div>
+
+        <!-- Marketplace Links -->
+        <div class="md:col-span-3 flex flex-col gap-sm">
+          <h3 data-design-text-token="label-md" class="font-body text-label-md text-on-charcoal">Marketplace</h3>
+          <ul class="flex flex-col gap-xs">
+            <li><a href="#deals" data-design-text-token="body-sm" class="font-body text-body-sm text-charcoal-muted hover:text-primary-bright transition-colors">Explore Deals</a></li>
+            <li><a href="#how-it-works" data-design-text-token="body-sm" class="font-body text-body-sm text-charcoal-muted hover:text-primary-bright transition-colors">How It Works</a></li>
+            <li><a href="#impact" data-design-text-token="body-sm" class="font-body text-body-sm text-charcoal-muted hover:text-primary-bright transition-colors">About Us</a></li>
+            <li><a href="mailto:hello@leftnocrumbs.pk" data-design-text-token="body-sm" class="font-body text-body-sm text-charcoal-muted hover:text-primary-bright transition-colors">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Legal & Social -->
+        <div class="md:col-span-4 flex flex-col gap-sm">
+          <h3 data-design-text-token="label-md" class="font-body text-label-md text-on-charcoal">Legal &amp; Community</h3>
+          <ul class="flex flex-col gap-xs mb-sm">
+            <li><a href="#privacy" onclick="openInfoToast(&#39;Privacy Policy summary opened.&#39;); return false;" data-design-text-token="body-sm" class="font-body text-body-sm text-charcoal-muted hover:text-primary-bright transition-colors">Privacy Policy</a></li>
+            <li><a href="#terms" onclick="openInfoToast(&#39;Terms and Conditions summary opened.&#39;); return false;" data-design-text-token="body-sm" class="font-body text-body-sm text-charcoal-muted hover:text-primary-bright transition-colors">Terms and Conditions</a></li>
+          </ul>
+          <div class="flex items-center gap-sm">
+            <a href="#instagram" aria-label="Left No Crumbs on Instagram" class="w-9 h-9 rounded-md bg-on-surface/10 text-on-charcoal hover:bg-primary-bright hover:text-on-primary-bright flex items-center justify-center transition-colors">
+              <i data-lucide="instagram" class="w-4 h-4" aria-hidden="true"></i>
+            </a>
+            <a href="#facebook" aria-label="Left No Crumbs on Facebook" class="w-9 h-9 rounded-md bg-on-surface/10 text-on-charcoal hover:bg-primary-bright hover:text-on-primary-bright flex items-center justify-center transition-colors">
+              <i data-lucide="facebook" class="w-4 h-4" aria-hidden="true"></i>
+            </a>
+            <a href="#twitter" aria-label="Left No Crumbs on X" class="w-9 h-9 rounded-md bg-on-surface/10 text-on-charcoal hover:bg-primary-bright hover:text-on-primary-bright flex items-center justify-center transition-colors">
+              <i data-lucide="twitter" class="w-4 h-4" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-lg flex flex-col sm:flex-row items-center justify-between gap-sm">
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-charcoal-muted">© 2026 Left No Crumbs. All rights reserved.</p>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-charcoal-muted">Installable Web App (PWA) • Pakistan</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- AUTH MODAL (Log In / Sign Up with Full Form Validation States) -->
+  <div id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title" class="hidden fixed inset-0 z-50 bg-charcoal/60 flex items-center justify-center p-md">
+    <div class="bg-surface text-on-surface rounded-lg border border-outline shadow-xl w-full max-w-md p-lg flex flex-col gap-md">
+      <div class="flex items-center justify-between gap-sm">
+        <h2 id="auth-modal-title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Log In to Left No Crumbs</h2>
+        <button type="button" onclick="closeAuthModal()" aria-label="Close modal" class="w-9 h-9 rounded-md border border-outline flex items-center justify-center hover:bg-warm-cream">
+          <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <form id="auth-form" novalidate class="flex flex-col gap-md">
+        <label class="flex flex-col gap-xs">
+          <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface">Email address</span>
+          <input id="auth-email" type="email" placeholder="you@example.pk" class="w-full rounded-md border border-outline bg-surface px-md py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-2 focus:ring-primary-soft focus:outline-none">
+          <span id="auth-email-error" class="hidden font-body text-body-sm text-error"></span>
+        </label>
+
+        <label class="flex flex-col gap-xs">
+          <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface">Password</span>
+          <input id="auth-password" type="password" placeholder="Minimum 6 characters" class="w-full rounded-md border border-outline bg-surface px-md py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-2 focus:ring-primary-soft focus:outline-none">
+          <span id="auth-password-error" class="hidden font-body text-body-sm text-error"></span>
+        </label>
+
+        <div id="auth-feedback" class="hidden"></div>
+
+        <button type="submit" id="auth-submit-btn" class="w-full inline-flex items-center justify-center px-md py-3 rounded-md bg-primary text-on-primary font-body text-label-lg hover:bg-primary-hover transition-colors">
+          Log In
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- DEAL DETAIL MODAL -->
+  <div id="deal-modal" role="dialog" aria-modal="true" aria-labelledby="deal-modal-title" class="hidden fixed inset-0 z-50 bg-charcoal/60 flex items-center justify-center p-md">
+    <div class="bg-surface text-on-surface rounded-lg border border-outline shadow-xl w-full max-w-md p-lg flex flex-col gap-md">
+      <div class="flex items-start justify-between gap-sm">
+        <div>
+          <h2 id="deal-modal-title" class="font-headline text-headline-sm text-on-surface">Deal Title</h2>
+          <p id="deal-modal-shop" class="font-body text-body-sm text-on-surface-muted">Shop Name</p>
+        </div>
+        <button type="button" onclick="closeDealModal()" aria-label="Close deal details" class="w-9 h-9 rounded-md border border-outline flex items-center justify-center hover:bg-warm-cream">
+          <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="p-md rounded-md bg-warm-cream border border-outline-warm flex items-baseline justify-between">
+        <div class="flex items-baseline gap-sm">
+          <span id="deal-modal-price" class="font-headline text-headline-md text-primary tabular-nums">Rs. 250</span>
+          <span id="deal-modal-orig" class="font-body text-body-sm text-on-surface-muted line-through tabular-nums">Rs. 600</span>
+        </div>
+        <span id="deal-modal-qty" class="font-body text-label-sm px-2.5 py-1 rounded-full bg-success-soft text-on-success-soft">4 boxes left</span>
+      </div>
+      <p id="deal-modal-pickup" class="font-body text-body-sm text-on-surface-muted inline-flex items-center gap-xs">
+        <i data-lucide="clock" class="w-4 h-4 text-primary shrink-0" aria-hidden="true"></i>
+        <span>Pickup by 10:30 PM</span>
+      </p>
+      <div id="deal-reserve-feedback" class="hidden"></div>
+      <button type="button" onclick="confirmReservation()" class="w-full inline-flex items-center justify-center px-md py-3 rounded-md bg-primary text-on-primary font-body text-label-lg hover:bg-primary-hover transition-colors">
+        Reserve This Box
+      </button>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+    });
+
+    // Mobile Menu Toggle
+    const menuToggle = document.getElementById('mobile-menu-toggle');
+    const mobileDrawer = document.getElementById('mobile-nav-drawer');
+    menuToggle.addEventListener('click', () => {
+      const isHidden = mobileDrawer.classList.toggle('hidden');
+      menuToggle.setAttribute('aria-expanded', String(!isHidden));
+    });
+
+    // Location & Search State Helpers
+    const locationInput = document.getElementById('location-input');
+    const locationStatus = document.getElementById('location-status-msg');
+    const dealsGrid = document.getElementById('deals-grid');
+    const dealsBanner = document.getElementById('deals-status-banner');
+    const defaultDealsHTML = dealsGrid.innerHTML;
+
+    function renderAlert(container, variant, icon, message) {
+      const styles = {
+        info: 'bg-primary-soft text-on-primary-soft border-outline-warm',
+        success: 'bg-success-soft text-on-success-soft border-outline',
+        warning: 'bg-yellow-soft text-on-yellow-soft border-outline-warm',
+        error: 'bg-error-soft text-on-error-soft border-outline'
+      };
+      container.className = `flex items-center justify-between gap-md p-md rounded-md border ${styles[variant]}`;
+      container.innerHTML = `
+        <div class="flex items-center gap-sm">
+          <i data-lucide="${icon}" class="w-5 h-5 shrink-0" aria-hidden="true"></i>
+          <span class="font-body text-body-sm">${message}</span>
+        </div>
+        <button type="button" onclick="this.parentElement.classList.add('hidden')" aria-label="Dismiss message" class="p-1 rounded-sm hover:bg-surface">
+          <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+      `;
+      container.classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function quickSelectArea(area) {
+      locationInput.value = area;
+      renderAlert(locationStatus, 'success', 'check-circle-2', `Showing deals near <strong>${area}</strong> within walking distance.`);
+      dealsGrid.innerHTML = defaultDealsHTML;
+      dealsBanner.classList.add('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // Use My Location (Geolocation)
+    document.getElementById('use-location-btn').addEventListener('click', () => {
+      renderAlert(locationStatus, 'info', 'loader-2', 'Requesting location access to find nearby bakeries and sweet shops…');
+      if (!navigator.geolocation) {
+        renderAlert(locationStatus, 'warning', 'map-pin-off', 'Geolocation is unavailable in this browser. Please enter your area manually.');
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(
+        () => {
+          locationInput.value = 'Gulberg III, Lahore';
+          renderAlert(locationStatus, 'success', 'check-circle-2', 'Location detected: Gulberg III, Lahore. Showing 4 nearby rescue deals.');
+        },
+        (err) => {
+          if (err.code === 1) {
+            renderAlert(locationStatus, 'warning', 'shield-alert', 'Location permission was denied. Enter your area manually below to find deals.');
+          } else if (err.code === 2) {
+            renderAlert(locationStatus, 'warning', 'map-pin-off', 'Location is currently unavailable. Try entering your neighbourhood name.');
+          } else {
+            renderAlert(locationStatus, 'error', 'alert-triangle', 'Location service error. Please type your area name and try again.');
+          }
+        },
+        { timeout: 4000 }
+      );
+    });
+
+    // Search Form Submit
+    document.getElementById('location-search-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const query = locationInput.value.trim();
+      if (!query) {
+        renderAlert(locationStatus, 'error', 'alert-circle', 'Please enter an area or neighbourhood (for example, Gulberg III or Clifton) before searching.');
+        locationInput.focus();
+        return;
+      }
+      renderAlert(locationStatus, 'info', 'loader-2', `Searching for surplus food deals near "${query}"…`);
+      setTimeout(() => {
+        if (query.toLowerCase().includes('unknown') || query.toLowerCase().includes('none')) {
+          renderAlert(locationStatus, 'warning', 'search-x', `No nearby partner shops found in "${query}" yet. Try Gulberg III, Clifton, or F-7 Markaz.`);
+          applyDemoState('empty');
+        } else {
+          renderAlert(locationStatus, 'success', 'check-circle-2', `Found 4 active food-rescue deals near ${query}.`);
+          dealsGrid.innerHTML = defaultDealsHTML;
+          dealsBanner.classList.add('hidden');
+          if (window.lucide) lucide.createIcons();
+        }
+      }, 450);
+    });
+
+    // State Switcher for All Required UI States
+    function applyDemoState(state) {
+      dealsBanner.classList.add('hidden');
+      locationStatus.classList.add('hidden');
+
+      if (state === 'loaded') {
+        dealsGrid.innerHTML = defaultDealsHTML;
+      } else if (state === 'loading') {
+        dealsGrid.innerHTML = Array(4).fill('').map(() => `
+          <div class="bg-surface rounded-lg border border-outline p-md flex flex-col gap-md animate-pulse">
+            <div class="aspect-[4/3] rounded-md bg-surface-muted"></div>
+            <div class="h-5 w-3/4 rounded-sm bg-surface-muted"></div>
+            <div class="h-4 w-1/2 rounded-sm bg-surface-muted"></div>
+            <div class="h-10 w-full rounded-md bg-surface-muted mt-auto"></div>
+          </div>
+        `).join('');
+      } else if (state === 'empty') {
+        dealsGrid.innerHTML = `
+          <div class="col-span-full bg-warm-cream rounded-lg border border-outline-warm p-2xl text-center flex flex-col items-center gap-sm">
+            <span class="w-12 h-12 rounded-full bg-surface text-primary flex items-center justify-center">
+              <i data-lucide="package-open" class="w-6 h-6" aria-hidden="true"></i>
+            </span>
+            <h3 class="font-headline text-headline-sm text-on-surface">No deals available right now</h3>
+            <p class="font-body text-body-md text-on-surface-muted max-w-md">Partner bakeries list their surplus boxes during their final two business hours. Check back around 8:30 PM or try another area.</p>
+            <button type="button" onclick="applyDemoState('loaded'); document.getElementById('ui-state-select').value='loaded';" class="mt-sm px-md py-2 rounded-md bg-primary text-on-primary font-body text-label-lg">Show Sample Deals</button>
+          </div>
+        `;
+      } else if (state === 'offline') {
+        renderAlert(dealsBanner, 'error', 'wifi-off', 'Network connection lost. Please reconnect to view live bakery inventory.');
+      } else if (state === 'loc-loading') {
+        renderAlert(locationStatus, 'info', 'loader-2', 'Detecting your current location to find bakeries within walking distance…');
+      } else if (state === 'loc-detected') {
+        locationInput.value = 'Gulberg III, Lahore';
+        renderAlert(locationStatus, 'success', 'check-circle-2', 'Location detected: Gulberg III, Lahore. Showing 4 nearby rescue deals.');
+      } else if (state === 'loc-denied') {
+        renderAlert(locationStatus, 'warning', 'shield-alert', 'Location permission was denied. Enter your area manually to explore nearby deals.');
+      } else if (state === 'loc-unavailable') {
+        renderAlert(locationStatus, 'warning', 'map-pin-off', 'Location unavailable on this device. Please type your neighbourhood name.');
+      } else if (state === 'loc-error') {
+        renderAlert(locationStatus, 'error', 'alert-triangle', 'Location service error. Please try again or enter your area manually.');
+      } else if (state === 'search-failed') {
+        renderAlert(locationStatus, 'error', 'server-crash', 'Search request failed due to a temporary server issue. Please retry.');
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // Auth Modal & Form Validation
+    const authModal = document.getElementById('auth-modal');
+    const authTitle = document.getElementById('auth-modal-title');
+    const authSubmit = document.getElementById('auth-submit-btn');
+    const authFeedback = document.getElementById('auth-feedback');
+
+    function openAuthModal(mode) {
+      authTitle.textContent = mode === 'signup' ? 'Create Your Left No Crumbs Account' : 'Log In to Left No Crumbs';
+      authSubmit.textContent = mode === 'signup' ? 'Sign Up' : 'Log In';
+      authFeedback.classList.add('hidden');
+      document.getElementById('auth-email-error').classList.add('hidden');
+      document.getElementById('auth-password-error').classList.add('hidden');
+      authModal.classList.remove('hidden');
+    }
+    function closeAuthModal() { authModal.classList.add('hidden'); }
+
+    document.getElementById('auth-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('auth-email').value.trim();
+      const pass = document.getElementById('auth-password').value;
+      const emailErr = document.getElementById('auth-email-error');
+      const passErr = document.getElementById('auth-password-error');
+      let valid = true;
+
+      if (!email) {
+        emailErr.textContent = 'Email address is required.';
+        emailErr.classList.remove('hidden');
+        valid = false;
+      } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        emailErr.textContent = 'Please enter a valid email address.';
+        emailErr.classList.remove('hidden');
+        valid = false;
+      } else {
+        emailErr.classList.add('hidden');
+      }
+
+      if (!pass || pass.length < 6) {
+        passErr.textContent = 'Password must be at least 6 characters.';
+        passErr.classList.remove('hidden');
+        valid = false;
+      } else {
+        passErr.classList.add('hidden');
+      }
+
+      if (valid) {
+        renderAlert(authFeedback, 'success', 'check-circle-2', `Welcome! Signed in as ${email}.`);
+      }
+    });
+
+    // Deal Modal
+    const dealModal = document.getElementById('deal-modal');
+    function openDealModal(title, shop, price, orig, pickup, qty) {
+      document.getElementById('deal-modal-title').textContent = title;
+      document.getElementById('deal-modal-shop').textContent = shop;
+      document.getElementById('deal-modal-price').textContent = price;
+      document.getElementById('deal-modal-orig').textContent = orig;
+      document.getElementById('deal-modal-qty').textContent = qty;
+      document.getElementById('deal-modal-pickup').querySelector('span').textContent = pickup;
+      document.getElementById('deal-reserve-feedback').classList.add('hidden');
+      dealModal.classList.remove('hidden');
+    }
+    function closeDealModal() { dealModal.classList.add('hidden'); }
+    function confirmReservation() {
+      renderAlert(document.getElementById('deal-reserve-feedback'), 'success', 'check-circle-2', 'Demo reservation confirmed! Show your pickup code at the counter before closing.');
+    }
+    function openInfoToast(msg) {
+      renderAlert(locationStatus, 'info', 'info', msg);
+      window.scrollTo({ top: 480, behavior: 'smooth' });
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,794 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Orders — LEFT NO CRUMBS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C2410C',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#832600',
+        'primary-bright': '#F97316',
+        'on-primary-bright': '#262626',
+        'primary-soft': '#FFEDE8',
+        'on-primary-soft': '#5D1800',
+        'sunny-yellow': '#FACC15',
+        'on-sunny-yellow': '#262626',
+        'yellow-soft': '#FFF0CA',
+        'on-yellow-soft': '#3C2F00',
+        'warm-cream': '#FFF7ED',
+        'on-warm-cream': '#262626',
+        'surface': '#FFFFFF',
+        'on-surface': '#262626',
+        'surface-muted': '#F3F0EF',
+        'on-surface-muted': '#6D6D6D',
+        'charcoal': '#262626',
+        'on-charcoal': '#FFFFFF',
+        'charcoal-muted': '#ADABAA',
+        'outline': '#E4E2E1',
+        'outline-warm': '#E9E1D8',
+        'success': '#16A34A',
+        'on-success': '#002109',
+        'success-soft': '#C5FFC8',
+        'on-success-soft': '#005320',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-soft': '#FFEDEA',
+        'on-error-soft': '#690005',
+        'warning': '#D97706',
+        'on-warning': '#262626',
+        'warning-soft': '#FEF3C7',
+        'on-warning-soft': '#78350F',
+        'info': '#2563EB',
+        'on-info': '#FFFFFF',
+        'info-soft': '#EFF6FF',
+        'on-info-soft': '#1E40AF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        'section': '80px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '800' }],
+        'headline-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-surface-muted text-on-surface font-body antialiased selection:bg-primary-soft selection:text-on-primary-soft" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- 1. STICKY CUSTOMER NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 bg-surface border-b border-outline">
+    <div class="max-w-[1280px] mx-auto px-md md:px-lg lg:px-xl min-h-[76px] flex items-center justify-between gap-md">
+      <!-- Left: Brand Logo -->
+      <a href="../landing/LeftNoCrumbsLanding.html" class="inline-flex items-center gap-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary rounded-sm shrink-0">
+        <span class="w-10 h-10 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0">
+          <i data-lucide="croissant" class="w-5 h-5" aria-hidden="true"></i>
+        </span>
+        <span class="flex flex-col">
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface tracking-tight leading-none">LEFT NO CRUMBS</span>
+          <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-muted mt-0.5">Good food. Less waste.</span>
+        </span>
+      </a>
+
+      <!-- Center: Customer Links (My Orders Active) -->
+      <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-xl">
+        <a href="../explore-deals/ExploreDeals.html" class="font-body text-label-lg text-on-surface hover:text-primary transition-colors">Explore Deals</a>
+        <a href="#my-orders" class="font-body text-label-lg text-primary font-semibold transition-colors" aria-current="page">My Orders</a>
+        <a href="../landing/LeftNoCrumbsLanding.html#impact" class="font-body text-label-lg text-on-surface hover:text-primary transition-colors">About</a>
+      </nav>
+
+      <!-- Right: Location Indicator, Notification Bell, Profile Avatar -->
+      <div class="hidden lg:flex items-center gap-sm shrink-0">
+        <a href="../explore-deals/ExploreDeals.html" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-md border border-outline bg-warm-cream hover:border-primary font-body text-label-md text-on-surface transition-colors">
+          <i data-lucide="map-pin" class="w-4 h-4 text-primary shrink-0" aria-hidden="true"></i>
+          <span class="max-w-[140px] truncate">Gulberg III, Lahore</span>
+        </a>
+
+        <button type="button" onclick="showBanner(&#39;info&#39;, &#39;Order #LNC1026 from Sweet Crumbs Bakery is ready for pickup before 9:00 PM.&#39;)" aria-label="Notifications" class="relative w-10 h-10 rounded-md border border-outline bg-surface hover:bg-warm-cream flex items-center justify-center transition-colors">
+          <i data-lucide="bell" class="w-4 h-4 text-on-surface" aria-hidden="true"></i>
+          <span class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-primary text-on-primary font-body text-label-sm flex items-center justify-center tabular-nums">2</span>
+        </button>
+
+        <div class="relative">
+          <button type="button" id="profile-menu-btn" onclick="toggleProfileDropdown()" aria-expanded="false" aria-haspopup="true" class="inline-flex items-center gap-xs p-1 pr-2 rounded-md border border-outline bg-surface hover:bg-warm-cream transition-colors">
+            <span class="w-8 h-8 rounded-sm bg-primary text-on-primary font-headline text-label-sm flex items-center justify-center">AK</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-on-surface-muted" aria-hidden="true"></i>
+          </button>
+
+          <div id="profile-dropdown" class="hidden absolute right-0 mt-2 w-48 rounded-md bg-surface border border-outline shadow-lg py-1 z-50" role="menu">
+            <div class="px-3 py-2 border-b border-outline">
+              <p class="font-headline text-label-md text-on-surface">Ahmed Khan</p>
+              <p class="font-body text-label-sm text-on-surface-muted truncate">ahmed@example.com</p>
+            </div>
+            <a href="#my-orders" onclick="closeProfileDropdown()" class="flex items-center gap-2 px-3 py-2 font-body text-body-sm text-primary bg-primary-soft/50" role="menuitem">
+              <i data-lucide="receipt" class="w-4 h-4" aria-hidden="true"></i>
+              <span>My Orders</span>
+            </a>
+            <a href="../cart/ShoppingCart.html" onclick="closeProfileDropdown()" class="flex items-center gap-2 px-3 py-2 font-body text-body-sm text-on-surface hover:bg-warm-cream" role="menuitem">
+              <i data-lucide="shopping-bag" class="w-4 h-4 text-on-surface-muted" aria-hidden="true"></i>
+              <span>Shopping Cart</span>
+            </a>
+            <a href="../login/CustomerLogin.html" class="flex items-center gap-2 px-3 py-2 font-body text-body-sm text-error hover:bg-error-soft border-t border-outline" role="menuitem">
+              <i data-lucide="log-out" class="w-4 h-4" aria-hidden="true"></i>
+              <span>Logout</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile / Tablet Right Actions -->
+      <div class="flex lg:hidden items-center gap-xs">
+        <button type="button" onclick="showBanner(&#39;info&#39;, &#39;Order #LNC1026 is ready for pickup.&#39;)" aria-label="Notifications" class="relative w-10 h-10 rounded-md border border-outline bg-surface flex items-center justify-center">
+          <i data-lucide="bell" class="w-4 h-4 text-on-surface" aria-hidden="true"></i>
+          <span class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-primary text-on-primary font-body text-label-sm flex items-center justify-center tabular-nums">2</span>
+        </button>
+        <button id="mobile-menu-toggle" type="button" onclick="toggleMobileMenu()" aria-label="Toggle navigation menu" aria-expanded="false" class="w-10 h-10 rounded-md border border-outline bg-surface flex items-center justify-center hover:bg-warm-cream">
+          <i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile / Tablet Collapsible Drawer -->
+    <div id="mobile-nav-drawer" class="hidden lg:hidden border-t border-outline bg-surface px-md py-md">
+      <nav aria-label="Mobile navigation" class="flex flex-col gap-xs mb-md">
+        <a href="../explore-deals/ExploreDeals.html" class="px-sm py-2 rounded-sm font-body text-label-lg text-on-surface hover:bg-warm-cream">Explore Deals</a>
+        <a href="#my-orders" class="px-sm py-2 rounded-sm font-body text-label-lg text-primary bg-primary-soft">My Orders</a>
+        <a href="../landing/LeftNoCrumbsLanding.html#impact" class="px-sm py-2 rounded-sm font-body text-label-lg text-on-surface hover:bg-warm-cream">About</a>
+      </nav>
+      <div class="flex flex-col gap-xs pt-sm border-t border-outline">
+        <a href="../cart/ShoppingCart.html" class="px-sm py-2 rounded-sm font-body text-body-sm text-on-surface hover:bg-warm-cream">Shopping Cart</a>
+        <a href="../login/CustomerLogin.html" class="px-sm py-2 rounded-sm font-body text-body-sm text-error hover:bg-error-soft">Logout</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="my-orders" class="py-lg min-h-[calc(1024px-160px)]" data-stitch-vh="min-h-[calc(1024px-160px)]===min-h-[calc(100vh-160px)]">
+    <div class="max-w-[1280px] mx-auto px-md md:px-lg lg:px-xl flex flex-col gap-lg">
+
+      <!-- 2. PAGE TITLE + LIVE PILL + STATE SWITCHER -->
+      <div class="flex flex-wrap items-end justify-between gap-md">
+        <div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">My Orders</h1>
+          <p class="font-body text-body-md text-on-surface-muted mt-0.5">Keep track of your rescued food and past orders.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-sm min-w-0 max-w-full">
+          <span id="ws-status-pill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-soft text-on-success-soft font-body text-label-sm">
+            <span class="w-2 h-2 rounded-full bg-success"></span>
+            <span>Live updates connected</span>
+          </span>
+
+          <div class="flex items-center gap-xs min-w-0 max-w-full">
+            <label for="myorders-state-select" class="font-body text-label-sm text-on-surface-muted shrink-0">State:</label>
+            <select id="myorders-state-select" onchange="applyOrdersState(this.value)" class="min-w-0 max-w-full rounded-md border border-outline bg-surface px-2.5 py-1.5 font-body text-body-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-primary-soft focus:outline-none">
+              <option value="live">Orders Loaded (Default)</option>
+              <option value="status-update">Live: Order Status Updated</option>
+              <option value="cancel-success">Success: Order Cancelled</option>
+              <option value="cancel-disallowed">Error: Cancellation Not Allowed</option>
+              <option value="already-cancelled">Error: Already Cancelled</option>
+              <option value="order-again-soldout">Error: Listing Sold Out (Order Again)</option>
+              <option value="shop-unavailable">Error: Shop Unavailable</option>
+              <option value="details-unavailable">Error: Order Details Unavailable</option>
+              <option value="no-orders">Empty: No Orders Yet</option>
+              <option value="no-active">Empty: No Active Orders</option>
+              <option value="no-search">Empty: No Search Results</option>
+              <option value="load-error">Error: Orders Failed to Load</option>
+              <option value="offline">Error: Internet Connection Lost</option>
+              <option value="ws-paused">WebSocket: Live Updates Paused</option>
+              <option value="server-error">Error: Server Error Updating Order</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. SUMMARY CARDS (3 Cards, 2-col on mobile, 3-col on desktop) -->
+      <section class="grid grid-cols-2 md:grid-cols-3 gap-md" aria-label="Order summary">
+        <article class="bg-surface rounded-lg border border-outline shadow-sm p-md md:p-lg flex items-center justify-between gap-sm">
+          <div>
+            <p class="font-body text-label-md text-on-surface-muted">Active Orders</p>
+            <p id="kpi-active" class="font-headline text-headline-md text-primary tabular-nums">3</p>
+          </div>
+          <span class="w-10 h-10 rounded-md bg-primary-soft text-primary flex items-center justify-center shrink-0">
+            <i data-lucide="clock" class="w-5 h-5" aria-hidden="true"></i>
+          </span>
+        </article>
+
+        <article class="bg-surface rounded-lg border border-outline shadow-sm p-md md:p-lg flex items-center justify-between gap-sm">
+          <div>
+            <p class="font-body text-label-md text-on-surface-muted">Completed Orders</p>
+            <p id="kpi-completed" class="font-headline text-headline-md text-on-success-soft tabular-nums">1</p>
+          </div>
+          <span class="w-10 h-10 rounded-md bg-success-soft text-on-success-soft flex items-center justify-center shrink-0">
+            <i data-lucide="check-circle-2" class="w-5 h-5" aria-hidden="true"></i>
+          </span>
+        </article>
+
+        <article class="col-span-2 md:col-span-1 bg-surface rounded-lg border border-outline shadow-sm p-md md:p-lg flex items-center justify-between gap-sm">
+          <div>
+            <p class="font-body text-label-md text-on-surface-muted">Total Food Rescued</p>
+            <p id="kpi-rescued" class="font-headline text-headline-md text-on-surface tabular-nums">11 portions</p>
+          </div>
+          <span class="w-10 h-10 rounded-md bg-yellow-soft text-on-yellow-soft flex items-center justify-center shrink-0">
+            <i data-lucide="sparkles" class="w-5 h-5" aria-hidden="true"></i>
+          </span>
+        </article>
+      </section>
+
+      <!-- TOAST / LIVE BANNER -->
+      <div id="orders-banner" role="alert" aria-live="polite" class="hidden"></div>
+
+      <!-- 4. ORDER FILTERS (Tabs + Search + Date Filter) -->
+      <section class="bg-surface rounded-lg border border-outline shadow-sm p-md flex flex-col gap-md" aria-label="Order filters">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-md">
+          <!-- Filter Tabs (Horizontally scrollable on mobile) -->
+          <div id="order-tabs" class="flex items-center gap-xs overflow-x-auto pb-1 lg:pb-0" role="tablist" aria-label="Filter orders by status">
+            <button type="button" role="tab" aria-selected="true" onclick="setOrderTab(&#39;all&#39;)" data-tab="all" class="order-tab shrink-0 px-3 py-2 rounded-md bg-primary text-on-primary font-body text-label-md whitespace-nowrap">All Orders</button>
+            <button type="button" role="tab" aria-selected="false" onclick="setOrderTab(&#39;active&#39;)" data-tab="active" class="order-tab shrink-0 px-3 py-2 rounded-md bg-surface-muted text-on-surface hover:bg-warm-cream font-body text-label-md whitespace-nowrap">Active</button>
+            <button type="button" role="tab" aria-selected="false" onclick="setOrderTab(&#39;completed&#39;)" data-tab="completed" class="order-tab shrink-0 px-3 py-2 rounded-md bg-surface-muted text-on-surface hover:bg-warm-cream font-body text-label-md whitespace-nowrap">Completed</button>
+            <button type="button" role="tab" aria-selected="false" onclick="setOrderTab(&#39;cancelled&#39;)" data-tab="cancelled" class="order-tab shrink-0 px-3 py-2 rounded-md bg-surface-muted text-on-surface hover:bg-warm-cream font-body text-label-md whitespace-nowrap">Cancelled</button>
+          </div>
+
+          <!-- Search + Date Filter -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-sm">
+            <div class="relative flex-1 sm:w-64">
+              <i data-lucide="search" class="w-4 h-4 text-on-surface-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"></i>
+              <label for="order-search-input" class="sr-only">Search by shop name or order ID</label>
+              <input id="order-search-input" type="text" oninput="renderOrders()" placeholder="Search by shop name or order ID…" class="w-full pl-9 pr-3 py-2 rounded-md border border-outline bg-surface font-body text-body-sm text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-2 focus:ring-primary-soft focus:outline-none">
+            </div>
+
+            <div>
+              <label for="order-date-filter" class="sr-only">Filter by date</label>
+              <select id="order-date-filter" onchange="renderOrders()" class="w-full sm:w-auto rounded-md border border-outline bg-surface px-3 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-primary-soft focus:outline-none">
+                <option value="all">All Dates</option>
+                <option value="today">Today</option>
+                <option value="week">Last 7 Days</option>
+                <option value="month">Last 30 Days</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. ORDER LIST / EMPTY / ERROR VIEWS -->
+      <div id="orders-list" class="flex flex-col gap-md">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Empty: No Orders Yet -->
+      <section id="empty-no-orders" class="hidden bg-surface rounded-lg border border-outline shadow-sm p-xl text-center flex-col items-center gap-md">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBsPfc3hXhskqiOwJINpAEvdlxor8IqsNl6E84ocyZGhKM2Y288D596kgmdf1B4jy7f0mTCx8b4AT6FlU8NUN1Yje7pF3Gw7xzpa8vhgVFF2GKSczOc942I8Zh9kjC4BL2utQGH_XE4kUU6P26pRog0hugGUaeD4B050Xh3oFagvaTK6aCSJheadqhxJR3SYH37V1OnzT9RtUM00ZMxDAPqo1L0KYYbkTHyfQb7pUZ3jx0_m9IXhveCPyPz" alt="Food rescue bag" class="w-28 h-28 rounded-lg object-cover border border-outline-warm">
+        <div class="max-w-md">
+          <h2 class="font-headline text-headline-sm text-on-surface">Your food rescue journey starts here!</h2>
+          <p class="font-body text-body-md text-on-surface-muted mt-1">Explore nearby deals and save delicious food from going to waste.</p>
+        </div>
+        <a href="../explore-deals/ExploreDeals.html" class="px-lg py-2.5 rounded-md bg-primary hover:bg-primary-hover text-on-primary font-body text-label-lg transition-colors">Explore Deals</a>
+      </section>
+
+      <!-- Empty: No Active Orders -->
+      <section id="empty-no-active" class="hidden bg-surface rounded-lg border border-outline shadow-sm p-xl text-center flex-col items-center gap-sm">
+        <span class="w-12 h-12 rounded-full bg-success-soft text-success flex items-center justify-center">
+          <i data-lucide="check-circle-2" class="w-6 h-6" aria-hidden="true"></i>
+        </span>
+        <h2 class="font-headline text-headline-sm text-on-surface">You&#39;re all caught up!</h2>
+        <p class="font-body text-body-md text-on-surface-muted">You don&#39;t have any active orders right now.</p>
+      </section>
+
+      <!-- Empty: No Search Results -->
+      <section id="empty-no-search" class="hidden bg-surface rounded-lg border border-outline shadow-sm p-xl text-center flex-col items-center gap-md">
+        <span class="w-12 h-12 rounded-full bg-warm-cream text-primary flex items-center justify-center">
+          <i data-lucide="search-x" class="w-6 h-6" aria-hidden="true"></i>
+        </span>
+        <div>
+          <h2 class="font-headline text-headline-sm text-on-surface">No orders found.</h2>
+          <p class="font-body text-body-md text-on-surface-muted mt-1">Try another order ID or shop name.</p>
+        </div>
+        <button type="button" onclick="clearSearch()" class="px-md py-2 rounded-md bg-primary hover:bg-primary-hover text-on-primary font-body text-label-lg transition-colors">Clear Search</button>
+      </section>
+
+      <!-- Error / Offline View -->
+      <section id="orders-error-view" class="hidden bg-surface rounded-lg border border-error/30 p-xl text-center flex-col items-center gap-md">
+        <span class="w-12 h-12 rounded-full bg-error-soft text-error flex items-center justify-center">
+          <i data-lucide="wifi-off" class="w-6 h-6" aria-hidden="true"></i>
+        </span>
+        <div class="max-w-md">
+          <h2 id="orders-error-title" class="font-headline text-headline-sm text-on-surface">Orders failed to load</h2>
+          <p id="orders-error-desc" class="font-body text-body-md text-on-surface-muted mt-1">We couldn&#39;t load your order history right now. Please check your connection and try again.</p>
+        </div>
+        <button type="button" onclick="applyOrdersState(&#39;live&#39;)" class="inline-flex items-center gap-xs px-md py-2.5 rounded-md bg-primary hover:bg-primary-hover text-on-primary font-body text-label-lg transition-colors">
+          <i data-lucide="refresh-cw" class="w-4 h-4" aria-hidden="true"></i>
+          <span>Retry</span>
+        </button>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-charcoal text-on-primary py-xl border-t border-outline">
+    <div class="max-w-[1280px] mx-auto px-md md:px-lg lg:px-xl flex flex-wrap items-center justify-between gap-md">
+      <div class="flex items-center gap-sm">
+        <span class="w-9 h-9 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0">
+          <i data-lucide="croissant" class="w-5 h-5" aria-hidden="true"></i>
+        </span>
+        <div>
+          <p class="font-headline text-title-md">LEFT NO CRUMBS</p>
+          <p class="font-body text-label-sm text-outline">Good food. Less waste.</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-lg font-body text-body-sm text-outline">
+        <a href="../landing/LeftNoCrumbsLanding.html" class="hover:text-on-primary">Home</a>
+        <a href="../explore-deals/ExploreDeals.html" class="hover:text-on-primary">Explore Deals</a>
+        <a href="../business-register/BusinessRegistration.html" class="hover:text-on-primary">Partner With Us</a>
+        <a href="../business-login/BusinessLogin.html" class="hover:text-on-primary">Business Portal</a>
+      </div>
+    </div>
+  </footer>
+
+  <script data-stitch-original-script="bb5f60cebfab15bf===../../images/deal_cake_slice.jpg|||61aa6ce7aa57b146===../../images/deal_sandwich_box.jpg|||7fec3bd0d67edf59===../../images/deal_bakery_box.jpg|||348beaa821cc8efb===../../images/deal_chocolate_donuts.jpg|||87036f829c48caa8===../../images/deal_croissant_collection.jpg|||6b1992b28342df00===../../images/deal_chocolate_cupcakes.jpg">
+    const BASE_ORDERS = [
+      {
+        id: '#LNC1026',
+        shop: 'Sweet Crumbs Bakery',
+        food: 'Chocolate Brownies',
+        qty: 2,
+        total: 320,
+        method: 'Pickup',
+        status: 'Ready for Pickup',
+        stage: 3,
+        dateLabel: 'Today, 7:15 PM',
+        dateBucket: 'today',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrDSHIZMW4FN7uKagtBphjyEPBAdSdbVQswK-XsFHSJnSt6iuf6ISEUhgpsrkiB363aqAmweNa3e0ZpAjPwV2fSGyDVl_ozMk6lYIAIa6f_h6hx0pw4XskFuUJ-zagIwxzB8NXGwpbVoU4qYJrmnOu683ZJoHtcTQK6n1EyfgG3qEX_NTEuPQApZ3qVcwCar42e9mGBLRXb-BjrhbMBwGueOvEIDIQa9TudwLRDKvF5ji-EmefR__pLwKw',
+        phone: '+92 300 4455667',
+        canCancel: false
+      },
+      {
+        id: '#LNC1025',
+        shop: 'Daily Brew Cafe',
+        food: 'Chicken Sandwiches',
+        qty: 1,
+        total: 175,
+        method: 'Shop Delivery',
+        status: 'Out for Delivery',
+        stage: 3,
+        dateLabel: 'Today, 6:40 PM',
+        dateBucket: 'today',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrDgTLzHSf2SmR8GDJsQIqs_4dQ0M-f5RuOSswXDgTj5ZWQTihVrJ-fY0pdX-z8uQlUT5ETVQAp6eOy-KD204IbT63YsIXV9xJ83ErB-0z2ji4xw2aIjM-i5Pm_6SgzMW3aPBC3zUNUwQvAYRNgw35YOlWi52ienul_MMYOLXygNvKWD-xIb04HuIMz9X7OpkWqvULcWOpMHgStfkx9-XeoI0cBlwX7fH8ffHRJjefDVkhN-3lEKd7KrEUP-rQ',
+        phone: '+92 321 7788990',
+        canCancel: false
+      },
+      {
+        id: '#LNC1024',
+        shop: 'Lahore Bakers',
+        food: 'Fresh Cream Pastries',
+        qty: 3,
+        total: 450,
+        method: 'Pickup',
+        status: 'Preparing',
+        stage: 2,
+        dateLabel: 'Today, 6:10 PM',
+        dateBucket: 'today',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrBwl5b4pEW_cJYxA51uxyU3mt7qWrQSxoJbJo4Y7-fdOtT484lZJPwbbN-o5UTN-v1LsMULPv81WFqw4FrqwLu7g_yuNIjGsghH0CVM2pQjCHASLhWuY0qUhJ2kp-ban4aodnGetkhglIPIoNx0DGwjSraqpjVUKRlgq6x89V45sIE4Bef2nbSXAlbwYtLBPqGizVPUyWn3b2E4xAnYPsriGg1-gshcmSfBZgPY5VIz9GiLxuielmMgbg',
+        phone: '+92 333 1122334',
+        canCancel: false
+      },
+      {
+        id: '#LNC1023',
+        shop: 'Royal Sweets',
+        food: 'Assorted Mithai Box',
+        qty: 1,
+        total: 480,
+        method: 'Pickup',
+        status: 'Completed',
+        stage: 4,
+        dateLabel: 'Yesterday, 8:20 PM',
+        dateBucket: 'week',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrDsTxRp0fBXmjpzkc8H_ZEM96y9xwfUZHP6_kCDVYFAJj-L622J_DukwiopCujvWb7NJaluZccj78cuRaprdT0h-nuq143-qTBG4N-bnkywESfZinBpIzxwgTzwenySYyuUUmucooGaFn7hYufW3BUPuwsYl3C6wVT2Bg5eZW1eA-yrLsgEB87jdMlTwwHzmk0KzOg5PpUt6NAOBcfngbFNqxqNEuzNbaUXEMYAcR6VckAvMrGH6EZ1YXS8m4b-X24',
+        canCancel: false
+      },
+      {
+        id: '#LNC1022',
+        shop: 'Morning Oven',
+        food: 'Butter Croissants',
+        qty: 2,
+        total: 150,
+        method: 'Pickup',
+        status: 'Cancelled',
+        stage: -1,
+        dateLabel: '3 days ago',
+        dateBucket: 'week',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrD0zLa8GHnOnC1-krnzhlSL_L01VuuTiaS8ETyu9mjLoCXq7K7p8ZFx3xMwLOBO6oyncMr1Vt3KKtRjY3RWrXIx7NzUIEDxeGKuu2Tup4Z8FNs4I7DwLfmNhrg9GUzsHpDipbQNxgC1wd_tNGW4mgFknzuwiz5F3Cp2p2yIkiGf6duf_ow8Y1AszTH2yCETZKhKk4aceOAXPqKlAILwSDi8KBYHb7PkRMSjBxCvPHJBHHi3hGHJoLR8Xb2yG6H1JnaOtrgj',
+        reason: 'Cancelled by customer before shop preparation.'
+      },
+      {
+        id: '#LNC1021',
+        shop: 'Sugar Studio',
+        food: 'Chocolate Cupcakes',
+        qty: 2,
+        total: 180,
+        method: 'Pickup',
+        status: 'Rejected',
+        stage: -1,
+        dateLabel: '12 days ago',
+        dateBucket: 'month',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrBeqHS5y_g18h7vnzC43CuE9WpCYM-5NWaBz4yxkHAaJ5vgSIjNyLmtpFYbqflTQBHj-pIQepZR5qTzpZEWR4qGxMWrTmpoPhIT9q_XNUWEAP_Crqgiztuzsy9ELeUXQuiHLVYWKizCADcMrSwSKO5zYCEvnqSgjPTbY1_mjwcxyr6GhLBgbD9-XLN8kgwh0iaoRoTVavtBC5I2Knl5CpzmTkdqNAsbAYSqfmtjl7fH2DFkdRfgB_hdSc5U1PIiph1IWw',
+        reason: 'Shop ran out of remaining stock before closing.'
+      }
+    ];
+
+    let orders = JSON.parse(JSON.stringify(BASE_ORDERS));
+    let activeTab = 'all';
+    let currentState = 'live';
+
+    function toggleMobileMenu() {
+      const drawer = document.getElementById('mobile-nav-drawer');
+      const btn = document.getElementById('mobile-menu-toggle');
+      const isHidden = drawer.classList.toggle('hidden');
+      btn.setAttribute('aria-expanded', String(!isHidden));
+    }
+
+    function toggleProfileDropdown() {
+      const dd = document.getElementById('profile-dropdown');
+      const btn = document.getElementById('profile-menu-btn');
+      const isHidden = dd.classList.toggle('hidden');
+      btn.setAttribute('aria-expanded', String(!isHidden));
+    }
+    function closeProfileDropdown() {
+      document.getElementById('profile-dropdown').classList.add('hidden');
+      document.getElementById('profile-menu-btn').setAttribute('aria-expanded', 'false');
+    }
+
+    function setWsPill(mode) {
+      const pill = document.getElementById('ws-status-pill');
+      if (mode === 'paused') {
+        pill.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-warning-soft text-on-warning-soft font-body text-label-sm';
+        pill.innerHTML = '<span class="w-2 h-2 rounded-full bg-warning"></span><span>Live updates paused. Reconnecting…</span>';
+      } else if (mode === 'lost') {
+        pill.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-error-soft text-on-error-soft font-body text-label-sm';
+        pill.innerHTML = '<span class="w-2 h-2 rounded-full bg-error"></span><span>Connection lost</span>';
+      } else {
+        pill.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-soft text-on-success-soft font-body text-label-sm';
+        pill.innerHTML = '<span class="w-2 h-2 rounded-full bg-success"></span><span>Live updates connected</span>';
+      }
+    }
+
+    function showBanner(type, message) {
+      const banner = document.getElementById('orders-banner');
+      if (!message) {
+        banner.className = 'hidden';
+        banner.innerHTML = '';
+        return;
+      }
+      const styles = {
+        success: 'bg-success-soft border-success/30 text-on-success-soft',
+        warning: 'bg-warning-soft border-warning/30 text-on-warning-soft',
+        error: 'bg-error-soft border-error/30 text-on-error-soft',
+        info: 'bg-info-soft border-info/30 text-on-info-soft'
+      };
+      const icons = { success: 'check-circle-2', warning: 'alert-triangle', error: 'alert-circle', info: 'info' };
+      banner.className = `rounded-md border px-md py-sm flex items-center justify-between gap-sm font-body text-body-sm ${styles[type] || styles.info}`;
+      banner.innerHTML = `
+        <div class="flex items-center gap-sm">
+          <i data-lucide="${icons[type] || 'info'}" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span>${message}</span>
+        </div>
+        <button type="button" onclick="showBanner(null, '')" aria-label="Dismiss message" class="p-1 rounded-sm hover:bg-surface/40">
+          <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+      `;
+      lucide.createIcons();
+    }
+
+    function setOrderTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll('.order-tab').forEach(btn => {
+        const isSelected = btn.dataset.tab === tab;
+        btn.setAttribute('aria-selected', String(isSelected));
+        btn.className = isSelected
+          ? 'order-tab shrink-0 px-3 py-2 rounded-md bg-primary text-on-primary font-body text-label-md whitespace-nowrap'
+          : 'order-tab shrink-0 px-3 py-2 rounded-md bg-surface-muted text-on-surface hover:bg-warm-cream font-body text-label-md whitespace-nowrap';
+      });
+      renderOrders();
+    }
+
+    function clearSearch() {
+      document.getElementById('order-search-input').value = '';
+      document.getElementById('order-date-filter').value = 'all';
+      setOrderTab('all');
+    }
+
+    function statusBadge(status) {
+      const map = {
+        'New': 'bg-info-soft text-on-info-soft',
+        'Accepted': 'bg-success-soft text-on-success-soft',
+        'Preparing': 'bg-warning-soft text-on-warning-soft',
+        'Ready for Pickup': 'bg-success-soft text-on-success-soft',
+        'Out for Delivery': 'bg-info-soft text-on-info-soft',
+        'Completed': 'bg-success-soft text-on-success-soft border border-success/40',
+        'Rejected': 'bg-error-soft text-on-error-soft',
+        'Cancelled': 'bg-surface-muted text-on-surface-muted'
+      };
+      return `<span class="px-2.5 py-0.5 rounded-full font-body text-label-sm whitespace-nowrap ${map[status] || 'bg-surface-muted text-on-surface'}">${status}</span>`;
+    }
+
+    function renderProgressBar(order) {
+      if (order.stage < 0 || order.status === 'Completed') return '';
+      const steps = order.method === 'Shop Delivery'
+        ? ['Order Placed', 'Shop Accepted', 'Preparing', 'Out for Delivery', 'Delivered']
+        : ['Order Placed', 'Shop Accepted', 'Preparing', 'Ready', 'Completed'];
+
+      return `
+        <div class="pt-sm border-t border-outline">
+          <div class="grid grid-cols-5 gap-1">
+            ${steps.map((label, idx) => {
+              const done = idx < order.stage;
+              const current = idx === order.stage;
+              const barCls = done ? 'bg-success' : current ? 'bg-primary' : 'bg-outline';
+              const textCls = current ? 'text-primary font-medium' : done ? 'text-on-surface' : 'text-on-surface-muted';
+              return `
+                <div class="flex flex-col gap-1">
+                  <div class="h-1.5 rounded-full ${barCls}"></div>
+                  <span class="font-body text-label-sm leading-tight truncate ${textCls}">${label}</span>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function handleOrderAgain(id) {
+      if (currentState === 'order-again-soldout') {
+        showBanner('error', 'Food listing is sold out and no longer available for Order Again.');
+        return;
+      }
+      if (currentState === 'shop-unavailable') {
+        showBanner('error', 'This shop is currently unavailable.');
+        return;
+      }
+      window.location.href = '../food-details/FoodDetails.html';
+    }
+
+    function handleViewDetails() {
+      if (currentState === 'details-unavailable') {
+        showBanner('error', 'Order details are temporarily unavailable. Please try again.');
+        return;
+      }
+      window.location.href = '../order-details/OrderDetails.html';
+    }
+
+    function handleCancelOrder(id) {
+      if (currentState === 'cancel-disallowed') {
+        showBanner('error', 'Cancellation is no longer allowed because preparation has already started.');
+        return;
+      }
+      if (currentState === 'already-cancelled') {
+        showBanner('warning', 'This order has already been cancelled.');
+        return;
+      }
+      const target = orders.find(o => o.id === id);
+      if (!target) return;
+      target.status = 'Cancelled';
+      target.stage = -1;
+      target.reason = 'Cancelled by customer.';
+      showBanner('success', `Order ${id} cancelled successfully.`);
+      renderOrders();
+    }
+
+    function renderOrders() {
+      const listEl = document.getElementById('orders-list');
+      const noOrders = document.getElementById('empty-no-orders');
+      const noActive = document.getElementById('empty-no-active');
+      const noSearch = document.getElementById('empty-no-search');
+
+      [noOrders, noActive, noSearch].forEach(el => {
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+      });
+      listEl.classList.remove('hidden');
+
+      const activeCount = orders.filter(o => ['New', 'Accepted', 'Preparing', 'Ready for Pickup', 'Out for Delivery'].includes(o.status)).length;
+      const completedCount = orders.filter(o => o.status === 'Completed').length;
+      document.getElementById('kpi-active').textContent = activeCount;
+      document.getElementById('kpi-completed').textContent = completedCount;
+
+      if (orders.length === 0) {
+        listEl.classList.add('hidden');
+        noOrders.classList.remove('hidden');
+        noOrders.classList.add('flex');
+        return;
+      }
+
+      const q = document.getElementById('order-search-input').value.trim().toLowerCase();
+      const dateFilter = document.getElementById('order-date-filter').value;
+
+      const filtered = orders.filter(o => {
+        if (activeTab === 'active' && !['New', 'Accepted', 'Preparing', 'Ready for Pickup', 'Out for Delivery'].includes(o.status)) return false;
+        if (activeTab === 'completed' && o.status !== 'Completed') return false;
+        if (activeTab === 'cancelled' && !['Cancelled', 'Rejected'].includes(o.status)) return false;
+        if (dateFilter !== 'all' && o.dateBucket !== dateFilter) return false;
+        if (q && !o.shop.toLowerCase().includes(q) && !o.id.toLowerCase().includes(q) && !o.food.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        listEl.classList.add('hidden');
+        if (activeTab === 'active' && !q) {
+          noActive.classList.remove('hidden');
+          noActive.classList.add('flex');
+        } else {
+          noSearch.classList.remove('hidden');
+          noSearch.classList.add('flex');
+        }
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(o => {
+        const isActive = ['New', 'Accepted', 'Preparing', 'Ready for Pickup', 'Out for Delivery'].includes(o.status);
+        const isCompleted = o.status === 'Completed';
+
+        return `
+          <article class="bg-surface rounded-lg border border-outline shadow-sm p-md md:p-lg flex flex-col gap-md">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-md">
+              <div class="flex items-start gap-md min-w-0">
+                <img src="${o.img}" alt="${o.food}" class="w-20 h-20 rounded-md object-cover border border-outline shrink-0">
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-xs">
+                    <span class="font-headline text-label-lg text-on-surface tabular-nums">${o.id}</span>
+                    ${statusBadge(o.status)}
+                    <span class="px-2 py-0.5 rounded-full bg-warm-cream border border-outline-warm font-body text-label-sm text-on-surface">${o.method}</span>
+                  </div>
+                  <h2 class="font-headline text-title-md text-on-surface mt-1">${o.shop}</h2>
+                  <p class="font-body text-body-sm text-on-surface-muted text-balance">${o.food} &times;${o.qty} &bull; ${o.dateLabel}</p>
+                </div>
+              </div>
+
+              <div class="flex flex-col sm:flex-row md:flex-col items-start sm:items-center md:items-end justify-between gap-sm shrink-0">
+                <span class="font-headline text-headline-sm text-primary tabular-nums">Rs. ${o.total}</span>
+                <div class="flex flex-wrap items-center gap-xs w-full sm:w-auto">
+                  <button type="button" onclick="handleViewDetails()" class="flex-1 sm:flex-initial px-3 py-1.5 rounded-md border border-outline bg-surface hover:bg-warm-cream font-body text-label-md text-on-surface transition-colors">
+                    ${isActive ? 'Track Order' : 'View Details'}
+                  </button>
+                  ${isActive && o.phone ? `<a href="tel:${o.phone.replace(/\s+/g, '')}" class="flex-1 sm:flex-initial text-center px-3 py-1.5 rounded-md border border-outline bg-surface hover:bg-warm-cream font-body text-label-md text-on-surface transition-colors">Contact Shop</a>` : ''}
+                  ${o.canCancel ? `<button type="button" onclick="handleCancelOrder('${o.id}')" class="flex-1 sm:flex-initial px-3 py-1.5 rounded-md border border-error text-error hover:bg-error-soft font-body text-label-md transition-colors">Cancel Order</button>` : ''}
+                  ${isCompleted ? `<button type="button" onclick="handleOrderAgain('${o.id}')" class="flex-1 sm:flex-initial px-3 py-1.5 rounded-md bg-primary hover:bg-primary-hover text-on-primary font-body text-label-md transition-colors">Order Again</button>` : ''}
+                </div>
+              </div>
+            </div>
+
+            ${o.reason ? `<p class="font-body text-body-sm text-on-surface-muted bg-surface-muted rounded-md px-3 py-2">${o.reason}</p>` : ''}
+            ${renderProgressBar(o)}
+          </article>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    function applyOrdersState(state) {
+      currentState = state;
+      orders = JSON.parse(JSON.stringify(BASE_ORDERS));
+      document.getElementById('orders-error-view').classList.add('hidden');
+      document.getElementById('orders-error-view').classList.remove('flex');
+      setWsPill('connected');
+      showBanner(null, '');
+      setOrderTab('all');
+
+      if (state === 'load-error' || state === 'offline') {
+        document.getElementById('orders-list').classList.add('hidden');
+        document.getElementById('orders-error-view').classList.remove('hidden');
+        document.getElementById('orders-error-view').classList.add('flex');
+        document.getElementById('orders-error-title').textContent = state === 'offline' ? 'Internet connection lost' : 'Orders failed to load';
+        document.getElementById('orders-error-desc').textContent = state === 'offline'
+          ? 'Please check your internet connection to view your latest order updates.'
+          : "We couldn't load your order history right now. Please try again.";
+        setWsPill('lost');
+        return;
+      }
+
+      if (state === 'no-orders') {
+        orders = [];
+      } else if (state === 'no-active') {
+        setOrderTab('active');
+        orders = orders.filter(o => o.status === 'Completed');
+      } else if (state === 'no-search') {
+        document.getElementById('order-search-input').value = 'Unknown Bakery';
+      } else if (state === 'status-update') {
+        orders[2].status = 'Ready for Pickup';
+        orders[2].stage = 3;
+        showBanner('success', 'Order #LNC1024 from Lahore Bakers is now Ready for Pickup!');
+      } else if (state === 'cancel-success') {
+        orders[2].status = 'Cancelled';
+        orders[2].stage = -1;
+        orders[2].reason = 'Cancelled by customer.';
+        showBanner('success', 'Order #LNC1024 cancelled successfully.');
+      } else if (state === 'cancel-disallowed') {
+        orders[2].canCancel = true;
+        showBanner('error', 'Cancellation is no longer allowed once the shop starts preparing your order.');
+      } else if (state === 'already-cancelled') {
+        showBanner('warning', 'Order #LNC1022 has already been cancelled.');
+      } else if (state === 'order-again-soldout') {
+        showBanner('error', 'Royal Sweets Assorted Mithai Box is currently sold out.');
+      } else if (state === 'shop-unavailable') {
+        showBanner('error', 'Shop is no longer available.');
+      } else if (state === 'details-unavailable') {
+        showBanner('error', 'Order details unavailable right now. Please refresh.');
+      } else if (state === 'ws-paused') {
+        setWsPill('paused');
+        showBanner('warning', 'Live updates paused. Reconnecting…');
+      } else if (state === 'server-error') {
+        showBanner('error', 'Server error while updating order information. Please retry.');
+      }
+
+      renderOrders();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      applyOrdersState('live');
+      lucide.createIcons();
+    });
+  </script>
+
+
+</body></html>

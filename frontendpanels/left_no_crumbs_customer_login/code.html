@@ -1,0 +1,612 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log In — LEFT NO CRUMBS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C2410C',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#832600',
+        'primary-bright': '#F97316',
+        'on-primary-bright': '#262626',
+        'primary-soft': '#FFEDE8',
+        'on-primary-soft': '#5D1800',
+        'sunny-yellow': '#FACC15',
+        'on-sunny-yellow': '#262626',
+        'yellow-soft': '#FFF0CA',
+        'on-yellow-soft': '#3C2F00',
+        'warm-cream': '#FFF7ED',
+        'on-warm-cream': '#262626',
+        'surface': '#FFFFFF',
+        'on-surface': '#262626',
+        'surface-muted': '#F3F0EF',
+        'on-surface-muted': '#6D6D6D',
+        'charcoal': '#262626',
+        'on-charcoal': '#FFFFFF',
+        'charcoal-muted': '#ADABAA',
+        'outline': '#E4E2E1',
+        'outline-warm': '#E9E1D8',
+        'success': '#16A34A',
+        'on-success': '#002109',
+        'success-soft': '#C5FFC8',
+        'on-success-soft': '#005320',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-soft': '#FFEDEA',
+        'on-error-soft': '#690005',
+        'warning': '#D97706',
+        'on-warning': '#262626',
+        'warning-soft': '#FEF3C7',
+        'on-warning-soft': '#78350F',
+        'info': '#2563EB',
+        'on-info': '#FFFFFF',
+        'info-soft': '#EFF6FF',
+        'on-info-soft': '#1E40AF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        'section': '80px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '800' }],
+        'headline-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-surface text-on-surface font-body antialiased selection:bg-primary-soft selection:text-on-primary-soft" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <main class="min-h-[1024px] grid grid-cols-1 md:grid-cols-[40%_60%] lg:grid-cols-[45%_55%]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- LEFT COLUMN — BRAND PANEL -->
+    <aside class="relative bg-warm-cream text-on-warm-cream border-b md:border-b-0 md:border-r border-outline-warm overflow-hidden flex flex-col justify-between p-lg md:p-xl lg:p-2xl">
+      <!-- Subtle Decorative Warm Shapes -->
+      <div aria-hidden="true" class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-primary-soft opacity-80"></div>
+      <div aria-hidden="true" class="pointer-events-none absolute -bottom-20 -left-20 w-64 h-64 rounded-full bg-yellow-soft opacity-60"></div>
+
+      <!-- Top Brand Logo + Yellow Discount Badge -->
+      <div class="relative z-10 flex flex-wrap items-center justify-between gap-sm">
+        <a href="../landing/LeftNoCrumbsLanding.html" class="inline-flex items-center gap-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary rounded-sm">
+          <span class="w-10 h-10 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <i data-lucide="croissant" class="w-5 h-5" aria-hidden="true"></i>
+          </span>
+          <span class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface tracking-tight leading-none">LEFT NO CRUMBS</span>
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-muted mt-0.5">Good food. Less waste.</span>
+          </span>
+        </a>
+
+        <span data-design-text-token="label-sm" class="inline-flex items-center gap-xs px-3 py-1 rounded-full bg-sunny-yellow text-on-sunny-yellow font-body text-label-sm shadow-sm">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
+          UP TO 70% OFF
+        </span>
+      </div>
+
+      <!-- Center Branding Copy & Appetizing Food Photograph -->
+      <div class="relative z-10 flex flex-col gap-lg my-lg md:my-xl">
+        <div class="flex flex-col gap-sm">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">
+            Welcome Back, <span class="text-primary">Food Saver!</span>
+          </h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted max-w-md text-pretty">
+            Your next delicious deal is just a few clicks away. Log in and discover amazing food near you.
+          </p>
+        </div>
+
+        <!-- Food Photography Card -->
+        <div class="rounded-lg overflow-hidden border border-outline-warm shadow-md bg-surface">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBfCpJjW9DMBB1fPaV7GsB5Tq_mueHmIWehtR-g-7NS80WO-JI0bP1CF2RruLq7ZYnRRm3Z6MUABCMMnEgE2A6VA9JgTLWqH2id9w5bec7hc9xctsWjz3GOULdAi33H79CpEQovBsg58iq80nEzDJ76ruePzFCkZmS6NQUzUcXFPx8J-WRlIWpWgGdTHmwBrsKf_pACgmyTpBe44QLCdD0T5NtKSUJ0z-z61qhCpbTaS2HtSUnjO59pBIbsX7w" alt="Assorted bakery pastries, croissants, cupcakes, and fresh sandwiches" class="w-full aspect-[16/10] md:aspect-[4/3] object-cover block">
+        </div>
+
+        <!-- Three Benefit Indicators -->
+        <ul class="flex flex-wrap gap-sm pt-xs">
+          <li class="flex items-center gap-sm bg-surface rounded-md px-3 py-2.5 border border-outline-warm shadow-sm">
+            <span class="w-7 h-7 rounded-full bg-primary-soft text-primary flex items-center justify-center shrink-0">
+              <i data-lucide="map-pin" class="w-3.5 h-3.5" aria-hidden="true"></i>
+            </span>
+            <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface">Discover nearby food deals</span>
+          </li>
+          <li class="flex items-center gap-sm bg-surface rounded-md px-3 py-2.5 border border-outline-warm shadow-sm">
+            <span class="w-7 h-7 rounded-full bg-sunny-yellow text-on-sunny-yellow flex items-center justify-center shrink-0">
+              <i data-lucide="tag" class="w-3.5 h-3.5" aria-hidden="true"></i>
+            </span>
+            <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface">Save up to 70%</span>
+          </li>
+          <li class="flex items-center gap-sm bg-surface rounded-md px-3 py-2.5 border border-outline-warm shadow-sm">
+            <span class="w-7 h-7 rounded-full bg-success-soft text-on-success-soft flex items-center justify-center shrink-0">
+              <i data-lucide="leaf" class="w-3.5 h-3.5" aria-hidden="true"></i>
+            </span>
+            <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface">Help reduce food waste</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Bottom Note -->
+      <p data-design-text-token="body-sm" class="relative z-10 hidden md:block font-body text-body-sm text-on-surface-muted">
+        Fresh surplus boxes from local bakeries &amp; sweet shops every evening.
+      </p>
+    </aside>
+
+    <!-- RIGHT COLUMN — LOGIN FORM -->
+    <section aria-label="Customer login" class="bg-surface flex flex-col justify-center px-md py-xl md:px-xl lg:px-3xl">
+      <div class="w-full max-w-[460px] mx-auto flex flex-col gap-lg">
+
+        <!-- Top Utility Row: Back to Home + Compact State Preview Switcher -->
+        <div class="flex flex-wrap items-center justify-between gap-sm">
+          <a href="../landing/LeftNoCrumbsLanding.html" data-design-text-token="label-md" class="inline-flex items-center gap-xs font-body text-label-md text-on-surface-muted hover:text-primary transition-colors">
+            <i data-lucide="arrow-left" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span>Back to Home</span>
+          </a>
+
+          <div class="flex items-center gap-xs min-w-0 max-w-full">
+            <label for="login-state-select" data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-muted shrink-0">State:</label>
+            <select id="login-state-select" onchange="applyLoginState(this.value)" class="min-w-0 max-w-full rounded-md border border-outline bg-surface px-2.5 py-1 font-body text-body-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-primary-soft focus:outline-none">
+              <option value="default">Default Form</option>
+              <option value="validation-errors">Empty / Invalid Field Errors</option>
+              <option value="disabled">Button Disabled (Missing Fields)</option>
+              <option value="loading">Button Loading (&#34;Logging in...&#34;)</option>
+              <option value="incorrect-creds">Error: Incorrect Credentials</option>
+              <option value="account-locked">Error: Account Temporarily Locked</option>
+              <option value="server-unavailable">Error: Server Unavailable</option>
+              <option value="network-lost">Error: Network Connection Lost</option>
+              <option value="forgot-password">Forgot Password Panel</option>
+              <option value="reset-sent">Reset Email Sent</option>
+              <option value="success">Success (&#34;Login Successful!&#34;)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 1. LOGIN FORM CARD -->
+        <div id="login-form-card" class="bg-surface rounded-lg border border-outline shadow-sm p-lg md:p-xl flex flex-col gap-lg">
+          <header class="flex flex-col gap-xs">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Welcome back!</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">
+              Log in to continue your food-saving journey.
+            </p>
+          </header>
+
+          <!-- General Authentication Error Banner -->
+          <div id="login-error-banner" role="alert" aria-live="assertive" class="hidden"></div>
+
+          <form id="login-form" novalidate class="flex flex-col gap-md">
+            <!-- Email Address -->
+            <div class="flex flex-col gap-xs">
+              <label for="login-email" data-design-text-token="label-md" class="font-body text-label-md text-on-surface">
+                Email Address <span class="text-error" aria-hidden="true">*</span>
+              </label>
+              <div class="relative flex items-center">
+                <span aria-hidden="true" class="absolute left-3.5 text-on-surface-muted pointer-events-none flex items-center">
+                  <i data-lucide="mail" class="w-4 h-4"></i>
+                </span>
+                <input id="login-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="Enter your email address" aria-describedby="login-email-feedback" class="w-full rounded-md border border-outline bg-surface pl-10 pr-10 py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-2 focus:ring-primary-soft focus:outline-none">
+                <span id="login-email-icon" aria-hidden="true" class="hidden absolute right-3.5 items-center"></span>
+              </div>
+              <span id="login-email-feedback" class="hidden font-body text-body-sm flex items-center gap-xs"></span>
+            </div>
+
+            <!-- Password -->
+            <div class="flex flex-col gap-xs">
+              <label for="login-password" data-design-text-token="label-md" class="font-body text-label-md text-on-surface">
+                Password <span class="text-error" aria-hidden="true">*</span>
+              </label>
+              <div class="relative flex items-center">
+                <span aria-hidden="true" class="absolute left-3.5 text-on-surface-muted pointer-events-none flex items-center">
+                  <i data-lucide="lock" class="w-4 h-4"></i>
+                </span>
+                <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" aria-describedby="login-password-feedback" class="w-full rounded-md border border-outline bg-surface pl-10 pr-11 py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-2 focus:ring-primary-soft focus:outline-none">
+                <button type="button" id="toggle-login-password-btn" aria-label="Show password" onclick="togglePassword(&#39;login-password&#39;, &#39;toggle-login-password-btn&#39;)" class="absolute right-3 p-1 rounded-sm text-on-surface-muted hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                  <i data-lucide="eye" class="w-4 h-4" aria-hidden="true"></i>
+                </button>
+              </div>
+              <span id="login-password-feedback" class="hidden font-body text-body-sm flex items-center gap-xs"></span>
+            </div>
+
+            <!-- Remember Me & Forgot Password -->
+            <div class="flex items-center justify-between gap-sm pt-xs">
+              <label class="inline-flex items-center gap-xs cursor-pointer">
+                <input id="remember-me" type="checkbox" class="w-4 h-4 rounded-sm border-outline text-primary focus:ring-primary focus:ring-offset-0">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Remember Me</span>
+              </label>
+
+              <button type="button" onclick="showForgotPanel()" data-design-text-token="label-md" class="font-body text-label-md text-primary hover:text-primary-hover underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm">
+                Forgot Password?
+              </button>
+            </div>
+
+            <!-- Primary Full-Width Log In Button -->
+            <button id="login-submit-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="mt-xs w-full inline-flex items-center justify-center gap-sm px-lg py-3.5 rounded-md bg-primary text-on-primary font-body text-label-lg hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Log In</span>
+            </button>
+          </form>
+
+          <!-- Below Button Link & Divider Note -->
+          <div class="flex flex-col items-center gap-md pt-sm border-t border-outline text-center">
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">
+              Don&#39;t have an account?
+              <a href="../signup/CustomerSignUp.html" class="text-primary font-semibold hover:text-primary-hover underline ml-1">Sign Up</a>
+            </p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted inline-flex items-center gap-xs">
+              <i data-lucide="sparkles" class="w-4 h-4 text-primary shrink-0" aria-hidden="true"></i>
+              Good food deserves a second chance.
+            </p>
+          </div>
+        </div>
+
+        <!-- 2. FORGOT PASSWORD RECOVERY PANEL -->
+        <div id="forgot-password-card" class="hidden bg-surface rounded-lg border border-outline shadow-sm p-lg md:p-xl flex flex-col gap-lg">
+          <header class="flex flex-col gap-xs">
+            <div class="w-11 h-11 rounded-md bg-primary-soft text-primary flex items-center justify-center mb-xs">
+              <i data-lucide="key-round" class="w-5 h-5" aria-hidden="true"></i>
+            </div>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Forgot your password?</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">
+              Enter your registered email address and we&#39;ll help you recover access to your account.
+            </p>
+          </header>
+
+          <div id="forgot-status-banner" role="status" aria-live="polite" class="hidden"></div>
+
+          <form id="forgot-form" novalidate class="flex flex-col gap-md">
+            <div class="flex flex-col gap-xs">
+              <label for="forgot-email" data-design-text-token="label-md" class="font-body text-label-md text-on-surface">
+                Email Address <span class="text-error" aria-hidden="true">*</span>
+              </label>
+              <div class="relative flex items-center">
+                <span aria-hidden="true" class="absolute left-3.5 text-on-surface-muted pointer-events-none flex items-center">
+                  <i data-lucide="mail" class="w-4 h-4"></i>
+                </span>
+                <input id="forgot-email" type="email" inputmode="email" placeholder="Enter your email address" aria-describedby="forgot-email-feedback" class="w-full rounded-md border border-outline bg-surface pl-10 pr-md py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-2 focus:ring-primary-soft focus:outline-none">
+              </div>
+              <span id="forgot-email-feedback" class="hidden font-body text-body-sm flex items-center gap-xs"></span>
+            </div>
+
+            <button id="send-reset-btn" type="submit" class="w-full inline-flex items-center justify-center gap-sm px-lg py-3.5 rounded-md bg-primary text-on-primary font-body text-label-lg hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors">
+              <span>Send Reset Link</span>
+            </button>
+          </form>
+
+          <div class="pt-sm border-t border-outline text-center">
+            <button type="button" onclick="backToLogin()" data-design-text-token="label-md" class="inline-flex items-center gap-xs font-body text-label-md text-primary hover:text-primary-hover underline">
+              <i data-lucide="arrow-left" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span>Back to Login</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 3. LOGIN SUCCESS STATE CARD -->
+        <div id="login-success-card" class="hidden bg-surface rounded-lg border border-outline shadow-sm p-lg md:p-xl flex flex-col items-center text-center gap-md">
+          <span class="w-14 h-14 rounded-full bg-success-soft text-on-success-soft flex items-center justify-center">
+            <i data-lucide="check-circle-2" class="w-8 h-8" aria-hidden="true"></i>
+          </span>
+
+          <div class="flex flex-col gap-xs">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Login Successful!</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted max-w-sm text-pretty">
+              Welcome back! Your food-saving adventure continues.
+            </p>
+          </div>
+
+          <div class="w-full p-sm rounded-md bg-success-soft text-on-success-soft font-body text-body-sm inline-flex items-center justify-center gap-xs">
+            <i data-lucide="loader-2" class="w-4 h-4 animate-spin shrink-0" aria-hidden="true"></i>
+            <span>Redirecting you to your customer homepage…</span>
+          </div>
+
+          <a href="../landing/LeftNoCrumbsLanding.html#deals" class="mt-xs w-full inline-flex items-center justify-center gap-sm px-lg py-3.5 rounded-md bg-primary text-on-primary font-body text-label-lg hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors">
+            <span data-design-text-token="label-lg">Explore Food Deals</span>
+            <i data-lucide="arrow-right" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+    });
+
+    const loginCard = document.getElementById('login-form-card');
+    const forgotCard = document.getElementById('forgot-password-card');
+    const successCard = document.getElementById('login-success-card');
+
+    const loginEmail = document.getElementById('login-email');
+    const loginPassword = document.getElementById('login-password');
+    const loginBanner = document.getElementById('login-error-banner');
+    const loginBtn = document.getElementById('login-submit-btn');
+
+    const forgotEmail = document.getElementById('forgot-email');
+    const forgotBanner = document.getElementById('forgot-status-banner');
+    const sendResetBtn = document.getElementById('send-reset-btn');
+
+    function setFieldState(input, feedbackEl, iconEl, state, message) {
+      input.classList.remove('border-outline', 'border-error', 'border-success', 'bg-error-soft', 'bg-surface');
+      if (state === 'error') {
+        input.classList.add('border-error', 'bg-error-soft');
+        input.setAttribute('aria-invalid', 'true');
+        feedbackEl.className = 'font-body text-body-sm text-error flex items-center gap-xs';
+        feedbackEl.innerHTML = `<i data-lucide="alert-circle" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>${message}</span>`;
+        if (iconEl) {
+          iconEl.className = 'flex absolute right-3.5 items-center text-error';
+          iconEl.innerHTML = `<i data-lucide="alert-circle" class="w-4 h-4"></i>`;
+        }
+      } else if (state === 'valid') {
+        input.classList.add('border-success', 'bg-surface');
+        input.removeAttribute('aria-invalid');
+        feedbackEl.className = 'font-body text-body-sm text-on-success-soft flex items-center gap-xs';
+        feedbackEl.innerHTML = `<i data-lucide="check-circle-2" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>${message}</span>`;
+        if (iconEl) {
+          iconEl.className = 'flex absolute right-3.5 items-center text-on-success-soft';
+          iconEl.innerHTML = `<i data-lucide="check-circle-2" class="w-4 h-4"></i>`;
+        }
+      } else {
+        input.classList.add('border-outline', 'bg-surface');
+        input.removeAttribute('aria-invalid');
+        feedbackEl.className = 'hidden';
+        feedbackEl.innerHTML = '';
+        if (iconEl) iconEl.className = 'hidden';
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function showBanner(el, variant, icon, message) {
+      const styles = {
+        error: 'bg-error-soft text-on-error-soft border-outline',
+        warning: 'bg-yellow-soft text-on-yellow-soft border-outline-warm',
+        success: 'bg-success-soft text-on-success-soft border-outline',
+        info: 'bg-primary-soft text-on-primary-soft border-outline-warm'
+      };
+      el.className = `flex items-start justify-between gap-sm p-md rounded-md border ${styles[variant]}`;
+      el.innerHTML = `
+        <div class="flex items-start gap-sm">
+          <i data-lucide="${icon}" class="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true"></i>
+          <span class="font-body text-body-sm">${message}</span>
+        </div>
+        <button type="button" onclick="this.parentElement.classList.add('hidden')" aria-label="Dismiss notification" class="p-0.5 rounded-sm hover:bg-surface shrink-0">
+          <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+      `;
+      el.classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function setLoginBtnState(mode) {
+      loginBtn.disabled = false;
+      loginBtn.className = 'mt-xs w-full inline-flex items-center justify-center gap-sm px-lg py-3.5 rounded-md font-body text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary';
+      if (mode === 'disabled') {
+        loginBtn.disabled = true;
+        loginBtn.classList.add('bg-surface-muted', 'text-on-surface-muted', 'cursor-not-allowed');
+        loginBtn.innerHTML = `<span>Log In</span>`;
+      } else if (mode === 'loading') {
+        loginBtn.disabled = true;
+        loginBtn.classList.add('bg-primary', 'text-on-primary', 'opacity-90', 'cursor-wait');
+        loginBtn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin shrink-0" aria-hidden="true"></i><span>Logging in...</span>`;
+      } else {
+        loginBtn.classList.add('bg-primary', 'text-on-primary', 'hover:bg-primary-hover');
+        loginBtn.innerHTML = `<span>Log In</span>`;
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function togglePassword(inputId, btnId) {
+      const input = document.getElementById(inputId);
+      const btn = document.getElementById(btnId);
+      const isHidden = input.type === 'password';
+      input.type = isHidden ? 'text' : 'password';
+      btn.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+      btn.innerHTML = `<i data-lucide="${isHidden ? 'eye-off' : 'eye'}" class="w-4 h-4" aria-hidden="true"></i>`;
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function validateLoginEmail() {
+      const val = loginEmail.value.trim();
+      const fb = document.getElementById('login-email-feedback');
+      const ic = document.getElementById('login-email-icon');
+      if (!val) {
+        setFieldState(loginEmail, fb, ic, 'error', 'Email address is required.');
+        return false;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+        setFieldState(loginEmail, fb, ic, 'error', 'Please enter a valid email address.');
+        return false;
+      }
+      setFieldState(loginEmail, fb, ic, 'valid', 'Valid email format');
+      return true;
+    }
+
+    function validateLoginPassword() {
+      const val = loginPassword.value;
+      const fb = document.getElementById('login-password-feedback');
+      if (!val) {
+        setFieldState(loginPassword, fb, null, 'error', 'Password is required.');
+        return false;
+      }
+      setFieldState(loginPassword, fb, null, 'reset');
+      return true;
+    }
+
+    // Login Form Submission (Preserves entered email & password on failure)
+    document.getElementById('login-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      loginBanner.classList.add('hidden');
+      const okEmail = validateLoginEmail();
+      const okPass = validateLoginPassword();
+      if (!okEmail || !okPass) return;
+
+      setLoginBtnState('loading');
+      setTimeout(() => {
+        setLoginBtnState('default');
+        if (loginPassword.value === 'wrong') {
+          showBanner(loginBanner, 'error', 'shield-alert', 'Incorrect email or password. Please check your details and try again.');
+          return;
+        }
+        loginCard.classList.add('hidden');
+        successCard.classList.remove('hidden');
+        if (window.lucide) lucide.createIcons();
+      }, 600);
+    });
+
+    // Forgot Password Flow
+    function showForgotPanel() {
+      loginCard.classList.add('hidden');
+      successCard.classList.add('hidden');
+      forgotCard.classList.remove('hidden');
+      forgotBanner.classList.add('hidden');
+      setFieldState(forgotEmail, document.getElementById('forgot-email-feedback'), null, 'reset');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function backToLogin() {
+      forgotCard.classList.add('hidden');
+      successCard.classList.add('hidden');
+      loginCard.classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    document.getElementById('forgot-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      forgotBanner.classList.add('hidden');
+      const val = forgotEmail.value.trim();
+      const fb = document.getElementById('forgot-email-feedback');
+      if (!val) {
+        setFieldState(forgotEmail, fb, null, 'error', 'Email address is required.');
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+        setFieldState(forgotEmail, fb, null, 'error', 'Please enter a valid email address.');
+        return;
+      }
+      setFieldState(forgotEmail, fb, null, 'reset');
+      sendResetBtn.disabled = true;
+      sendResetBtn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin shrink-0" aria-hidden="true"></i><span>Sending reset link...</span>`;
+      if (window.lucide) lucide.createIcons();
+
+      setTimeout(() => {
+        sendResetBtn.disabled = false;
+        sendResetBtn.innerHTML = `<span>Send Reset Link</span>`;
+        if (val.toLowerCase().includes('offline')) {
+          showBanner(forgotBanner, 'error', 'wifi-off', 'Network error: Unable to send reset email right now. Please try again.');
+        } else {
+          showBanner(forgotBanner, 'success', 'mail-check', 'If an account matches that email, password reset instructions will be sent.');
+        }
+      }, 550);
+    });
+
+    // State Switcher for Reviewing All Prompt States
+    function applyLoginState(state) {
+      loginCard.classList.remove('hidden');
+      forgotCard.classList.add('hidden');
+      successCard.classList.add('hidden');
+      loginBanner.classList.add('hidden');
+      setLoginBtnState('default');
+
+      if (state === 'default') {
+        loginEmail.value = '';
+        loginPassword.value = '';
+        setFieldState(loginEmail, document.getElementById('login-email-feedback'), document.getElementById('login-email-icon'), 'reset');
+        setFieldState(loginPassword, document.getElementById('login-password-feedback'), null, 'reset');
+      } else if (state === 'validation-errors') {
+        loginEmail.value = 'sana.khan@invalid';
+        loginPassword.value = '';
+        validateLoginEmail();
+        validateLoginPassword();
+      } else if (state === 'disabled') {
+        loginEmail.value = '';
+        loginPassword.value = '';
+        setLoginBtnState('disabled');
+      } else if (state === 'loading') {
+        loginEmail.value = 'sana.tariq@example.pk';
+        loginPassword.value = '••••••••••';
+        setLoginBtnState('loading');
+      } else if (state === 'incorrect-creds') {
+        loginEmail.value = 'sana.tariq@example.pk';
+        loginPassword.value = 'wrongpass123';
+        showBanner(loginBanner, 'error', 'shield-alert', 'Incorrect email or password. Please check your details and try again.');
+      } else if (state === 'account-locked') {
+        loginEmail.value = 'sana.tariq@example.pk';
+        loginPassword.value = '••••••••••';
+        showBanner(loginBanner, 'warning', 'lock', 'Account temporarily locked after multiple failed attempts. Please wait 15 minutes or use Forgot Password.');
+      } else if (state === 'server-unavailable') {
+        showBanner(loginBanner, 'error', 'server-crash', 'Server unavailable (503). We could not reach the authentication service—your details have been kept.');
+      } else if (state === 'network-lost') {
+        showBanner(loginBanner, 'error', 'wifi-off', 'Network connection lost. Please check your internet connection and retry.');
+      } else if (state === 'forgot-password') {
+        showForgotPanel();
+      } else if (state === 'reset-sent') {
+        showForgotPanel();
+        forgotEmail.value = 'sana.tariq@example.pk';
+        showBanner(forgotBanner, 'success', 'mail-check', 'If an account matches that email, password reset instructions will be sent.');
+      } else if (state === 'success') {
+        loginCard.classList.add('hidden');
+        successCard.classList.remove('hidden');
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+  </script>
+
+
+</body></html>

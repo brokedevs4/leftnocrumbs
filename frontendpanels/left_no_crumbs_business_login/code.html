@@ -1,0 +1,595 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Business Login — LEFT NO CRUMBS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C2410C',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#832600',
+        'primary-bright': '#F97316',
+        'on-primary-bright': '#262626',
+        'primary-soft': '#FFEDE8',
+        'on-primary-soft': '#5D1800',
+        'sunny-yellow': '#FACC15',
+        'on-sunny-yellow': '#262626',
+        'yellow-soft': '#FFF0CA',
+        'on-yellow-soft': '#3C2F00',
+        'warm-cream': '#FFF7ED',
+        'on-warm-cream': '#262626',
+        'surface': '#FFFFFF',
+        'on-surface': '#262626',
+        'surface-muted': '#F3F0EF',
+        'on-surface-muted': '#6D6D6D',
+        'charcoal': '#262626',
+        'on-charcoal': '#FFFFFF',
+        'charcoal-muted': '#ADABAA',
+        'outline': '#E4E2E1',
+        'outline-warm': '#E9E1D8',
+        'success': '#16A34A',
+        'on-success': '#002109',
+        'success-soft': '#C5FFC8',
+        'on-success-soft': '#005320',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-soft': '#FFEDEA',
+        'on-error-soft': '#690005',
+        'warning': '#D97706',
+        'on-warning': '#262626',
+        'warning-soft': '#FEF3C7',
+        'on-warning-soft': '#78350F',
+        'info': '#2563EB',
+        'on-info': '#FFFFFF',
+        'info-soft': '#EFF6FF',
+        'on-info-soft': '#1E40AF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        'section': '80px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '800' }],
+        'headline-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-surface text-on-surface font-body antialiased selection:bg-primary-soft selection:text-on-primary-soft" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <main class="min-h-[1024px] grid grid-cols-1 md:grid-cols-[40%_60%] lg:grid-cols-[40%_60%]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- LEFT COLUMN — BUSINESS BRANDING (40% Desktop) -->
+    <aside class="relative bg-warm-cream text-on-warm-cream border-b md:border-b-0 md:border-r border-outline-warm overflow-hidden flex flex-col justify-between p-lg md:p-xl lg:p-2xl">
+      <!-- Subtle Decorative Warm Shapes -->
+      <div aria-hidden="true" class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-primary-soft opacity-80"></div>
+      <div aria-hidden="true" class="pointer-events-none absolute -bottom-20 -left-20 w-64 h-64 rounded-full bg-yellow-soft opacity-60"></div>
+
+      <!-- Top Brand Logo -->
+      <div class="relative z-10 flex items-center justify-between gap-sm">
+        <a href="../landing/LeftNoCrumbsLanding.html" class="inline-flex items-center gap-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary rounded-sm">
+          <span class="w-10 h-10 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <i data-lucide="croissant" class="w-5 h-5" aria-hidden="true"></i>
+          </span>
+          <span class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface tracking-tight leading-none">LEFT NO CRUMBS</span>
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-muted mt-0.5">Good food. Less waste.</span>
+          </span>
+        </a>
+      </div>
+
+      <!-- Center Branding Copy, Photograph + Floating Orange Badge, and 3 Benefits -->
+      <div class="relative z-10 flex flex-col gap-lg my-lg md:my-xl">
+        <div class="flex flex-col gap-sm">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">
+            Welcome Back, <span class="text-primary">Business Partner!</span>
+          </h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted text-pretty">
+            Your business dashboard is waiting. Manage leftover food listings, track incoming orders and turn unsold stock into extra revenue.
+          </p>
+        </div>
+
+        <!-- Bakery Owner on Laptop Photograph + Floating Orange Badge -->
+        <div class="relative rounded-lg overflow-hidden border border-outline-warm shadow-md bg-surface">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAz80SaOJe9JDREi1x3kuuPY_dHtDFpMGViwnLJI0sypUGk7smE9CBGqHIc24sg-LuqVJ_d1h3h-xglCN0zWe4VJjNjqO0LeBww5_VIe4Ij5wmyeurwg20a7nK8NNWgeDuTgEO7sWsm8CCQ85LzoEpSXLuoAP6bMdl2xCjPq6G3ED64XI289ScLGARi-A5-ukwaa9j-XElNUvYOOIj8obnjB8hm5YEjS-r0iOko8lc24lerCeMceya3d4yv9m0uNLM" alt="Bakery owner using a laptop at the counter inside a modern bakery" class="w-full aspect-[4/3] object-cover block">
+          <span class="absolute top-3 left-3 px-3 py-1.5 rounded-full bg-primary text-on-primary font-body text-label-sm shadow-sm inline-flex items-center gap-1">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
+            YOUR BUSINESS. LESS WASTE.
+          </span>
+        </div>
+
+        <!-- Three Benefit Indicators -->
+        <ul class="flex flex-wrap gap-sm pt-xs">
+          <li class="flex items-center gap-sm bg-surface rounded-md px-3 py-2.5 border border-outline-warm shadow-sm">
+            <span class="w-7 h-7 rounded-full bg-primary-soft text-primary flex items-center justify-center shrink-0">
+              <i data-lucide="clipboard-list" class="w-3.5 h-3.5" aria-hidden="true"></i>
+            </span>
+            <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface">Manage Food Listings</span>
+          </li>
+          <li class="flex items-center gap-sm bg-surface rounded-md px-3 py-2.5 border border-outline-warm shadow-sm">
+            <span class="w-7 h-7 rounded-full bg-sunny-yellow text-on-sunny-yellow flex items-center justify-center shrink-0">
+              <i data-lucide="shopping-bag" class="w-3.5 h-3.5" aria-hidden="true"></i>
+            </span>
+            <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface">Track Customer Orders</span>
+          </li>
+          <li class="flex items-center gap-sm bg-surface rounded-md px-3 py-2.5 border border-outline-warm shadow-sm">
+            <span class="w-7 h-7 rounded-full bg-success-soft text-on-success-soft flex items-center justify-center shrink-0">
+              <i data-lucide="leaf" class="w-3.5 h-3.5" aria-hidden="true"></i>
+            </span>
+            <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface">Reduce Daily Food Waste</span>
+          </li>
+        </ul>
+      </div>
+
+      <p data-design-text-token="body-sm" class="relative z-10 hidden md:block font-body text-body-sm text-on-surface-muted">
+        Partner Portal • Bakeries, Sweet Shops, Cafes &amp; Restaurants
+      </p>
+    </aside>
+
+    <!-- RIGHT COLUMN — LOGIN FORM (60% Desktop) -->
+    <section aria-label="Business partner login" class="bg-surface flex flex-col justify-center px-md py-xl md:px-xl lg:px-3xl">
+      <div class="w-full max-w-[460px] mx-auto flex flex-col gap-lg">
+
+        <!-- Top Utility Row: Back to Home + State Preview Selector -->
+        <div class="flex flex-wrap items-center justify-between gap-sm">
+          <a href="../landing/LeftNoCrumbsLanding.html" data-design-text-token="label-md" class="inline-flex items-center gap-xs font-body text-label-md text-on-surface-muted hover:text-primary transition-colors">
+            <i data-lucide="arrow-left" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span>Back to Home</span>
+          </a>
+
+          <div class="flex items-center gap-xs min-w-0 max-w-full">
+            <label for="biz-login-state" data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-muted shrink-0">State:</label>
+            <select id="biz-login-state" onchange="applyBizLoginState(this.value)" class="min-w-0 max-w-full rounded-md border border-outline bg-surface px-2.5 py-1 font-body text-body-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-primary-soft focus:outline-none">
+              <option value="default">Default Form</option>
+              <option value="validation-errors">Empty / Invalid Field Errors</option>
+              <option value="disabled">Button Disabled</option>
+              <option value="loading">Button Loading (&#34;Signing in...&#34;)</option>
+              <option value="incorrect-creds">Error: Incorrect Credentials</option>
+              <option value="account-suspended">Error: Account Suspended</option>
+              <option value="pending-approval">Error: Pending Approval</option>
+              <option value="server-unavailable">Error: Server Unavailable</option>
+              <option value="network-lost">Error: Network Connection Lost</option>
+              <option value="session-expired">Error: Session Expired</option>
+              <option value="forgot-password">Reset Password Panel</option>
+              <option value="reset-sent">Reset Email Sent</option>
+              <option value="success">Success (&#34;Welcome Back!&#34;)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 1. BUSINESS LOGIN FORM CARD -->
+        <div id="biz-login-card" class="bg-surface rounded-lg border border-outline shadow-sm p-lg md:p-xl flex flex-col gap-lg">
+          <header class="flex flex-col gap-xs">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Business Login</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">
+              Sign in to manage your shop and food listings.
+            </p>
+          </header>
+
+          <!-- General Authentication Error Banner -->
+          <div id="biz-login-banner" role="alert" aria-live="assertive" class="hidden"></div>
+
+          <form id="biz-login-form" novalidate class="flex flex-col gap-md">
+            <!-- Business Email -->
+            <div class="flex flex-col gap-xs">
+              <label for="biz-login-email" data-design-text-token="label-md" class="font-body text-label-md text-on-surface">
+                Business Email <span class="text-error" aria-hidden="true">*</span>
+              </label>
+              <div class="relative flex items-center">
+                <span aria-hidden="true" class="absolute left-3.5 text-on-surface-muted pointer-events-none flex items-center">
+                  <i data-lucide="mail" class="w-4 h-4"></i>
+                </span>
+                <input id="biz-login-email" type="email" inputmode="email" autocomplete="email" placeholder="Enter your registered business email" aria-describedby="biz-login-email-fb" class="w-full rounded-md border border-outline bg-surface pl-10 pr-10 py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-2 focus:ring-primary-soft focus:outline-none">
+                <span id="biz-login-email-icon" aria-hidden="true" class="hidden absolute right-3.5 items-center"></span>
+              </div>
+              <span id="biz-login-email-fb" class="hidden font-body text-body-sm flex items-center gap-xs"></span>
+            </div>
+
+            <!-- Password -->
+            <div class="flex flex-col gap-xs">
+              <label for="biz-login-password" data-design-text-token="label-md" class="font-body text-label-md text-on-surface">
+                Password <span class="text-error" aria-hidden="true">*</span>
+              </label>
+              <div class="relative flex items-center">
+                <span aria-hidden="true" class="absolute left-3.5 text-on-surface-muted pointer-events-none flex items-center">
+                  <i data-lucide="lock" class="w-4 h-4"></i>
+                </span>
+                <input id="biz-login-password" type="password" autocomplete="current-password" placeholder="Enter your password" aria-describedby="biz-login-password-fb" class="w-full rounded-md border border-outline bg-surface pl-10 pr-11 py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-2 focus:ring-primary-soft focus:outline-none">
+                <button type="button" id="toggle-biz-login-pass" aria-label="Show password" onclick="toggleBizLoginPassword(&#39;biz-login-password&#39;, &#39;toggle-biz-login-pass&#39;)" class="absolute right-3 p-1 rounded-sm text-on-surface-muted hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                  <i data-lucide="eye" class="w-4 h-4" aria-hidden="true"></i>
+                </button>
+              </div>
+              <span id="biz-login-password-fb" class="hidden font-body text-body-sm flex items-center gap-xs"></span>
+            </div>
+
+            <!-- Remember Me & Forgot Password -->
+            <div class="flex items-center justify-between gap-sm pt-xs">
+              <label class="inline-flex items-center gap-xs cursor-pointer">
+                <input id="biz-remember-me" type="checkbox" class="w-4 h-4 rounded-sm border-outline text-primary focus:ring-primary focus:ring-offset-0">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Remember Me</span>
+              </label>
+
+              <button type="button" onclick="showBizForgotPanel()" data-design-text-token="label-md" class="font-body text-label-md text-primary hover:text-primary-hover underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm">
+                Forgot Password?
+              </button>
+            </div>
+
+            <!-- Primary Full-Width Sign In Button -->
+            <button id="biz-signin-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="mt-xs w-full inline-flex items-center justify-center gap-sm px-lg py-3.5 rounded-md bg-primary text-on-primary font-body text-label-lg hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Sign In to Dashboard</span>
+            </button>
+          </form>
+
+          <!-- Below Button Links -->
+          <div class="flex flex-col items-center gap-sm pt-sm border-t border-outline text-center">
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">
+              Don&#39;t have a business account?
+              <a href="../business-register/BusinessRegistration.html" class="text-primary font-semibold hover:text-primary-hover underline ml-1">Register Your Business</a>
+            </p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">
+              Looking for customer login?
+              <a href="../login/CustomerLogin.html" class="text-primary font-medium hover:text-primary-hover underline ml-1">Customer Login</a>
+            </p>
+          </div>
+        </div>
+
+        <!-- 2. RESET YOUR PASSWORD PANEL -->
+        <div id="biz-forgot-card" class="hidden bg-surface rounded-lg border border-outline shadow-sm p-lg md:p-xl flex flex-col gap-lg">
+          <header class="flex flex-col gap-xs">
+            <div class="w-11 h-11 rounded-md bg-primary-soft text-primary flex items-center justify-center mb-xs">
+              <i data-lucide="key-round" class="w-5 h-5" aria-hidden="true"></i>
+            </div>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Reset Your Password</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">
+              Enter your registered business email address to receive password reset instructions.
+            </p>
+          </header>
+
+          <div id="biz-forgot-banner" role="status" aria-live="polite" class="hidden"></div>
+
+          <form id="biz-forgot-form" novalidate class="flex flex-col gap-md">
+            <div class="flex flex-col gap-xs">
+              <label for="biz-forgot-email" data-design-text-token="label-md" class="font-body text-label-md text-on-surface">
+                Business Email <span class="text-error" aria-hidden="true">*</span>
+              </label>
+              <input id="biz-forgot-email" type="email" inputmode="email" placeholder="Enter your registered business email" aria-describedby="biz-forgot-email-fb" class="w-full rounded-md border border-outline bg-surface px-md py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-2 focus:ring-primary-soft focus:outline-none">
+              <span id="biz-forgot-email-fb" class="hidden font-body text-body-sm flex items-center gap-xs"></span>
+            </div>
+
+            <button id="biz-send-reset-btn" type="submit" class="w-full inline-flex items-center justify-center gap-sm px-lg py-3.5 rounded-md bg-primary text-on-primary font-body text-label-lg hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors">
+              <span>Send Reset Link</span>
+            </button>
+          </form>
+
+          <div class="pt-sm border-t border-outline text-center">
+            <button type="button" onclick="backToBizLogin()" data-design-text-token="label-md" class="inline-flex items-center gap-xs font-body text-label-md text-primary hover:text-primary-hover underline">
+              <i data-lucide="arrow-left" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span>Back to Login</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 3. BUSINESS LOGIN SUCCESS CARD -->
+        <div id="biz-login-success-card" class="hidden bg-surface rounded-lg border border-outline shadow-sm p-lg md:p-xl flex flex-col items-center text-center gap-md">
+          <span class="w-14 h-14 rounded-full bg-success-soft text-on-success-soft flex items-center justify-center">
+            <i data-lucide="check-circle-2" class="w-8 h-8" aria-hidden="true"></i>
+          </span>
+
+          <div class="flex flex-col gap-xs">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Welcome Back!</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted max-w-sm text-pretty">
+              You&#39;re successfully signed in. Let&#39;s manage today&#39;s food deals.
+            </p>
+          </div>
+
+          <div class="w-full p-sm rounded-md bg-success-soft text-on-success-soft font-body text-body-sm inline-flex items-center justify-center gap-xs">
+            <i data-lucide="check-circle-2" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span>Partner session verified</span>
+          </div>
+
+          <a href="../landing/LeftNoCrumbsLanding.html" class="mt-xs w-full inline-flex items-center justify-center gap-sm px-lg py-3.5 rounded-md bg-primary text-on-primary font-body text-label-lg hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors">
+            <span>Open Business Dashboard</span>
+            <i data-lucide="arrow-right" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+    });
+
+    const bizLoginCard = document.getElementById('biz-login-card');
+    const bizForgotCard = document.getElementById('biz-forgot-card');
+    const bizSuccessCard = document.getElementById('biz-login-success-card');
+
+    const bizEmail = document.getElementById('biz-login-email');
+    const bizPassword = document.getElementById('biz-login-password');
+    const bizBanner = document.getElementById('biz-login-banner');
+    const bizSigninBtn = document.getElementById('biz-signin-btn');
+
+    const bizForgotEmail = document.getElementById('biz-forgot-email');
+    const bizForgotBanner = document.getElementById('biz-forgot-banner');
+    const bizResetBtn = document.getElementById('biz-send-reset-btn');
+
+    function setField(input, fb, iconEl, state, msg) {
+      input.classList.remove('border-outline', 'border-error', 'border-success', 'bg-error-soft', 'bg-surface');
+      if (state === 'error') {
+        input.classList.add('border-error', 'bg-error-soft');
+        input.setAttribute('aria-invalid', 'true');
+        fb.className = 'font-body text-body-sm text-error flex items-center gap-xs';
+        fb.innerHTML = `<i data-lucide="alert-circle" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>${msg}</span>`;
+        if (iconEl) {
+          iconEl.className = 'flex absolute right-3.5 items-center text-error';
+          iconEl.innerHTML = `<i data-lucide="alert-circle" class="w-4 h-4"></i>`;
+        }
+      } else if (state === 'valid') {
+        input.classList.add('border-success', 'bg-surface');
+        input.removeAttribute('aria-invalid');
+        fb.className = 'font-body text-body-sm text-on-success-soft flex items-center gap-xs';
+        fb.innerHTML = `<i data-lucide="check-circle-2" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>${msg}</span>`;
+        if (iconEl) {
+          iconEl.className = 'flex absolute right-3.5 items-center text-on-success-soft';
+          iconEl.innerHTML = `<i data-lucide="check-circle-2" class="w-4 h-4"></i>`;
+        }
+      } else {
+        input.classList.add('border-outline', 'bg-surface');
+        input.removeAttribute('aria-invalid');
+        fb.className = 'hidden';
+        fb.innerHTML = '';
+        if (iconEl) iconEl.className = 'hidden';
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function showBanner(el, variant, icon, msg) {
+      const styles = {
+        error: 'bg-error-soft text-on-error-soft border-outline',
+        warning: 'bg-yellow-soft text-on-yellow-soft border-outline-warm',
+        success: 'bg-success-soft text-on-success-soft border-outline'
+      };
+      el.className = `flex items-start justify-between gap-sm p-md rounded-md border ${styles[variant]}`;
+      el.innerHTML = `
+        <div class="flex items-start gap-sm">
+          <i data-lucide="${icon}" class="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true"></i>
+          <span class="font-body text-body-sm">${msg}</span>
+        </div>
+        <button type="button" onclick="this.parentElement.classList.add('hidden')" aria-label="Dismiss notification" class="p-0.5 rounded-sm hover:bg-surface shrink-0">
+          <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+      `;
+      el.classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function setSigninBtnState(mode) {
+      bizSigninBtn.disabled = false;
+      bizSigninBtn.className = 'mt-xs w-full inline-flex items-center justify-center gap-sm px-lg py-3.5 rounded-md font-body text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary';
+      if (mode === 'disabled') {
+        bizSigninBtn.disabled = true;
+        bizSigninBtn.classList.add('bg-surface-muted', 'text-on-surface-muted', 'cursor-not-allowed');
+        bizSigninBtn.innerHTML = `<span>Sign In to Dashboard</span>`;
+      } else if (mode === 'loading') {
+        bizSigninBtn.disabled = true;
+        bizSigninBtn.classList.add('bg-primary', 'text-on-primary', 'opacity-90', 'cursor-wait');
+        bizSigninBtn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin shrink-0" aria-hidden="true"></i><span>Signing in...</span>`;
+      } else {
+        bizSigninBtn.classList.add('bg-primary', 'text-on-primary', 'hover:bg-primary-hover');
+        bizSigninBtn.innerHTML = `<span>Sign In to Dashboard</span>`;
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function toggleBizLoginPassword(inputId, btnId) {
+      const inp = document.getElementById(inputId);
+      const btn = document.getElementById(btnId);
+      const isHidden = inp.type === 'password';
+      inp.type = isHidden ? 'text' : 'password';
+      btn.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+      btn.innerHTML = `<i data-lucide="${isHidden ? 'eye-off' : 'eye'}" class="w-4 h-4" aria-hidden="true"></i>`;
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function validateBizEmail() {
+      const val = bizEmail.value.trim();
+      const fb = document.getElementById('biz-login-email-fb');
+      const ic = document.getElementById('biz-login-email-icon');
+      if (!val) { setField(bizEmail, fb, ic, 'error', 'Business email is required.'); return false; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) { setField(bizEmail, fb, ic, 'error', 'Please enter a valid business email address.'); return false; }
+      setField(bizEmail, fb, ic, 'valid', 'Valid email format');
+      return true;
+    }
+
+    function validateBizPassword() {
+      const val = bizPassword.value;
+      const fb = document.getElementById('biz-login-password-fb');
+      if (!val) { setField(bizPassword, fb, null, 'error', 'Password is required.'); return false; }
+      setField(bizPassword, fb, null, 'reset');
+      return true;
+    }
+
+    document.getElementById('biz-login-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      bizBanner.classList.add('hidden');
+      const okEmail = validateBizEmail();
+      const okPass = validateBizPassword();
+      if (!okEmail || !okPass) return;
+
+      setSigninBtnState('loading');
+      setTimeout(() => {
+        setSigninBtnState('default');
+        if (bizPassword.value === 'wrong') {
+          showBanner(bizBanner, 'error', 'shield-alert', 'Incorrect email or password. Please verify your credentials and try again.');
+          return;
+        }
+        bizLoginCard.classList.add('hidden');
+        bizSuccessCard.classList.remove('hidden');
+        if (window.lucide) lucide.createIcons();
+      }, 600);
+    });
+
+    function showBizForgotPanel() {
+      bizLoginCard.classList.add('hidden');
+      bizSuccessCard.classList.add('hidden');
+      bizForgotCard.classList.remove('hidden');
+      bizForgotBanner.classList.add('hidden');
+      setField(bizForgotEmail, document.getElementById('biz-forgot-email-fb'), null, 'reset');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function backToBizLogin() {
+      bizForgotCard.classList.add('hidden');
+      bizSuccessCard.classList.add('hidden');
+      bizLoginCard.classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    document.getElementById('biz-forgot-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      bizForgotBanner.classList.add('hidden');
+      const val = bizForgotEmail.value.trim();
+      const fb = document.getElementById('biz-forgot-email-fb');
+      if (!val) { setField(bizForgotEmail, fb, null, 'error', 'Business email is required.'); return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) { setField(bizForgotEmail, fb, null, 'error', 'Please enter a valid business email address.'); return; }
+      setField(bizForgotEmail, fb, null, 'reset');
+
+      bizResetBtn.disabled = true;
+      bizResetBtn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin shrink-0" aria-hidden="true"></i><span>Sending request...</span>`;
+      if (window.lucide) lucide.createIcons();
+
+      setTimeout(() => {
+        bizResetBtn.disabled = false;
+        bizResetBtn.innerHTML = `<span>Send Reset Link</span>`;
+        if (val.toLowerCase().includes('offline')) {
+          showBanner(bizForgotBanner, 'error', 'wifi-off', 'Network error: Unable to send reset email right now. Please try again.');
+        } else {
+          showBanner(bizForgotBanner, 'success', 'mail-check', 'If an account matches that email, password reset instructions will be sent.');
+        }
+      }, 550);
+    });
+
+    function applyBizLoginState(state) {
+      bizLoginCard.classList.remove('hidden');
+      bizForgotCard.classList.add('hidden');
+      bizSuccessCard.classList.add('hidden');
+      bizBanner.classList.add('hidden');
+      setSigninBtnState('default');
+
+      if (state === 'default') {
+        bizEmail.value = '';
+        bizPassword.value = '';
+        setField(bizEmail, document.getElementById('biz-login-email-fb'), document.getElementById('biz-login-email-icon'), 'reset');
+        setField(bizPassword, document.getElementById('biz-login-password-fb'), null, 'reset');
+      } else if (state === 'validation-errors') {
+        bizEmail.value = 'bakery@invalid';
+        bizPassword.value = '';
+        validateBizEmail();
+        validateBizPassword();
+      } else if (state === 'disabled') {
+        bizEmail.value = '';
+        bizPassword.value = '';
+        setSigninBtnState('disabled');
+      } else if (state === 'loading') {
+        bizEmail.value = 'orders@sweetcrumbs.pk';
+        bizPassword.value = '••••••••••';
+        setSigninBtnState('loading');
+      } else if (state === 'incorrect-creds') {
+        bizEmail.value = 'orders@sweetcrumbs.pk';
+        bizPassword.value = 'wrongpass';
+        showBanner(bizBanner, 'error', 'shield-alert', 'Incorrect email or password. Please check your details and try again.');
+      } else if (state === 'account-suspended') {
+        bizEmail.value = 'orders@sweetcrumbs.pk';
+        showBanner(bizBanner, 'error', 'ban', 'This partner account has been temporarily suspended. Please contact partner support.');
+      } else if (state === 'pending-approval') {
+        bizEmail.value = 'orders@sweetcrumbs.pk';
+        showBanner(bizBanner, 'warning', 'clock', 'Your business account is still pending approval. You will receive an email once verified.');
+      } else if (state === 'server-unavailable') {
+        bizEmail.value = 'orders@sweetcrumbs.pk';
+        showBanner(bizBanner, 'error', 'server-crash', 'Server unavailable (503). Please try signing in again in a few moments.');
+      } else if (state === 'network-lost') {
+        bizEmail.value = 'orders@sweetcrumbs.pk';
+        showBanner(bizBanner, 'error', 'wifi-off', 'Network connection lost. Please check your internet connection and retry.');
+      } else if (state === 'session-expired') {
+        showBanner(bizBanner, 'warning', 'clock-alert', 'Your partner session expired. Please sign in again to access your dashboard.');
+      } else if (state === 'forgot-password') {
+        showBizForgotPanel();
+      } else if (state === 'reset-sent') {
+        showBizForgotPanel();
+        bizForgotEmail.value = 'orders@sweetcrumbs.pk';
+        showBanner(bizForgotBanner, 'success', 'mail-check', 'If an account matches that email, password reset instructions will be sent.');
+      } else if (state === 'success') {
+        bizLoginCard.classList.add('hidden');
+        bizSuccessCard.classList.remove('hidden');
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+  </script>
+
+
+</body></html>

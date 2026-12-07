@@ -1,0 +1,1077 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explore Deals — LEFT NO CRUMBS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C2410C',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#832600',
+        'primary-bright': '#F97316',
+        'on-primary-bright': '#262626',
+        'primary-soft': '#FFEDE8',
+        'on-primary-soft': '#5D1800',
+        'sunny-yellow': '#FACC15',
+        'on-sunny-yellow': '#262626',
+        'yellow-soft': '#FFF0CA',
+        'on-yellow-soft': '#3C2F00',
+        'warm-cream': '#FFF7ED',
+        'on-warm-cream': '#262626',
+        'surface': '#FFFFFF',
+        'on-surface': '#262626',
+        'surface-muted': '#F3F0EF',
+        'on-surface-muted': '#6D6D6D',
+        'charcoal': '#262626',
+        'on-charcoal': '#FFFFFF',
+        'charcoal-muted': '#ADABAA',
+        'outline': '#E4E2E1',
+        'outline-warm': '#E9E1D8',
+        'success': '#16A34A',
+        'on-success': '#002109',
+        'success-soft': '#C5FFC8',
+        'on-success-soft': '#005320',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-soft': '#FFEDEA',
+        'on-error-soft': '#690005',
+        'warning': '#D97706',
+        'on-warning': '#262626',
+        'warning-soft': '#FEF3C7',
+        'on-warning-soft': '#78350F',
+        'info': '#2563EB',
+        'on-info': '#FFFFFF',
+        'info-soft': '#EFF6FF',
+        'on-info-soft': '#1E40AF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        'section': '80px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '800' }],
+        'headline-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-surface text-on-surface font-body antialiased selection:bg-primary-soft selection:text-on-primary-soft" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- 1. STICKY CUSTOMER NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 bg-surface border-b border-outline">
+    <div class="max-w-[1280px] mx-auto px-md md:px-lg lg:px-xl min-h-[76px] flex items-center justify-between gap-md">
+      <!-- Left: Brand Logo -->
+      <a href="../landing/LeftNoCrumbsLanding.html" class="inline-flex items-center gap-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary rounded-sm shrink-0">
+        <span class="w-10 h-10 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0">
+          <i data-lucide="croissant" class="w-5 h-5" aria-hidden="true"></i>
+        </span>
+        <span class="flex flex-col">
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface tracking-tight leading-none">LEFT NO CRUMBS</span>
+          <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-muted mt-0.5">Good food. Less waste.</span>
+        </span>
+      </a>
+
+      <!-- Center: Customer Links -->
+      <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-xl">
+        <a href="../landing/LeftNoCrumbsLanding.html" class="font-body text-label-lg text-on-surface hover:text-primary transition-colors">Home</a>
+        <a href="#explore" class="font-body text-label-lg text-primary font-semibold transition-colors" aria-current="page">Explore Deals</a>
+        <a href="../landing/LeftNoCrumbsLanding.html#how-it-works" class="font-body text-label-lg text-on-surface hover:text-primary transition-colors">How It Works</a>
+        <a href="../landing/LeftNoCrumbsLanding.html#impact" class="font-body text-label-lg text-on-surface hover:text-primary transition-colors">About Us</a>
+      </nav>
+
+      <!-- Right: Location Indicator, Cart, Profile Dropdown -->
+      <div class="hidden lg:flex items-center gap-sm shrink-0">
+        <button type="button" onclick="focusLocationInput()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-md border border-outline bg-warm-cream hover:border-primary font-body text-label-md text-on-surface transition-colors">
+          <i data-lucide="map-pin" class="w-4 h-4 text-primary shrink-0" aria-hidden="true"></i>
+          <span id="nav-location-label" class="max-w-[140px] truncate">Gulberg III, Lahore</span>
+        </button>
+
+        <button type="button" onclick="toggleCartBanner()" aria-label="Shopping cart" class="relative w-10 h-10 rounded-md border border-outline bg-surface hover:bg-warm-cream flex items-center justify-center transition-colors">
+          <i data-lucide="shopping-bag" class="w-4 h-4 text-on-surface" aria-hidden="true"></i>
+          <span id="cart-count-badge" class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-primary text-on-primary font-body text-label-sm flex items-center justify-center tabular-nums">2</span>
+        </button>
+
+        <!-- Profile Dropdown -->
+        <div class="relative">
+          <button type="button" id="profile-menu-btn" onclick="toggleProfileDropdown()" aria-expanded="false" aria-haspopup="true" class="inline-flex items-center gap-xs p-1 pr-2 rounded-md border border-outline bg-surface hover:bg-warm-cream transition-colors">
+            <span class="w-8 h-8 rounded-sm bg-primary text-on-primary font-headline text-label-sm flex items-center justify-center">AK</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-on-surface-muted" aria-hidden="true"></i>
+          </button>
+
+          <div id="profile-dropdown" class="hidden absolute right-0 mt-2 w-48 rounded-md bg-surface border border-outline shadow-lg py-1 z-50" role="menu">
+            <div class="px-3 py-2 border-b border-outline">
+              <p class="font-headline text-label-md text-on-surface">Ahmed Khan</p>
+              <p class="font-body text-label-sm text-on-surface-muted truncate">ahmed@example.com</p>
+            </div>
+            <a href="#my-orders" onclick="closeProfileDropdown()" class="flex items-center gap-2 px-3 py-2 font-body text-body-sm text-on-surface hover:bg-warm-cream" role="menuitem">
+              <i data-lucide="receipt" class="w-4 h-4 text-on-surface-muted" aria-hidden="true"></i>
+              <span>My Orders</span>
+            </a>
+            <a href="#my-profile" onclick="closeProfileDropdown()" class="flex items-center gap-2 px-3 py-2 font-body text-body-sm text-on-surface hover:bg-warm-cream" role="menuitem">
+              <i data-lucide="user" class="w-4 h-4 text-on-surface-muted" aria-hidden="true"></i>
+              <span>My Profile</span>
+            </a>
+            <a href="../login/CustomerLogin.html" class="flex items-center gap-2 px-3 py-2 font-body text-body-sm text-error hover:bg-error-soft border-t border-outline" role="menuitem">
+              <i data-lucide="log-out" class="w-4 h-4" aria-hidden="true"></i>
+              <span>Logout</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile / Tablet Right Actions -->
+      <div class="flex lg:hidden items-center gap-xs">
+        <button type="button" onclick="toggleCartBanner()" aria-label="Shopping cart" class="relative w-10 h-10 rounded-md border border-outline bg-surface flex items-center justify-center">
+          <i data-lucide="shopping-bag" class="w-4 h-4 text-on-surface" aria-hidden="true"></i>
+          <span id="mobile-cart-badge" class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-primary text-on-primary font-body text-label-sm flex items-center justify-center tabular-nums">2</span>
+        </button>
+        <button id="mobile-menu-toggle" type="button" onclick="toggleMobileMenu()" aria-label="Toggle navigation menu" aria-expanded="false" class="w-10 h-10 rounded-md border border-outline bg-surface flex items-center justify-center hover:bg-warm-cream">
+          <i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile / Tablet Collapsible Drawer -->
+    <div id="mobile-nav-drawer" class="hidden lg:hidden border-t border-outline bg-surface px-md py-md">
+      <div class="flex items-center justify-between gap-sm pb-sm mb-sm border-b border-outline">
+        <span class="inline-flex items-center gap-1.5 font-body text-label-md text-on-surface">
+          <i data-lucide="map-pin" class="w-4 h-4 text-primary" aria-hidden="true"></i>
+          <span id="mobile-location-label">Gulberg III, Lahore</span>
+        </span>
+        <button type="button" onclick="focusLocationInput(); toggleMobileMenu();" class="font-body text-label-sm text-primary">Change</button>
+      </div>
+      <nav aria-label="Mobile navigation" class="flex flex-col gap-xs mb-md">
+        <a href="../landing/LeftNoCrumbsLanding.html" class="px-sm py-2 rounded-sm font-body text-label-lg text-on-surface hover:bg-warm-cream">Home</a>
+        <a href="#explore" class="px-sm py-2 rounded-sm font-body text-label-lg text-primary bg-primary-soft">Explore Deals</a>
+        <a href="../landing/LeftNoCrumbsLanding.html#how-it-works" class="px-sm py-2 rounded-sm font-body text-label-lg text-on-surface hover:bg-warm-cream">How It Works</a>
+        <a href="../landing/LeftNoCrumbsLanding.html#impact" class="px-sm py-2 rounded-sm font-body text-label-lg text-on-surface hover:bg-warm-cream">About Us</a>
+      </nav>
+      <div class="flex flex-col gap-xs pt-sm border-t border-outline">
+        <a href="#my-orders" class="px-sm py-2 rounded-sm font-body text-body-sm text-on-surface hover:bg-warm-cream">My Orders</a>
+        <a href="#my-profile" class="px-sm py-2 rounded-sm font-body text-body-sm text-on-surface hover:bg-warm-cream">My Profile</a>
+        <a href="../login/CustomerLogin.html" class="px-sm py-2 rounded-sm font-body text-body-sm text-error hover:bg-error-soft">Logout</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="explore">
+    <!-- 2. HERO SECTION -->
+    <section class="bg-warm-cream border-b border-outline-warm py-xl lg:py-2xl">
+      <div class="max-w-[1280px] mx-auto px-md md:px-lg lg:px-xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-xl">
+          <!-- Left: Heading + Location Search -->
+          <div class="lg:col-span-7 flex flex-col gap-md">
+            <span class="inline-flex items-center gap-1.5 self-start px-3 py-1 rounded-full bg-primary-soft text-on-primary-soft font-body text-label-sm uppercase tracking-wider">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5 text-primary" aria-hidden="true"></i>
+              <span>Fresh Surplus • 50–70% Off</span>
+            </span>
+
+            <h1 data-design-text-token="display-lg" class="font-headline text-display-lg-mobile md:text-headline-lg text-on-surface text-balance">
+              Discover Delicious Deals <span class="text-primary">Near You!</span>
+            </h1>
+
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-muted max-w-prose text-pretty">
+              Your favourite food, at amazing prices. Rescue fresh surplus food and save money while reducing food waste.
+            </p>
+
+            <!-- Prominent Location Search Field -->
+            <form onsubmit="handleLocationSearch(event)" class="bg-surface rounded-lg border border-outline shadow-sm p-sm flex flex-col sm:flex-row items-stretch sm:items-center gap-sm mt-xs">
+              <div class="relative flex-1 flex items-center">
+                <i data-lucide="map-pin" class="w-4 h-4 text-primary absolute left-3 pointer-events-none" aria-hidden="true"></i>
+                <label for="location-search-input" class="sr-only">Enter your city or area</label>
+                <input id="location-search-input" type="text" value="Gulberg III, Lahore" placeholder="Enter your city or area..." class="w-full pl-9 pr-3 py-2.5 rounded-md border border-outline bg-surface font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-2 focus:ring-primary-soft focus:outline-none">
+              </div>
+              <div class="flex flex-wrap sm:flex-nowrap items-center gap-xs shrink-0">
+                <button type="submit" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-md py-2.5 rounded-md bg-primary hover:bg-primary-hover text-on-primary font-body text-label-lg whitespace-nowrap transition-colors">
+                  <i data-lucide="search" class="w-4 h-4" aria-hidden="true"></i>
+                  <span>Search</span>
+                </button>
+                <button type="button" onclick="useCurrentLocation()" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-md border border-outline bg-warm-cream hover:border-primary text-on-surface font-body text-label-md whitespace-nowrap transition-colors">
+                  <i data-lucide="locate-fixed" class="w-4 h-4 text-primary shrink-0" aria-hidden="true"></i>
+                  <span>Use My Current Location</span>
+                </button>
+              </div>
+            </form>
+
+            <p class="font-body text-body-sm text-on-surface-muted flex items-center gap-1.5">
+              <i data-lucide="store" class="w-4 h-4 text-primary shrink-0" aria-hidden="true"></i>
+              <span>Find great food deals from shops around you.</span>
+            </p>
+          </div>
+
+          <!-- Right: Tasteful Food Photography Collage -->
+          <div class="lg:col-span-5 grid grid-cols-2 gap-sm">
+            <div class="rounded-lg overflow-hidden border border-outline-warm shadow-sm aspect-[4/3] col-span-2">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBfCpJjW9DMBB1fPaV7GsB5Tq_mueHmIWehtR-g-7NS80WO-JI0bP1CF2RruLq7ZYnRRm3Z6MUABCMMnEgE2A6VA9JgTLWqH2id9w5bec7hc9xctsWjz3GOULdAi33H79CpEQovBsg58iq80nEzDJ76ruePzFCkZmS6NQUzUcXFPx8J-WRlIWpWgGdTHmwBrsKf_pACgmyTpBe44QLCdD0T5NtKSUJ0z-z61qhCpbTaS2HtSUnjO59pBIbsX7w" alt="Freshly baked pastries and artisan bread boxes" class="w-full h-full object-cover">
+            </div>
+            <div class="rounded-lg overflow-hidden border border-outline-warm shadow-sm aspect-[4/3]">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDSHIZMW4FN7uKagtBphjyEPBAdSdbVQswK-XsFHSJnSt6iuf6ISEUhgpsrkiB363aqAmweNa3e0ZpAjPwV2fSGyDVl_ozMk6lYIAIa6f_h6hx0pw4XskFuUJ-zagIwxzB8NXGwpbVoU4qYJrmnOu683ZJoHtcTQK6n1EyfgG3qEX_NTEuPQApZ3qVcwCar42e9mGBLRXb-BjrhbMBwGueOvEIDIQa9TudwLRDKvF5ji-EmefR__pLwKw" alt="Chocolate cake slices ready for rescue" class="w-full h-full object-cover">
+            </div>
+            <div class="rounded-lg overflow-hidden border border-outline-warm shadow-sm aspect-[4/3]">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDgTLzHSf2SmR8GDJsQIqs_4dQ0M-f5RuOSswXDgTj5ZWQTihVrJ-fY0pdX-z8uQlUT5ETVQAp6eOy-KD204IbT63YsIXV9xJ83ErB-0z2ji4xw2aIjM-i5Pm_6SgzMW3aPBC3zUNUwQvAYRNgw35YOlWi52ienul_MMYOLXygNvKWD-xIb04HuIMz9X7OpkWqvULcWOpMHgStfkx9-XeoI0cBlwX7fH8ffHRJjefDVkhN-3lEKd7KrEUP-rQ" alt="Freshly prepared cafe sandwiches" class="w-full h-full object-cover">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. CATEGORY NAVIGATION -->
+    <section class="py-lg border-b border-outline bg-surface" aria-labelledby="categories-heading">
+      <div class="max-w-[1280px] mx-auto px-md md:px-lg lg:px-xl">
+        <div class="flex flex-wrap items-center justify-between gap-sm mb-md">
+          <h2 id="categories-heading" class="font-headline text-headline-sm text-on-surface">Explore Categories</h2>
+          <span class="font-body text-body-sm text-on-surface-muted">Tap a category to filter deals</span>
+        </div>
+
+        <div id="category-strip" class="flex items-center gap-sm overflow-x-auto pb-2 -mx-1 px-1" role="tablist" aria-label="Food categories">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SEARCH, FILTER AND SORT TOOLBAR + LIVE STATE CONTROLS -->
+    <section class="py-lg bg-surface-muted border-b border-outline" aria-label="Search and filter deals">
+      <div class="max-w-[1280px] mx-auto px-md md:px-lg lg:px-xl flex flex-col gap-md">
+
+        <!-- Live Connection & State Switcher Row -->
+        <div class="flex flex-wrap items-center justify-between gap-sm">
+          <div class="flex flex-wrap items-center gap-sm">
+            <span id="ws-status-pill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-soft text-on-success-soft font-body text-label-sm">
+              <span class="w-2 h-2 rounded-full bg-success"></span>
+              <span>Live updates connected</span>
+            </span>
+            <span id="results-count-label" class="font-body text-label-md text-on-surface-muted">Showing 6 matching deals</span>
+          </div>
+
+          <div class="flex items-center gap-xs min-w-0 max-w-full">
+            <label for="marketplace-state-select" class="font-body text-label-sm text-on-surface-muted shrink-0">State:</label>
+            <select id="marketplace-state-select" onchange="applyMarketplaceState(this.value)" class="min-w-0 max-w-full rounded-md border border-outline bg-surface px-2.5 py-1.5 font-body text-body-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-primary-soft focus:outline-none">
+              <option value="live">Live Marketplace (Default)</option>
+              <option value="no-location">Location: Not Selected</option>
+              <option value="loc-denied">Location: Permission Denied</option>
+              <option value="loc-unavailable">Location: Unavailable</option>
+              <option value="stock-drop">Live: Stock Decreased &amp; Sold Out</option>
+              <option value="new-deal">Live: New Deal Added</option>
+              <option value="oversell">Live: Item Just Sold Out</option>
+              <option value="ws-lost">WebSocket: Connection Lost</option>
+              <option value="ws-reconnecting">WebSocket: Reconnecting…</option>
+              <option value="ws-restored">WebSocket: Live Updates Restored</option>
+              <option value="loading">Loading Skeletons</option>
+              <option value="load-error">Error Loading Deals</option>
+              <option value="no-more">No More Deals Available</option>
+              <option value="empty">Empty: No Deals Found</option>
+              <option value="offline">Offline / No Internet</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Live / Toast Banner -->
+        <div id="marketplace-banner" role="alert" aria-live="polite" class="hidden"></div>
+
+        <!-- Filter Card -->
+        <div class="bg-surface rounded-lg border border-outline shadow-sm p-md flex flex-col gap-md">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-sm items-end">
+            <!-- Search Input -->
+            <div class="sm:col-span-2 lg:col-span-2">
+              <label for="deal-search-input" class="block font-body text-label-sm text-on-surface-muted mb-1">Search</label>
+              <div class="relative">
+                <i data-lucide="search" class="w-4 h-4 text-on-surface-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"></i>
+                <input id="deal-search-input" type="text" placeholder="Search for food, shops or deals..." class="w-full pl-9 pr-3 py-2 rounded-md border border-outline bg-surface font-body text-body-sm text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-2 focus:ring-primary-soft focus:outline-none">
+              </div>
+            </div>
+
+            <!-- Price Range -->
+            <div>
+              <label for="filter-price" class="block font-body text-label-sm text-on-surface-muted mb-1">Price Range</label>
+              <select id="filter-price" class="w-full rounded-md border border-outline bg-surface px-2.5 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-primary-soft focus:outline-none">
+                <option value="all">All Prices</option>
+                <option value="under-100">Under Rs. 100</option>
+                <option value="100-200">Rs. 100–200</option>
+                <option value="200-500">Rs. 200–500</option>
+                <option value="above-500">Above Rs. 500</option>
+              </select>
+            </div>
+
+            <!-- Discount -->
+            <div>
+              <label for="filter-discount" class="block font-body text-label-sm text-on-surface-muted mb-1">Discount</label>
+              <select id="filter-discount" class="w-full rounded-md border border-outline bg-surface px-2.5 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-primary-soft focus:outline-none">
+                <option value="all">All Discounts</option>
+                <option value="50">50% Off</option>
+                <option value="60">60% Off</option>
+                <option value="70">70% Off</option>
+              </select>
+            </div>
+
+            <!-- Availability -->
+            <div>
+              <label for="filter-availability" class="block font-body text-label-sm text-on-surface-muted mb-1">Availability</label>
+              <select id="filter-availability" class="w-full rounded-md border border-outline bg-surface px-2.5 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-primary-soft focus:outline-none">
+                <option value="all">All Available</option>
+                <option value="low">Almost Sold Out</option>
+              </select>
+            </div>
+
+            <!-- Sort By -->
+            <div>
+              <label for="filter-sort" class="block font-body text-label-sm text-on-surface-muted mb-1">Sort By</label>
+              <select id="filter-sort" class="w-full rounded-md border border-outline bg-surface px-2.5 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-primary-soft focus:outline-none">
+                <option value="recommended">Recommended</option>
+                <option value="nearest">Nearest First</option>
+                <option value="lowest-price">Lowest Price</option>
+                <option value="highest-discount">Highest Discount</option>
+                <option value="ending-soon">Ending Soon</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-sm pt-xs border-t border-outline">
+            <div class="flex items-center gap-xs">
+              <label for="filter-category-select" class="font-body text-label-sm text-on-surface-muted">Category:</label>
+              <select id="filter-category-select" class="rounded-md border border-outline bg-surface px-2.5 py-1.5 font-body text-body-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-primary-soft focus:outline-none">
+                <option value="All Deals">All Categories</option>
+                <option value="Bakery">Bakery</option>
+                <option value="Cakes &amp; Desserts">Cakes &amp; Desserts</option>
+                <option value="Fast Food">Fast Food</option>
+                <option value="Snacks">Snacks</option>
+                <option value="Meals">Meals</option>
+                <option value="Beverages">Beverages</option>
+                <option value="Sweets">Sweets</option>
+              </select>
+            </div>
+
+            <div class="flex items-center gap-sm">
+              <button type="button" onclick="clearAllFilters()" class="px-3 py-1.5 rounded-md border border-outline bg-surface hover:bg-warm-cream font-body text-label-md text-on-surface transition-colors">
+                Clear All
+              </button>
+              <button type="button" onclick="applyFilters()" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-md bg-primary hover:bg-primary-hover text-on-primary font-body text-label-md transition-colors">
+                <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                <span>Apply Filters</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FEATURED DEALS SECTION -->
+    <section class="py-xl bg-surface" aria-labelledby="best-deals-heading">
+      <div class="max-w-[1280px] mx-auto px-md md:px-lg lg:px-xl flex flex-col gap-lg">
+        <div class="flex flex-wrap items-end justify-between gap-sm">
+          <div>
+            <h2 id="best-deals-heading" class="font-headline text-headline-md text-on-surface">Today&#39;s Best Deals</h2>
+            <p class="font-body text-body-md text-on-surface-muted">Grab delicious food before it&#39;s gone.</p>
+          </div>
+        </div>
+
+        <!-- Deals Grid -->
+        <div id="deals-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-lg">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Loading Skeleton Grid -->
+        <div id="deals-loading-grid" class="hidden grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-lg" aria-label="Loading deals">
+          <div class="rounded-lg border border-outline bg-surface p-md animate-pulse flex flex-col gap-sm">
+            <div class="h-44 bg-surface-muted rounded-md"></div>
+            <div class="h-5 w-2/3 bg-surface-muted rounded-sm"></div>
+            <div class="h-4 w-1/2 bg-surface-muted rounded-sm"></div>
+            <div class="h-9 bg-surface-muted rounded-md mt-sm"></div>
+          </div>
+          <div class="rounded-lg border border-outline bg-surface p-md animate-pulse flex flex-col gap-sm">
+            <div class="h-44 bg-surface-muted rounded-md"></div>
+            <div class="h-5 w-2/3 bg-surface-muted rounded-sm"></div>
+            <div class="h-4 w-1/2 bg-surface-muted rounded-sm"></div>
+            <div class="h-9 bg-surface-muted rounded-md mt-sm"></div>
+          </div>
+          <div class="rounded-lg border border-outline bg-surface p-md animate-pulse flex flex-col gap-sm">
+            <div class="h-44 bg-surface-muted rounded-md"></div>
+            <div class="h-5 w-2/3 bg-surface-muted rounded-sm"></div>
+            <div class="h-4 w-1/2 bg-surface-muted rounded-sm"></div>
+            <div class="h-9 bg-surface-muted rounded-md mt-sm"></div>
+          </div>
+        </div>
+
+        <!-- Empty State ("No Deals Found") -->
+        <div id="deals-empty-state" class="hidden rounded-lg border border-outline bg-warm-cream p-xl text-center flex-col items-center gap-md">
+          <span class="w-12 h-12 rounded-full bg-primary-soft text-primary flex items-center justify-center">
+            <i data-lucide="search-x" class="w-6 h-6" aria-hidden="true"></i>
+          </span>
+          <div class="max-w-md">
+            <h3 class="font-headline text-headline-sm text-on-surface">No Deals Found</h3>
+            <p class="font-body text-body-md text-on-surface-muted mt-1">Try another location or change your filters to discover more delicious offers.</p>
+          </div>
+          <button type="button" onclick="clearAllFilters()" class="px-md py-2.5 rounded-md bg-primary hover:bg-primary-hover text-on-primary font-body text-label-lg transition-colors">
+            Clear Filters
+          </button>
+        </div>
+
+        <!-- Offline State -->
+        <div id="deals-offline-state" class="hidden rounded-lg border border-error/30 bg-error-soft p-xl text-center flex-col items-center gap-md">
+          <span class="w-12 h-12 rounded-full bg-surface text-error flex items-center justify-center">
+            <i data-lucide="wifi-off" class="w-6 h-6" aria-hidden="true"></i>
+          </span>
+          <div class="max-w-md">
+            <h3 class="font-headline text-headline-sm text-on-error-soft">You&#39;re offline</h3>
+            <p class="font-body text-body-md text-on-error-soft mt-1">You&#39;re offline. Check your connection to see the latest food deals.</p>
+          </div>
+          <button type="button" onclick="applyMarketplaceState(&#39;live&#39;)" class="px-md py-2.5 rounded-md bg-error text-on-error font-body text-label-lg transition-colors">
+            Retry Connection
+          </button>
+        </div>
+
+        <!-- Load Error State -->
+        <div id="deals-error-state" class="hidden rounded-lg border border-error/30 bg-surface p-xl text-center flex-col items-center gap-md">
+          <span class="w-12 h-12 rounded-full bg-error-soft text-error flex items-center justify-center">
+            <i data-lucide="alert-triangle" class="w-6 h-6" aria-hidden="true"></i>
+          </span>
+          <div class="max-w-md">
+            <h3 class="font-headline text-headline-sm text-on-surface">Error loading deals</h3>
+            <p class="font-body text-body-md text-on-surface-muted mt-1">Something went wrong while fetching nearby food deals. Please try again.</p>
+          </div>
+          <button type="button" onclick="applyMarketplaceState(&#39;live&#39;)" class="inline-flex items-center gap-xs px-md py-2.5 rounded-md bg-primary hover:bg-primary-hover text-on-primary font-body text-label-lg transition-colors">
+            <i data-lucide="refresh-cw" class="w-4 h-4" aria-hidden="true"></i>
+            <span>Retry</span>
+          </button>
+        </div>
+
+        <!-- Load More / Pagination Footer -->
+        <div id="load-more-footer" class="flex flex-col items-center gap-sm pt-sm">
+          <button type="button" id="load-more-btn" onclick="loadMoreDeals()" class="inline-flex items-center gap-xs px-lg py-2.5 rounded-md border border-outline bg-surface hover:bg-warm-cream hover:border-primary font-body text-label-lg text-on-surface transition-colors">
+            <span>Load More Deals</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-primary" aria-hidden="true"></i>
+          </button>
+          <p id="no-more-deals-msg" class="hidden font-body text-body-sm text-on-surface-muted">No more deals available in this view.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. LOCATION-BASED DISCOVERY ("Deals Around You") -->
+    <section class="py-xl bg-warm-cream border-t border-outline-warm" aria-labelledby="around-you-heading">
+      <div class="max-w-[1280px] mx-auto px-md md:px-lg lg:px-xl flex flex-col gap-lg">
+        <div class="flex flex-wrap items-center justify-between gap-sm">
+          <div>
+            <h2 id="around-you-heading" class="font-headline text-headline-md text-on-surface">Deals Around You</h2>
+            <p class="font-body text-body-md text-on-surface-muted">Discover participating bakeries, cafes, and sweet shops near your selected area.</p>
+          </div>
+          <button type="button" onclick="focusLocationInput()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-md border border-outline bg-surface hover:border-primary font-body text-label-md text-on-surface transition-colors">
+            <i data-lucide="map-pin" class="w-4 h-4 text-primary" aria-hidden="true"></i>
+            <span>Change Location</span>
+          </button>
+        </div>
+
+        <!-- Active Location Discovery Panel -->
+        <div id="location-active-panel" class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-stretch">
+          <!-- Compact Map Preview -->
+          <div class="lg:col-span-5 bg-surface rounded-lg border border-outline shadow-sm p-md flex flex-col justify-between gap-md min-h-[240px]">
+            <div class="flex items-center justify-between gap-sm">
+              <div class="flex items-center gap-xs">
+                <span class="w-8 h-8 rounded-md bg-primary-soft text-primary flex items-center justify-center">
+                  <i data-lucide="compass" class="w-4 h-4" aria-hidden="true"></i>
+                </span>
+                <div>
+                  <p class="font-headline text-label-lg text-on-surface" id="panel-selected-area">Gulberg III, Lahore</p>
+                  <p class="font-body text-label-sm text-on-surface-muted">Illustrative area preview</p>
+                </div>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-success-soft text-on-success-soft font-body text-label-sm">Area active</span>
+            </div>
+
+            <div class="relative flex-1 rounded-md bg-warm-cream border border-outline-warm p-md flex items-center justify-center overflow-hidden min-h-[140px]">
+              <div class="grid grid-cols-3 gap-md w-full max-w-xs text-center">
+                <div class="bg-surface rounded-md border border-outline p-2 shadow-sm">
+                  <i data-lucide="croissant" class="w-4 h-4 text-primary mx-auto" aria-hidden="true"></i>
+                  <p class="font-body text-label-sm text-on-surface mt-1 truncate">Fresh Oven</p>
+                </div>
+                <div class="bg-primary text-on-primary rounded-md p-2 shadow-sm">
+                  <i data-lucide="map-pin" class="w-4 h-4 mx-auto" aria-hidden="true"></i>
+                  <p class="font-body text-label-sm mt-1">You</p>
+                </div>
+                <div class="bg-surface rounded-md border border-outline p-2 shadow-sm">
+                  <i data-lucide="coffee" class="w-4 h-4 text-primary mx-auto" aria-hidden="true"></i>
+                  <p class="font-body text-label-sm text-on-surface mt-1 truncate">Urban Cafe</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Nearby Shops List -->
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-md">
+            <article class="bg-surface rounded-lg border border-outline shadow-sm p-md flex flex-col justify-between gap-sm">
+              <div class="flex items-start justify-between gap-sm">
+                <div>
+                  <h3 class="font-headline text-title-md text-on-surface">Fresh Oven Bakery</h3>
+                  <p class="font-body text-body-sm text-on-surface-muted">Bakery • Chicken Patties &amp; more</p>
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-primary-soft text-on-primary-soft font-body text-label-sm whitespace-nowrap">Sample area</span>
+              </div>
+              <div class="flex items-center justify-between gap-sm pt-xs border-t border-outline font-body text-label-sm text-on-surface-muted">
+                <span>Closes 9:00 PM</span>
+                <span class="text-primary font-medium">3 active deals</span>
+              </div>
+            </article>
+
+            <article class="bg-surface rounded-lg border border-outline shadow-sm p-md flex flex-col justify-between gap-sm">
+              <div class="flex items-start justify-between gap-sm">
+                <div>
+                  <h3 class="font-headline text-title-md text-on-surface">Sweet Cravings</h3>
+                  <p class="font-body text-body-sm text-on-surface-muted">Cakes &amp; Desserts • 60% Off</p>
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-primary-soft text-on-primary-soft font-body text-label-sm whitespace-nowrap">Sample area</span>
+              </div>
+              <div class="flex items-center justify-between gap-sm pt-xs border-t border-outline font-body text-label-sm text-on-surface-muted">
+                <span>Closes 8:30 PM</span>
+                <span class="text-primary font-medium">2 active deals</span>
+              </div>
+            </article>
+
+            <article class="bg-surface rounded-lg border border-outline shadow-sm p-md flex flex-col justify-between gap-sm">
+              <div class="flex items-start justify-between gap-sm">
+                <div>
+                  <h3 class="font-headline text-title-md text-on-surface">Daily Bites Cafe</h3>
+                  <p class="font-body text-body-sm text-on-surface-muted">Snacks • Vegetable Rolls</p>
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-primary-soft text-on-primary-soft font-body text-label-sm whitespace-nowrap">Sample area</span>
+              </div>
+              <div class="flex items-center justify-between gap-sm pt-xs border-t border-outline font-body text-label-sm text-on-surface-muted">
+                <span>Closes 8:00 PM</span>
+                <span class="text-primary font-medium">4 active deals</span>
+              </div>
+            </article>
+
+            <article class="bg-surface rounded-lg border border-outline shadow-sm p-md flex flex-col justify-between gap-sm">
+              <div class="flex items-start justify-between gap-sm">
+                <div>
+                  <h3 class="font-headline text-title-md text-on-surface">Urban Cafe</h3>
+                  <p class="font-body text-body-sm text-on-surface-muted">Fast Food • Chicken Sandwich</p>
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-primary-soft text-on-primary-soft font-body text-label-sm whitespace-nowrap">Sample area</span>
+              </div>
+              <div class="flex items-center justify-between gap-sm pt-xs border-t border-outline font-body text-label-sm text-on-surface-muted">
+                <span>Closes 9:30 PM</span>
+                <span class="text-primary font-medium">2 active deals</span>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Choose Your Location / Permission Denied / Unavailable State -->
+        <div id="location-empty-panel" class="hidden bg-surface rounded-lg border border-outline shadow-sm p-xl text-center flex-col items-center gap-md">
+          <span class="w-12 h-12 rounded-full bg-primary-soft text-primary flex items-center justify-center">
+            <i data-lucide="map-pin" class="w-6 h-6" aria-hidden="true"></i>
+          </span>
+          <div class="max-w-md">
+            <h3 id="loc-empty-title" class="font-headline text-headline-sm text-on-surface">Choose Your Location</h3>
+            <p id="loc-empty-desc" class="font-body text-body-md text-on-surface-muted mt-1">Select your area to discover food deals nearby.</p>
+          </div>
+          <button type="button" onclick="setSampleLocation()" class="px-md py-2.5 rounded-md bg-primary hover:bg-primary-hover text-on-primary font-body text-label-lg transition-colors">
+            Set Location
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-charcoal text-on-primary py-xl border-t border-outline">
+    <div class="max-w-[1280px] mx-auto px-md md:px-lg lg:px-xl flex flex-wrap items-center justify-between gap-md">
+      <div class="flex items-center gap-sm">
+        <span class="w-9 h-9 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0">
+          <i data-lucide="croissant" class="w-5 h-5" aria-hidden="true"></i>
+        </span>
+        <div>
+          <p class="font-headline text-title-md">LEFT NO CRUMBS</p>
+          <p class="font-body text-label-sm text-outline">Good food. Less waste.</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-lg font-body text-body-sm text-outline">
+        <a href="../landing/LeftNoCrumbsLanding.html" class="hover:text-on-primary">Home</a>
+        <a href="#explore" class="hover:text-on-primary">Explore Deals</a>
+        <a href="../business-register/BusinessRegistration.html" class="hover:text-on-primary">Partner With Us</a>
+        <a href="../business-login/BusinessLogin.html" class="hover:text-on-primary">Business Portal</a>
+      </div>
+    </div>
+  </footer>
+
+  <script data-stitch-original-script="43c75093e72dcd86===../../images/deal_chicken_patties.jpg|||bb5f60cebfab15bf===../../images/deal_cake_slice.jpg|||2d8bb9c8a031e840===../../images/deal_veg_rolls.jpg|||87036f829c48caa8===../../images/deal_croissant_collection.jpg|||348beaa821cc8efb===../../images/deal_chocolate_donuts.jpg|||61aa6ce7aa57b146===../../images/deal_sandwich_box.jpg|||7fec3bd0d67edf59===../../images/deal_bakery_box.jpg|||6b1992b28342df00===../../images/deal_chocolate_cupcakes.jpg">
+    const CATEGORIES = [
+      { name: 'All Deals', icon: 'sparkles' },
+      { name: 'Bakery', icon: 'croissant' },
+      { name: 'Cakes & Desserts', icon: 'cake-slice' },
+      { name: 'Fast Food', icon: 'sandwich' },
+      { name: 'Snacks', icon: 'cookie' },
+      { name: 'Meals', icon: 'utensils' },
+      { name: 'Beverages', icon: 'coffee' },
+      { name: 'Sweets', icon: 'candy' }
+    ];
+
+    const BASE_DEALS = [
+      { id: 1, name: 'Chicken Patties', business: 'Fresh Oven Bakery', category: 'Bakery', orig: 300, disc: 150, pct: 50, qty: 8, deadline: '9:00 PM', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCpcPeEuMl9eidGyiqo9QyjqeTzEByyTOX1KEH-0b4C9drjTCWowT4BbOhN1PaSLvqe62RiIGX1iVjpaZBfGOcgTS1e_o_PrhGljMIL3dc8aWbPMvjk6Vk2SkzUM-ZZzNFBhSBDIBQpTV-335hSgpH-XtJDECAD2QFMpDtpcf_Eaj-5DAxFu9DFhSN_KwC1YSR8aGSkW-zSr_83PaEt_mumO8Ul0dl0z8xphlk1dL-ThihmDvTkdtYHGu5N1D8TeA', urgency: '' },
+      { id: 2, name: 'Chocolate Cake Slice', business: 'Sweet Cravings', category: 'Cakes & Desserts', orig: 400, disc: 160, pct: 60, qty: 5, deadline: '8:30 PM', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDSHIZMW4FN7uKagtBphjyEPBAdSdbVQswK-XsFHSJnSt6iuf6ISEUhgpsrkiB363aqAmweNa3e0ZpAjPwV2fSGyDVl_ozMk6lYIAIa6f_h6hx0pw4XskFuUJ-zagIwxzB8NXGwpbVoU4qYJrmnOu683ZJoHtcTQK6n1EyfgG3qEX_NTEuPQApZ3qVcwCar42e9mGBLRXb-BjrhbMBwGueOvEIDIQa9TudwLRDKvF5ji-EmefR__pLwKw', urgency: '' },
+      { id: 3, name: 'Vegetable Rolls', business: 'Daily Bites Cafe', category: 'Snacks', orig: 200, disc: 100, pct: 50, qty: 12, deadline: '8:00 PM', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBLlPCRT69cu5EICwjxAa6LRGi9UBsyOOQyh2zO0hNnZaIoIM-G0P4qqHoyjGvMOiEyBvi0Yr4wJNKlAPGLm8LqmhIY58ADyfqcIxU02ljbcBHQMGuYnRgQbcG3rb8p8UNR9YsWvkkR_GGmJYl-DSwFo6lVRjiJAa6GitPZWEpjF_BtvfjyCwe-8o1fSeZ3uJr6_hD-s3v0ICBNrDFpVq7N9bEjpkIUPwU2pW5oZ3j28T-VQfp3z5aMFw', urgency: 'Ending soon' },
+      { id: 4, name: 'Butter Croissants', business: 'Morning Oven', category: 'Bakery', orig: 250, disc: 75, pct: 70, qty: 3, deadline: '9:00 PM', img: 'https://lh3.googleusercontent.com/aida/ALJJyrD0zLa8GHnOnC1-krnzhlSL_L01VuuTiaS8ETyu9mjLoCXq7K7p8ZFx3xMwLOBO6oyncMr1Vt3KKtRjY3RWrXIx7NzUIEDxeGKuu2Tup4Z8FNs4I7DwLfmNhrg9GUzsHpDipbQNxgC1wd_tNGW4mgFknzuwiz5F3Cp2p2yIkiGf6duf_ow8Y1AszTH2yCETZKhKk4aceOAXPqKlAILwSDi8KBYHb7PkRMSjBxCvPHJBHHi3hGHJoLR8Xb2yG6H1JnaOtrgj', urgency: 'Only 3 left!' },
+      { id: 5, name: 'Chocolate Donuts', business: 'Sugar Studio', category: 'Cakes & Desserts', orig: 180, disc: 72, pct: 60, qty: 6, deadline: '8:45 PM', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDsTxRp0fBXmjpzkc8H_ZEM96y9xwfUZHP6_kCDVYFAJj-L622J_DukwiopCujvWb7NJaluZccj78cuRaprdT0h-nuq143-qTBG4N-bnkywESfZinBpIzxwgTzwenySYyuUUmucooGaFn7hYufW3BUPuwsYl3C6wVT2Bg5eZW1eA-yrLsgEB87jdMlTwwHzmk0KzOg5PpUt6NAOBcfngbFNqxqNEuzNbaUXEMYAcR6VckAvMrGH6EZ1YXS8m4b-X24', urgency: '' },
+      { id: 6, name: 'Chicken Sandwich', business: 'Urban Cafe', category: 'Fast Food', orig: 350, disc: 175, pct: 50, qty: 4, deadline: '9:30 PM', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDgTLzHSf2SmR8GDJsQIqs_4dQ0M-f5RuOSswXDgTj5ZWQTihVrJ-fY0pdX-z8uQlUT5ETVQAp6eOy-KD204IbT63YsIXV9xJ83ErB-0z2ji4xw2aIjM-i5Pm_6SgzMW3aPBC3zUNUwQvAYRNgw35YOlWi52ienul_MMYOLXygNvKWD-xIb04HuIMz9X7OpkWqvULcWOpMHgStfkx9-XeoI0cBlwX7fH8ffHRJjefDVkhN-3lEKd7KrEUP-rQ', urgency: 'Almost sold out' }
+    ];
+
+    const EXTRA_DEALS = [
+      { id: 7, name: 'Assorted Bakery Box', business: 'Fresh Oven Bakery', category: 'Bakery', orig: 600, disc: 240, pct: 60, qty: 2, deadline: '9:00 PM', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBwl5b4pEW_cJYxA51uxyU3mt7qWrQSxoJbJo4Y7-fdOtT484lZJPwbbN-o5UTN-v1LsMULPv81WFqw4FrqwLu7g_yuNIjGsghH0CVM2pQjCHASLhWuY0qUhJ2kp-ban4aodnGetkhglIPIoNx0DGwjSraqpjVUKRlgq6x89V45sIE4Bef2nbSXAlbwYtLBPqGizVPUyWn3b2E4xAnYPsriGg1-gshcmSfBZgPY5VIz9GiLxuielmMgbg', urgency: 'Only 2 left!' },
+      { id: 8, name: 'Chocolate Cupcakes', business: 'Sugar Studio', category: 'Cakes & Desserts', orig: 450, disc: 180, pct: 60, qty: 5, deadline: '8:45 PM', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBeqHS5y_g18h7vnzC43CuE9WpCYM-5NWaBz4yxkHAaJ5vgSIjNyLmtpFYbqflTQBHj-pIQepZR5qTzpZEWR4qGxMWrTmpoPhIT9q_XNUWEAP_Crqgiztuzsy9ELeUXQuiHLVYWKizCADcMrSwSKO5zYCEvnqSgjPTbY1_mjwcxyr6GhLBgbD9-XLN8kgwh0iaoRoTVavtBC5I2Knl5CpzmTkdqNAsbAYSqfmtjl7fH2DFkdRfgB_hdSc5U1PIiph1IWw', urgency: '' }
+    ];
+
+    let deals = JSON.parse(JSON.stringify(BASE_DEALS));
+    let selectedCategory = 'All Deals';
+    let cartCount = 2;
+    let locationSet = true;
+
+    function toggleMobileMenu() {
+      const drawer = document.getElementById('mobile-nav-drawer');
+      const btn = document.getElementById('mobile-menu-toggle');
+      const isHidden = drawer.classList.toggle('hidden');
+      btn.setAttribute('aria-expanded', String(!isHidden));
+    }
+
+    function toggleProfileDropdown() {
+      const dd = document.getElementById('profile-dropdown');
+      const btn = document.getElementById('profile-menu-btn');
+      const isHidden = dd.classList.toggle('hidden');
+      btn.setAttribute('aria-expanded', String(!isHidden));
+    }
+    function closeProfileDropdown() {
+      document.getElementById('profile-dropdown').classList.add('hidden');
+      document.getElementById('profile-menu-btn').setAttribute('aria-expanded', 'false');
+    }
+
+    function focusLocationInput() {
+      const input = document.getElementById('location-search-input');
+      input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(() => input.focus(), 200);
+    }
+
+    function handleLocationSearch(e) {
+      e.preventDefault();
+      const val = document.getElementById('location-search-input').value.trim();
+      if (!val) {
+        applyMarketplaceState('no-location');
+        return;
+      }
+      locationSet = true;
+      document.getElementById('nav-location-label').textContent = val;
+      document.getElementById('mobile-location-label').textContent = val;
+      document.getElementById('panel-selected-area').textContent = val;
+      document.getElementById('location-active-panel').classList.remove('hidden');
+      document.getElementById('location-empty-panel').classList.add('hidden');
+      showBanner('success', `Showing available food deals for ${val}.`);
+      renderDeals(getFilteredDeals());
+    }
+
+    function useCurrentLocation() {
+      document.getElementById('location-search-input').value = 'Gulberg III, Lahore';
+      handleLocationSearch(new Event('submit'));
+    }
+
+    function setSampleLocation() {
+      document.getElementById('location-search-input').value = 'Gulberg III, Lahore';
+      applyMarketplaceState('live');
+      showBanner('success', 'Location set to Gulberg III, Lahore.');
+    }
+
+    function toggleCartBanner() {
+      showBanner('info', `You have ${cartCount} item${cartCount === 1 ? '' : 's'} in your rescue bag.`);
+    }
+
+    function setWsPill(mode) {
+      const pill = document.getElementById('ws-status-pill');
+      if (mode === 'lost') {
+        pill.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-error-soft text-on-error-soft font-body text-label-sm';
+        pill.innerHTML = '<span class="w-2 h-2 rounded-full bg-error"></span><span>Connection lost</span>';
+      } else if (mode === 'reconnecting') {
+        pill.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-warning-soft text-on-warning-soft font-body text-label-sm';
+        pill.innerHTML = '<span class="w-2 h-2 rounded-full bg-warning"></span><span>Reconnecting…</span>';
+      } else if (mode === 'restored') {
+        pill.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-soft text-on-success-soft font-body text-label-sm';
+        pill.innerHTML = '<span class="w-2 h-2 rounded-full bg-success"></span><span>Live updates restored</span>';
+      } else {
+        pill.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-soft text-on-success-soft font-body text-label-sm';
+        pill.innerHTML = '<span class="w-2 h-2 rounded-full bg-success"></span><span>Live updates connected</span>';
+      }
+    }
+
+    function showBanner(type, message) {
+      const banner = document.getElementById('marketplace-banner');
+      if (!message) {
+        banner.className = 'hidden';
+        banner.innerHTML = '';
+        return;
+      }
+      const styles = {
+        success: 'bg-success-soft border-success/30 text-on-success-soft',
+        warning: 'bg-warning-soft border-warning/30 text-on-warning-soft',
+        error: 'bg-error-soft border-error/30 text-on-error-soft',
+        info: 'bg-info-soft border-info/30 text-on-info-soft'
+      };
+      const icons = { success: 'check-circle-2', warning: 'alert-triangle', error: 'wifi-off', info: 'info' };
+      banner.className = `rounded-md border px-md py-sm flex items-center justify-between gap-sm font-body text-body-sm ${styles[type] || styles.info}`;
+      banner.innerHTML = `
+        <div class="flex items-center gap-sm">
+          <i data-lucide="${icons[type] || 'info'}" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span>${message}</span>
+        </div>
+        <button type="button" onclick="showBanner(null, '')" aria-label="Dismiss message" class="p-1 rounded-sm hover:bg-surface/40">
+          <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+      `;
+      lucide.createIcons();
+    }
+
+    function renderCategories() {
+      const strip = document.getElementById('category-strip');
+      strip.innerHTML = CATEGORIES.map(cat => {
+        const active = cat.name === selectedCategory;
+        return `
+          <button
+            type="button"
+            role="tab"
+            aria-selected="${active}"
+            onclick="selectCategory('${cat.name.replace(/'/g, "\\'")}')"
+            class="shrink-0 inline-flex items-center gap-xs px-md py-2.5 rounded-md border font-body text-label-md whitespace-nowrap transition-colors ${active ? 'bg-primary text-on-primary border-primary shadow-sm' : 'bg-surface text-on-surface border-outline hover:bg-warm-cream hover:border-primary'}"
+          >
+            <i data-lucide="${cat.icon}" class="w-4 h-4 ${active ? 'text-on-primary' : 'text-primary'}" aria-hidden="true"></i>
+            <span>${cat.name}</span>
+          </button>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    function selectCategory(cat) {
+      selectedCategory = cat;
+      document.getElementById('filter-category-select').value = cat;
+      renderCategories();
+      applyFilters();
+    }
+
+    function getFilteredDeals() {
+      const q = document.getElementById('deal-search-input').value.trim().toLowerCase();
+      const price = document.getElementById('filter-price').value;
+      const discount = document.getElementById('filter-discount').value;
+      const category = document.getElementById('filter-category-select').value;
+      const avail = document.getElementById('filter-availability').value;
+      const sort = document.getElementById('filter-sort').value;
+
+      let list = deals.filter(d => {
+        if (q && !d.name.toLowerCase().includes(q) && !d.business.toLowerCase().includes(q)) return false;
+        if (category !== 'All Deals' && d.category !== category) return false;
+        if (price === 'under-100' && d.disc >= 100) return false;
+        if (price === '100-200' && (d.disc < 100 || d.disc > 200)) return false;
+        if (price === '200-500' && (d.disc < 200 || d.disc > 500)) return false;
+        if (price === 'above-500' && d.disc <= 500) return false;
+        if (discount !== 'all' && d.pct !== Number(discount)) return false;
+        if (avail === 'low' && (d.qty > 4 || d.qty === 0)) return false;
+        return true;
+      });
+
+      if (sort === 'lowest-price') list.sort((a, b) => a.disc - b.disc);
+      if (sort === 'highest-discount') list.sort((a, b) => b.pct - a.pct);
+      return list;
+    }
+
+    function renderDeals(list) {
+      const grid = document.getElementById('deals-grid');
+      const empty = document.getElementById('deals-empty-state');
+      const countLabel = document.getElementById('results-count-label');
+      countLabel.textContent = `Showing ${list.length} matching deal${list.length === 1 ? '' : 's'}`;
+
+      if (list.length === 0) {
+        grid.classList.add('hidden');
+        empty.classList.remove('hidden');
+        empty.classList.add('flex');
+        return;
+      }
+
+      grid.classList.remove('hidden');
+      empty.classList.add('hidden');
+      empty.classList.remove('flex');
+
+      grid.innerHTML = list.map(d => {
+        const isSoldOut = d.qty <= 0;
+        const isLow = d.qty > 0 && d.qty <= 4;
+        const urgencyBadge = isSoldOut
+          ? '<span class="px-2 py-0.5 rounded-full bg-error-soft text-on-error-soft font-body text-label-sm">Sold out</span>'
+          : (d.urgency || isLow ? `<span class="px-2 py-0.5 rounded-full bg-warning-soft text-on-warning-soft font-body text-label-sm">${d.urgency || `Only ${d.qty} left!`}</span>` : '');
+
+        return `
+          <article class="group bg-surface rounded-lg border border-outline shadow-sm overflow-hidden flex flex-col justify-between transition-shadow hover:shadow-md ${isSoldOut ? 'opacity-75' : ''}">
+            <div>
+              <div class="relative aspect-[16/10] overflow-hidden bg-surface-muted">
+                <img src="${d.img}" alt="${d.name}" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-primary text-on-primary font-headline text-label-sm shadow-sm">${d.pct}% OFF</span>
+                ${d.isNew ? '<span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-sunny-yellow text-on-sunny-yellow font-headline text-label-sm shadow-sm">New Deal</span>' : ''}
+              </div>
+
+              <div class="p-md flex flex-col gap-xs">
+                <div class="flex items-start justify-between gap-xs">
+                  <div>
+                    <h3 class="font-headline text-title-md text-on-surface leading-snug">${d.name}</h3>
+                    <p class="font-body text-body-sm text-on-surface-muted">${d.business}</p>
+                  </div>
+                  ${urgencyBadge}
+                </div>
+
+                <div class="flex items-baseline gap-sm pt-xs">
+                  <span class="font-headline text-headline-sm text-primary tabular-nums">Rs. ${d.disc}</span>
+                  <span class="font-body text-body-sm text-on-surface-muted line-through tabular-nums">Rs. ${d.orig}</span>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-xs pt-xs border-t border-outline font-body text-label-sm text-on-surface-muted">
+                  <span class="${isLow ? 'text-on-warning-soft font-medium' : ''}">${isSoldOut ? '0 pieces left' : `Only ${d.qty} pieces left`}</span>
+                  <span>Pickup before ${d.deadline}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="px-md pb-md flex items-center gap-sm">
+              <button type="button" onclick="viewDealDetails(${d.id})" class="flex-1 px-3 py-2 rounded-md border border-outline bg-surface hover:bg-warm-cream font-body text-label-md text-on-surface transition-colors">
+                View Details
+              </button>
+              <button
+                type="button"
+                ${isSoldOut ? 'disabled' : ''}
+                onclick="addToCart(${d.id})"
+                class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-md font-body text-label-md transition-colors ${isSoldOut ? 'bg-surface-muted text-on-surface-muted cursor-not-allowed' : 'bg-primary hover:bg-primary-hover text-on-primary'}"
+              >
+                <i data-lucide="shopping-bag" class="w-4 h-4" aria-hidden="true"></i>
+                <span>${isSoldOut ? 'Unavailable' : 'Add'}</span>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    function addToCart(id) {
+      const item = deals.find(d => d.id === id);
+      if (!item || item.qty <= 0) {
+        showBanner('error', 'Sorry, this deal just sold out and cannot be added.');
+        return;
+      }
+      item.qty -= 1;
+      if (item.qty === 0) item.urgency = 'Sold out';
+      else if (item.qty <= 3) item.urgency = `Only ${item.qty} left!`;
+
+      cartCount += 1;
+      document.getElementById('cart-count-badge').textContent = cartCount;
+      document.getElementById('mobile-cart-badge').textContent = cartCount;
+      showBanner('success', `Added ${item.name} from ${item.business} to your rescue bag.`);
+      renderDeals(getFilteredDeals());
+    }
+
+    function viewDealDetails(id) {
+      const item = deals.find(d => d.id === id);
+      if (!item) return;
+      showBanner('info', `${item.name} (${item.business}) — Rs. ${item.disc}, pickup before ${item.deadline}.`);
+    }
+
+    function applyFilters() {
+      selectedCategory = document.getElementById('filter-category-select').value;
+      renderCategories();
+      renderDeals(getFilteredDeals());
+    }
+
+    function clearAllFilters() {
+      document.getElementById('deal-search-input').value = '';
+      document.getElementById('filter-price').value = 'all';
+      document.getElementById('filter-discount').value = 'all';
+      document.getElementById('filter-category-select').value = 'All Deals';
+      document.getElementById('filter-availability').value = 'all';
+      document.getElementById('filter-sort').value = 'recommended';
+      selectedCategory = 'All Deals';
+      renderCategories();
+      renderDeals(getFilteredDeals());
+    }
+
+    function loadMoreDeals() {
+      const btn = document.getElementById('load-more-btn');
+      const msg = document.getElementById('no-more-deals-msg');
+      if (deals.length <= BASE_DEALS.length) {
+        deals = deals.concat(JSON.parse(JSON.stringify(EXTRA_DEALS)));
+        renderDeals(getFilteredDeals());
+      } else {
+        btn.classList.add('hidden');
+        msg.classList.remove('hidden');
+      }
+    }
+
+    function applyMarketplaceState(state) {
+      deals = JSON.parse(JSON.stringify(BASE_DEALS));
+      const grid = document.getElementById('deals-grid');
+      const loading = document.getElementById('deals-loading-grid');
+      const empty = document.getElementById('deals-empty-state');
+      const offline = document.getElementById('deals-offline-state');
+      const error = document.getElementById('deals-error-state');
+      const footer = document.getElementById('load-more-footer');
+      const loadBtn = document.getElementById('load-more-btn');
+      const noMoreMsg = document.getElementById('no-more-deals-msg');
+      const locActive = document.getElementById('location-active-panel');
+      const locEmpty = document.getElementById('location-empty-panel');
+
+      [loading, empty, offline, error, locEmpty].forEach(el => {
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+      });
+      grid.classList.remove('hidden');
+      footer.classList.remove('hidden');
+      loadBtn.classList.remove('hidden');
+      noMoreMsg.classList.add('hidden');
+      locActive.classList.remove('hidden');
+      setWsPill('connected');
+      showBanner(null, '');
+
+      if (state === 'loading') {
+        grid.classList.add('hidden');
+        footer.classList.add('hidden');
+        loading.classList.remove('hidden');
+        return;
+      }
+      if (state === 'empty') {
+        grid.classList.add('hidden');
+        footer.classList.add('hidden');
+        empty.classList.remove('hidden');
+        empty.classList.add('flex');
+        document.getElementById('results-count-label').textContent = 'Showing 0 matching deals';
+        return;
+      }
+      if (state === 'offline') {
+        grid.classList.add('hidden');
+        footer.classList.add('hidden');
+        offline.classList.remove('hidden');
+        offline.classList.add('flex');
+        setWsPill('lost');
+        return;
+      }
+      if (state === 'load-error') {
+        grid.classList.add('hidden');
+        footer.classList.add('hidden');
+        error.classList.remove('hidden');
+        error.classList.add('flex');
+        return;
+      }
+      if (state === 'no-more') {
+        loadBtn.classList.add('hidden');
+        noMoreMsg.classList.remove('hidden');
+      } else if (state === 'no-location' || state === 'loc-denied' || state === 'loc-unavailable') {
+        locActive.classList.add('hidden');
+        locEmpty.classList.remove('hidden');
+        locEmpty.classList.add('flex');
+        document.getElementById('nav-location-label').textContent = 'Set Location';
+        document.getElementById('mobile-location-label').textContent = 'Set Location';
+        if (state === 'loc-denied') {
+          document.getElementById('loc-empty-title').textContent = 'Location Permission Denied';
+          document.getElementById('loc-empty-desc').textContent = 'Allow location access in your browser or enter your area manually above.';
+        } else if (state === 'loc-unavailable') {
+          document.getElementById('loc-empty-title').textContent = 'Location Unavailable';
+          document.getElementById('loc-empty-desc').textContent = 'We could not detect your current location right now. Please search by city or area.';
+        } else {
+          document.getElementById('loc-empty-title').textContent = 'Choose Your Location';
+          document.getElementById('loc-empty-desc').textContent = 'Select your area to discover food deals nearby.';
+        }
+      } else if (state === 'stock-drop') {
+        deals[3].qty = 0;
+        deals[3].urgency = 'Sold out';
+        deals[0].qty = 2;
+        deals[0].urgency = 'Only 2 left!';
+        showBanner('warning', 'Live update: Butter Croissants just sold out and Chicken Patties dropped to 2 left.');
+      } else if (state === 'new-deal') {
+        const fresh = JSON.parse(JSON.stringify(EXTRA_DEALS[0]));
+        fresh.isNew = true;
+        deals.unshift(fresh);
+        showBanner('info', 'New deal just listed: Assorted Bakery Box from Fresh Oven Bakery (60% OFF).');
+      } else if (state === 'oversell') {
+        deals[3].qty = 0;
+        deals[3].urgency = 'Sold out';
+        showBanner('error', 'Butter Croissants just sold out before your item could be added.');
+      } else if (state === 'ws-lost') {
+        setWsPill('lost');
+        showBanner('error', 'Live updates connection lost. Stock counts may be slightly delayed.');
+      } else if (state === 'ws-reconnecting') {
+        setWsPill('reconnecting');
+        showBanner('warning', 'Reconnecting to live inventory updates…');
+      } else if (state === 'ws-restored') {
+        setWsPill('restored');
+        showBanner('success', 'Live updates restored. All deal quantities are up to date.');
+      }
+
+      renderDeals(getFilteredDeals());
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderCategories();
+      applyMarketplaceState('live');
+      lucide.createIcons();
+    });
+  </script>
+
+
+</body></html>

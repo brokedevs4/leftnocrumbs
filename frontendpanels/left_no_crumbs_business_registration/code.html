@@ -1,0 +1,795 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Business Registration — LEFT NO CRUMBS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C2410C',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#832600',
+        'primary-bright': '#F97316',
+        'on-primary-bright': '#262626',
+        'primary-soft': '#FFEDE8',
+        'on-primary-soft': '#5D1800',
+        'sunny-yellow': '#FACC15',
+        'on-sunny-yellow': '#262626',
+        'yellow-soft': '#FFF0CA',
+        'on-yellow-soft': '#3C2F00',
+        'warm-cream': '#FFF7ED',
+        'on-warm-cream': '#262626',
+        'surface': '#FFFFFF',
+        'on-surface': '#262626',
+        'surface-muted': '#F3F0EF',
+        'on-surface-muted': '#6D6D6D',
+        'charcoal': '#262626',
+        'on-charcoal': '#FFFFFF',
+        'charcoal-muted': '#ADABAA',
+        'outline': '#E4E2E1',
+        'outline-warm': '#E9E1D8',
+        'success': '#16A34A',
+        'on-success': '#002109',
+        'success-soft': '#C5FFC8',
+        'on-success-soft': '#005320',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-soft': '#FFEDEA',
+        'on-error-soft': '#690005',
+        'warning': '#D97706',
+        'on-warning': '#262626',
+        'warning-soft': '#FEF3C7',
+        'on-warning-soft': '#78350F',
+        'info': '#2563EB',
+        'on-info': '#FFFFFF',
+        'info-soft': '#EFF6FF',
+        'on-info-soft': '#1E40AF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        'section': '80px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '800' }],
+        'headline-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-surface text-on-surface font-body antialiased selection:bg-primary-soft selection:text-on-primary-soft" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <main class="min-h-[1024px] grid grid-cols-1 md:grid-cols-[38%_62%] lg:grid-cols-[40%_60%]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- LEFT BRANDING PANEL (40% Desktop) -->
+    <aside class="relative bg-warm-cream text-on-warm-cream border-b md:border-b-0 md:border-r border-outline-warm overflow-hidden flex flex-col justify-between p-lg md:p-xl lg:p-2xl">
+      <!-- Subtle Decorative Warm Shapes -->
+      <div aria-hidden="true" class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-primary-soft opacity-80"></div>
+      <div aria-hidden="true" class="pointer-events-none absolute -bottom-20 -left-20 w-64 h-64 rounded-full bg-yellow-soft opacity-60"></div>
+
+      <!-- Top Brand Logo -->
+      <div class="relative z-10 flex flex-wrap items-center justify-between gap-sm">
+        <a href="../landing/LeftNoCrumbsLanding.html" class="inline-flex items-center gap-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary rounded-sm">
+          <span class="w-10 h-10 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <i data-lucide="croissant" class="w-5 h-5" aria-hidden="true"></i>
+          </span>
+          <span class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface tracking-tight leading-none">LEFT NO CRUMBS</span>
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-muted mt-0.5">Good food. Less waste.</span>
+          </span>
+        </a>
+      </div>
+
+      <!-- Center Branding Copy, Photograph + Floating Badge, and 3 Benefits -->
+      <div class="relative z-10 flex flex-col gap-lg my-lg md:my-xl">
+        <div class="flex flex-col gap-sm">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">
+            Turn Leftovers Into <span class="text-primary">Opportunity.</span>
+          </h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted text-pretty">
+            Every day, delicious food goes unsold. Left No Crumbs helps your business recover value from leftover food while connecting you with customers who appreciate great deals.
+          </p>
+        </div>
+
+        <!-- Bakery Owner Photograph + Floating Badge -->
+        <div class="relative rounded-lg overflow-hidden border border-outline-warm shadow-md bg-surface">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAbRlvwbZ2qkDUHbML29ilgcByTmAAVKs96UeBQ30dmMjXXArLQYhf3Zmo4gMgorqiJrbus5j2rsT2rMb6z4MC5d8oe3TJrrcpSn6PiOCPZasv5XV-tGfxglqKnsGGmTOWJoFBcD4LA0V-LedxiATr6dv-F1RGnO0eIYCaXbmnrgw87Q7BZWSr3QbpGUsnTIYdU6HJV2WSFcRICzOFh3TYc41hA6YDXtmpn8tse0lUuQxXZmHo9ASUwV1B88QiQFu4" alt="Bakery owner arranging fresh croissants and pastries in a bakery display counter" class="w-full aspect-[4/3] object-cover block">
+          <span class="absolute top-3 left-3 px-3 py-1.5 rounded-full bg-sunny-yellow text-on-sunny-yellow font-body text-label-sm shadow-sm inline-flex items-center gap-1">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
+            JOIN THE FOOD-SAVING MOVEMENT
+          </span>
+        </div>
+
+        <!-- Three Partner Benefits -->
+        <ul class="flex flex-col gap-sm">
+          <li class="flex items-start gap-sm bg-surface rounded-md p-sm border border-outline-warm shadow-sm">
+            <span class="w-9 h-9 rounded-md bg-primary-soft text-primary flex items-center justify-center shrink-0 mt-0.5">
+              <i data-lucide="wallet" class="w-4 h-4" aria-hidden="true"></i>
+            </span>
+            <div class="flex flex-col">
+              <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface">Recover Revenue</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Earn money from food that might otherwise go to waste.</span>
+            </div>
+          </li>
+          <li class="flex items-start gap-sm bg-surface rounded-md p-sm border border-outline-warm shadow-sm">
+            <span class="w-9 h-9 rounded-md bg-yellow-soft text-on-yellow-soft flex items-center justify-center shrink-0 mt-0.5">
+              <i data-lucide="map-pin" class="w-4 h-4" aria-hidden="true"></i>
+            </span>
+            <div class="flex flex-col">
+              <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface">Reach Nearby Customers</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Connect with hungry customers in your neighbourhood.</span>
+            </div>
+          </li>
+          <li class="flex items-start gap-sm bg-surface rounded-md p-sm border border-outline-warm shadow-sm">
+            <span class="w-9 h-9 rounded-md bg-success-soft text-on-success-soft flex items-center justify-center shrink-0 mt-0.5">
+              <i data-lucide="leaf" class="w-4 h-4" aria-hidden="true"></i>
+            </span>
+            <div class="flex flex-col">
+              <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface">Reduce Food Waste</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Make a positive environmental impact while growing your business.</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <p data-design-text-token="body-sm" class="relative z-10 hidden md:block font-body text-body-sm text-on-surface-muted">
+        Partnering with bakeries, sweet shops, cafes &amp; restaurants across Pakistan.
+      </p>
+    </aside>
+
+    <!-- RIGHT REGISTRATION PANEL (60% Desktop, max-w 600px) -->
+    <section aria-label="Business registration form" class="bg-surface flex flex-col justify-center px-md py-xl md:px-xl lg:px-2xl">
+      <div class="w-full max-w-[600px] mx-auto flex flex-col gap-lg">
+
+        <!-- Top Utility Row: Back to Home + State Preview Selector -->
+        <div class="flex flex-wrap items-center justify-between gap-sm">
+          <a href="../landing/LeftNoCrumbsLanding.html" data-design-text-token="label-md" class="inline-flex items-center gap-xs font-body text-label-md text-on-surface-muted hover:text-primary transition-colors">
+            <i data-lucide="arrow-left" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span>Back to Home</span>
+          </a>
+
+          <div class="flex items-center gap-xs min-w-0 max-w-full">
+            <label for="biz-state-select" data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-muted shrink-0">State:</label>
+            <select id="biz-state-select" onchange="applyBizState(this.value)" class="min-w-0 max-w-full rounded-md border border-outline bg-surface px-2.5 py-1 font-body text-body-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-primary-soft focus:outline-none">
+              <option value="step-1">Step 1: Business Info (Default)</option>
+              <option value="step-1-errors">Step 1: Validation Errors</option>
+              <option value="step-2">Step 2: Owner Info</option>
+              <option value="step-2-errors">Step 2: Validation Errors</option>
+              <option value="step-3">Step 3: Account Security</option>
+              <option value="step-3-errors">Step 3: Password &amp; Terms Errors</option>
+              <option value="loading">Step 3: Loading (&#34;Registering Business...&#34;)</option>
+              <option value="disabled">Step 3: Button Disabled</option>
+              <option value="email-exists">Error: Business Email Registered</option>
+              <option value="phone-exists">Error: Business Phone Registered</option>
+              <option value="server-error">Error: Server Error</option>
+              <option value="network-lost">Error: Network Connection Lost</option>
+              <option value="session-expired">Error: Session Expired</option>
+              <option value="success">Success (&#34;Your Business Is Registered!&#34;)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- REGISTRATION CARD -->
+        <div id="biz-form-card" class="bg-surface rounded-lg border border-outline shadow-sm p-lg md:p-xl flex flex-col gap-lg">
+          <header class="flex flex-col gap-xs">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Register Your Business</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">
+              Start selling your leftover food with Left No Crumbs.
+            </p>
+          </header>
+
+          <!-- 3-Step Indicator -->
+          <nav aria-label="Registration steps" class="grid grid-cols-3 gap-xs sm:gap-sm p-sm rounded-md bg-warm-cream border border-outline-warm">
+            <button type="button" onclick="goToStep(1)" id="step-tab-1" class="flex items-center gap-xs px-2 py-2 rounded-sm text-left bg-surface border border-primary shadow-sm">
+              <span id="step-num-1" class="w-6 h-6 rounded-full bg-primary text-on-primary font-body text-label-sm flex items-center justify-center shrink-0">1</span>
+              <span class="flex flex-col min-w-0">
+                <span class="font-body text-label-sm text-primary leading-tight">Step 1</span>
+                <span class="font-body text-body-sm text-on-surface truncate leading-tight">Business Info</span>
+              </span>
+            </button>
+
+            <button type="button" onclick="goToStep(2)" id="step-tab-2" class="flex items-center gap-xs px-2 py-2 rounded-sm text-left hover:bg-surface/60">
+              <span id="step-num-2" class="w-6 h-6 rounded-full bg-surface-muted text-on-surface-muted font-body text-label-sm flex items-center justify-center shrink-0">2</span>
+              <span class="flex flex-col min-w-0">
+                <span class="font-body text-label-sm text-on-surface-muted leading-tight">Step 2</span>
+                <span class="font-body text-body-sm text-on-surface-muted truncate leading-tight">Owner Info</span>
+              </span>
+            </button>
+
+            <button type="button" onclick="goToStep(3)" id="step-tab-3" class="flex items-center gap-xs px-2 py-2 rounded-sm text-left hover:bg-surface/60">
+              <span id="step-num-3" class="w-6 h-6 rounded-full bg-surface-muted text-on-surface-muted font-body text-label-sm flex items-center justify-center shrink-0">3</span>
+              <span class="flex flex-col min-w-0">
+                <span class="font-body text-label-sm text-on-surface-muted leading-tight">Step 3</span>
+                <span class="font-body text-body-sm text-on-surface-muted truncate leading-tight">Security</span>
+              </span>
+            </button>
+          </nav>
+
+          <!-- Server / General Error Banner -->
+          <div id="biz-error-banner" role="alert" aria-live="assertive" class="hidden"></div>
+
+          <form id="biz-registration-form" novalidate class="flex flex-col gap-md">
+
+            <!-- STEP 1: BUSINESS INFORMATION -->
+            <div id="step-panel-1" class="flex flex-col gap-md">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+                <!-- Business Name -->
+                <div class="flex flex-col gap-xs">
+                  <label for="biz-name" data-design-text-token="label-md" class="font-body text-label-md text-on-surface">
+                    Business Name <span class="text-error" aria-hidden="true">*</span>
+                  </label>
+                  <input id="biz-name" type="text" placeholder="e.g. Sweet Crumbs Bakery" aria-describedby="biz-name-fb" class="w-full rounded-md border border-outline bg-surface px-md py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-2 focus:ring-primary-soft focus:outline-none">
+                  <span id="biz-name-fb" class="hidden font-body text-body-sm flex items-center gap-xs"></span>
+                </div>
+
+                <!-- Business Type Dropdown -->
+                <div class="flex flex-col gap-xs">
+                  <label for="biz-type" data-design-text-token="label-md" class="font-body text-label-md text-on-surface">
+                    Business Type <span class="text-error" aria-hidden="true">*</span>
+                  </label>
+                  <select id="biz-type" aria-describedby="biz-type-fb" class="w-full rounded-md border border-outline bg-surface px-md py-3 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary-soft focus:outline-none">
+                    <option value>Select business type</option>
+                    <option value="Bakery">Bakery</option>
+                    <option value="Restaurant">Restaurant</option>
+                    <option value="Sweet Shop">Sweet Shop</option>
+                    <option value="Cafe">Cafe</option>
+                    <option value="Fast Food">Fast Food</option>
+                    <option value="Other">Other</option>
+                  </select>
+                  <span id="biz-type-fb" class="hidden font-body text-body-sm flex items-center gap-xs"></span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+                <!-- Business Email -->
+                <div class="flex flex-col gap-xs">
+                  <label for="biz-email" data-design-text-token="label-md" class="font-body text-label-md text-on-surface">
+                    Business Email <span class="text-error" aria-hidden="true">*</span>
+                  </label>
+                  <input id="biz-email" type="email" inputmode="email" placeholder="business@example.com" aria-describedby="biz-email-fb" class="w-full rounded-md border border-outline bg-surface px-md py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-2 focus:ring-primary-soft focus:outline-none">
+                  <span id="biz-email-fb" class="hidden font-body text-body-sm flex items-center gap-xs"></span>
+                </div>
+
+                <!-- Business Phone -->
+                <div class="flex flex-col gap-xs">
+                  <label for="biz-phone" data-design-text-token="label-md" class="font-body text-label-md text-on-surface">
+                    Business Phone Number <span class="text-error" aria-hidden="true">*</span>
+                  </label>
+                  <input id="biz-phone" type="tel" inputmode="tel" placeholder="03XX XXXXXXX" aria-describedby="biz-phone-fb" class="w-full rounded-md border border-outline bg-surface px-md py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-muted tabular-nums focus:border-primary focus:ring-2 focus:ring-primary-soft focus:outline-none">
+                  <span id="biz-phone-fb" class="hidden font-body text-body-sm flex items-center gap-xs"></span>
+                </div>
+              </div>
+
+              <!-- Business Address -->
+              <div class="flex flex-col gap-xs">
+                <label for="biz-address" data-design-text-token="label-md" class="font-body text-label-md text-on-surface">
+                  Business Address <span class="text-error" aria-hidden="true">*</span>
+                </label>
+                <input id="biz-address" type="text" placeholder="Enter your complete business address" aria-describedby="biz-address-fb" class="w-full rounded-md border border-outline bg-surface px-md py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-2 focus:ring-primary-soft focus:outline-none">
+                <span id="biz-address-fb" class="hidden font-body text-body-sm flex items-center gap-xs"></span>
+              </div>
+
+              <!-- City Dropdown -->
+              <div class="flex flex-col gap-xs">
+                <label for="biz-city" data-design-text-token="label-md" class="font-body text-label-md text-on-surface">
+                  City <span class="text-error" aria-hidden="true">*</span>
+                </label>
+                <select id="biz-city" aria-describedby="biz-city-fb" class="w-full rounded-md border border-outline bg-surface px-md py-3 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary-soft focus:outline-none">
+                  <option value>Select city</option>
+                  <option value="Lahore">Lahore</option>
+                  <option value="Karachi">Karachi</option>
+                  <option value="Islamabad">Islamabad</option>
+                  <option value="Rawalpindi">Rawalpindi</option>
+                  <option value="Faisalabad">Faisalabad</option>
+                  <option value="Multan">Multan</option>
+                  <option value="Other">Other</option>
+                </select>
+                <span id="biz-city-fb" class="hidden font-body text-body-sm flex items-center gap-xs"></span>
+              </div>
+
+              <button type="button" onclick="nextToStep2()" class="mt-xs w-full inline-flex items-center justify-center gap-sm px-lg py-3.5 rounded-md bg-primary text-on-primary font-body text-label-lg hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors">
+                <span>Continue to Owner Information</span>
+                <i data-lucide="arrow-right" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              </button>
+            </div>
+
+            <!-- STEP 2: OWNER INFORMATION -->
+            <div id="step-panel-2" class="hidden flex-col gap-md">
+              <div class="flex flex-col gap-xs">
+                <label for="owner-name" data-design-text-token="label-md" class="font-body text-label-md text-on-surface">
+                  Owner Full Name <span class="text-error" aria-hidden="true">*</span>
+                </label>
+                <input id="owner-name" type="text" placeholder="Enter owner&#39;s full name" aria-describedby="owner-name-fb" class="w-full rounded-md border border-outline bg-surface px-md py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-2 focus:ring-primary-soft focus:outline-none">
+                <span id="owner-name-fb" class="hidden font-body text-body-sm flex items-center gap-xs"></span>
+              </div>
+
+              <div class="flex flex-col gap-xs">
+                <label for="owner-email" data-design-text-token="label-md" class="font-body text-label-md text-on-surface">
+                  Owner Email <span class="text-error" aria-hidden="true">*</span>
+                </label>
+                <input id="owner-email" type="email" inputmode="email" placeholder="Enter owner&#39;s email" aria-describedby="owner-email-fb" class="w-full rounded-md border border-outline bg-surface px-md py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-2 focus:ring-primary-soft focus:outline-none">
+                <span id="owner-email-fb" class="hidden font-body text-body-sm flex items-center gap-xs"></span>
+              </div>
+
+              <div class="flex flex-col gap-xs">
+                <label for="owner-phone" data-design-text-token="label-md" class="font-body text-label-md text-on-surface">
+                  Owner Phone Number <span class="text-error" aria-hidden="true">*</span>
+                </label>
+                <input id="owner-phone" type="tel" inputmode="tel" placeholder="03XX XXXXXXX" aria-describedby="owner-phone-fb" class="w-full rounded-md border border-outline bg-surface px-md py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-muted tabular-nums focus:border-primary focus:ring-2 focus:ring-primary-soft focus:outline-none">
+                <span id="owner-phone-fb" class="hidden font-body text-body-sm flex items-center gap-xs"></span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-sm mt-xs">
+                <button type="button" onclick="goToStep(1)" class="w-full inline-flex items-center justify-center gap-sm px-md py-3.5 rounded-md bg-surface text-on-surface border border-outline font-body text-label-lg hover:bg-warm-cream transition-colors">
+                  <i data-lucide="arrow-left" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+                  <span>Back</span>
+                </button>
+
+                <button type="button" onclick="nextToStep3()" class="w-full inline-flex items-center justify-center gap-sm px-md py-3.5 rounded-md bg-primary text-on-primary font-body text-label-lg hover:bg-primary-hover transition-colors">
+                  <span>Continue to Account Security</span>
+                  <i data-lucide="arrow-right" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- STEP 3: ACCOUNT SECURITY -->
+            <div id="step-panel-3" class="hidden flex-col gap-md">
+              <div class="flex flex-col gap-xs">
+                <label for="biz-password" data-design-text-token="label-md" class="font-body text-label-md text-on-surface">
+                  Create Password <span class="text-error" aria-hidden="true">*</span>
+                </label>
+                <div class="relative flex items-center">
+                  <input id="biz-password" type="password" placeholder="Create a secure password" aria-describedby="biz-strength-label biz-password-fb" class="w-full rounded-md border border-outline bg-surface pl-md pr-11 py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-2 focus:ring-primary-soft focus:outline-none">
+                  <button type="button" id="toggle-biz-pass-btn" aria-label="Show password" onclick="toggleBizPassword(&#39;biz-password&#39;, &#39;toggle-biz-pass-btn&#39;)" class="absolute right-3 p-1 rounded-sm text-on-surface-muted hover:text-on-surface">
+                    <i data-lucide="eye" class="w-4 h-4" aria-hidden="true"></i>
+                  </button>
+                </div>
+                <!-- Strength Indicator -->
+                <div class="flex flex-col gap-1 pt-0.5">
+                  <div class="grid grid-cols-3 gap-1.5" aria-hidden="true">
+                    <span id="biz-bar-1" class="h-1.5 rounded-full bg-surface-muted"></span>
+                    <span id="biz-bar-2" class="h-1.5 rounded-full bg-surface-muted"></span>
+                    <span id="biz-bar-3" class="h-1.5 rounded-full bg-surface-muted"></span>
+                  </div>
+                  <span id="biz-strength-label" class="font-body text-body-sm text-on-surface-muted">Minimum 8 characters with letters &amp; numbers</span>
+                </div>
+                <span id="biz-password-fb" class="hidden font-body text-body-sm flex items-center gap-xs"></span>
+              </div>
+
+              <div class="flex flex-col gap-xs">
+                <label for="biz-confirm-password" data-design-text-token="label-md" class="font-body text-label-md text-on-surface">
+                  Confirm Password <span class="text-error" aria-hidden="true">*</span>
+                </label>
+                <div class="relative flex items-center">
+                  <input id="biz-confirm-password" type="password" placeholder="Confirm your password" aria-describedby="biz-confirm-fb" class="w-full rounded-md border border-outline bg-surface pl-md pr-11 py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-2 focus:ring-primary-soft focus:outline-none">
+                  <button type="button" id="toggle-biz-confirm-btn" aria-label="Show confirm password" onclick="toggleBizPassword(&#39;biz-confirm-password&#39;, &#39;toggle-biz-confirm-btn&#39;)" class="absolute right-3 p-1 rounded-sm text-on-surface-muted hover:text-on-surface">
+                    <i data-lucide="eye" class="w-4 h-4" aria-hidden="true"></i>
+                  </button>
+                </div>
+                <span id="biz-confirm-fb" class="hidden font-body text-body-sm flex items-center gap-xs"></span>
+              </div>
+
+              <!-- Business Terms Checkbox -->
+              <div class="flex flex-col gap-xs pt-xs">
+                <label class="flex items-start gap-sm cursor-pointer">
+                  <input id="biz-terms" type="checkbox" class="mt-0.5 w-4 h-4 rounded-sm border-outline text-primary focus:ring-primary focus:ring-offset-0">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">
+                    I agree to the <a href="#business-terms" class="text-primary font-medium underline hover:text-primary-hover">Business Terms and Conditions</a> and <a href="#privacy" class="text-primary font-medium underline hover:text-primary-hover">Privacy Policy</a>.
+                  </span>
+                </label>
+                <span id="biz-terms-fb" class="hidden font-body text-body-sm text-error flex items-center gap-xs"></span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-[auto_1fr] gap-sm mt-xs">
+                <button type="button" onclick="goToStep(2)" class="inline-flex items-center justify-center gap-sm px-md py-3.5 rounded-md bg-surface text-on-surface border border-outline font-body text-label-lg hover:bg-warm-cream transition-colors">
+                  <i data-lucide="arrow-left" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+                  <span>Back</span>
+                </button>
+
+                <button id="register-biz-btn" type="submit" class="w-full inline-flex items-center justify-center gap-sm px-lg py-3.5 rounded-md bg-primary text-on-primary font-body text-label-lg hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors">
+                  <span>Register My Business</span>
+                </button>
+              </div>
+            </div>
+
+          </form>
+        </div>
+
+        <!-- SUCCESS SCREEN -->
+        <div id="biz-success-card" class="hidden bg-surface rounded-lg border border-outline shadow-sm p-lg md:p-2xl flex flex-col items-center text-center gap-md">
+          <span class="w-16 h-16 rounded-full bg-success-soft text-on-success-soft flex items-center justify-center">
+            <i data-lucide="check-circle-2" class="w-9 h-9" aria-hidden="true"></i>
+          </span>
+
+          <div class="flex flex-col gap-xs">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Your Business Is Registered!</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted max-w-md text-pretty">
+              Welcome to Left No Crumbs! Your business account has been created successfully.
+            </p>
+          </div>
+
+          <div class="w-full max-w-sm rounded-md bg-warm-cream border border-outline-warm px-md py-sm flex items-center justify-center gap-sm">
+            <i data-lucide="store" class="w-5 h-5 text-primary shrink-0" aria-hidden="true"></i>
+            <span id="success-biz-name" data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Sweet Crumbs Bakery</span>
+          </div>
+
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">
+            Start listing your leftover food and reach customers near you.
+          </p>
+
+          <a href="../login/CustomerLogin.html" class="mt-xs w-full max-w-sm inline-flex items-center justify-center gap-sm px-lg py-3.5 rounded-md bg-primary text-on-primary font-body text-label-lg hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors">
+            <span>Go to Business Login</span>
+            <i data-lucide="arrow-right" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+    });
+
+    const formCard = document.getElementById('biz-form-card');
+    const successCard = document.getElementById('biz-success-card');
+    const bizBanner = document.getElementById('biz-error-banner');
+    const registerBtn = document.getElementById('register-biz-btn');
+
+    let currentStep = 1;
+
+    function goToStep(step) {
+      currentStep = step;
+      [1, 2, 3].forEach(s => {
+        const panel = document.getElementById(`step-panel-${s}`);
+        const tab = document.getElementById(`step-tab-${s}`);
+        const num = document.getElementById(`step-num-${s}`);
+        if (s === step) {
+          panel.classList.remove('hidden');
+          panel.classList.add('flex');
+          tab.className = 'flex items-center gap-xs px-2 py-2 rounded-sm text-left bg-surface border border-primary shadow-sm';
+          num.className = 'w-6 h-6 rounded-full bg-primary text-on-primary font-body text-label-sm flex items-center justify-center shrink-0';
+        } else {
+          panel.classList.add('hidden');
+          panel.classList.remove('flex');
+          tab.className = 'flex items-center gap-xs px-2 py-2 rounded-sm text-left hover:bg-surface/60';
+          if (s < step) {
+            num.className = 'w-6 h-6 rounded-full bg-success-soft text-on-success-soft font-body text-label-sm flex items-center justify-center shrink-0';
+          } else {
+            num.className = 'w-6 h-6 rounded-full bg-surface-muted text-on-surface-muted font-body text-label-sm flex items-center justify-center shrink-0';
+          }
+        }
+      });
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function setField(input, fb, state, msg) {
+      input.classList.remove('border-outline', 'border-error', 'border-success', 'bg-error-soft');
+      if (state === 'error') {
+        input.classList.add('border-error', 'bg-error-soft');
+        input.setAttribute('aria-invalid', 'true');
+        fb.className = 'font-body text-body-sm text-error flex items-center gap-xs';
+        fb.innerHTML = `<i data-lucide="alert-circle" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>${msg}</span>`;
+      } else if (state === 'valid') {
+        input.classList.add('border-success');
+        input.removeAttribute('aria-invalid');
+        fb.className = 'font-body text-body-sm text-on-success-soft flex items-center gap-xs';
+        fb.innerHTML = `<i data-lucide="check-circle-2" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>${msg}</span>`;
+      } else {
+        input.classList.add('border-outline');
+        input.removeAttribute('aria-invalid');
+        fb.className = 'hidden';
+        fb.innerHTML = '';
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function showBizBanner(variant, icon, msg) {
+      const styles = {
+        error: 'bg-error-soft text-on-error-soft border-outline',
+        warning: 'bg-yellow-soft text-on-yellow-soft border-outline-warm'
+      };
+      bizBanner.className = `flex items-start justify-between gap-sm p-md rounded-md border ${styles[variant]}`;
+      bizBanner.innerHTML = `
+        <div class="flex items-start gap-sm">
+          <i data-lucide="${icon}" class="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true"></i>
+          <span class="font-body text-body-sm">${msg}</span>
+        </div>
+        <button type="button" onclick="this.parentElement.classList.add('hidden')" aria-label="Dismiss error" class="p-0.5 rounded-sm hover:bg-surface shrink-0">
+          <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+      `;
+      bizBanner.classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function validateStep1() {
+      let ok = true;
+      const name = document.getElementById('biz-name');
+      const type = document.getElementById('biz-type');
+      const email = document.getElementById('biz-email');
+      const phone = document.getElementById('biz-phone');
+      const addr = document.getElementById('biz-address');
+      const city = document.getElementById('biz-city');
+
+      if (!name.value.trim()) { setField(name, document.getElementById('biz-name-fb'), 'error', 'Business name is required.'); ok = false; }
+      else setField(name, document.getElementById('biz-name-fb'), 'reset');
+
+      if (!type.value) { setField(type, document.getElementById('biz-type-fb'), 'error', 'Please select a business type.'); ok = false; }
+      else setField(type, document.getElementById('biz-type-fb'), 'reset');
+
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) { setField(email, document.getElementById('biz-email-fb'), 'error', 'Enter a valid business email address.'); ok = false; }
+      else setField(email, document.getElementById('biz-email-fb'), 'reset');
+
+      if (!/^03\d{2}[\s-]?\d{7}$/.test(phone.value.trim())) { setField(phone, document.getElementById('biz-phone-fb'), 'error', 'Enter a valid Pakistani phone number (03XX XXXXXXX).'); ok = false; }
+      else setField(phone, document.getElementById('biz-phone-fb'), 'reset');
+
+      if (!addr.value.trim()) { setField(addr, document.getElementById('biz-address-fb'), 'error', 'Complete business address is required.'); ok = false; }
+      else setField(addr, document.getElementById('biz-address-fb'), 'reset');
+
+      if (!city.value) { setField(city, document.getElementById('biz-city-fb'), 'error', 'Please select your city.'); ok = false; }
+      else setField(city, document.getElementById('biz-city-fb'), 'reset');
+
+      return ok;
+    }
+
+    function validateStep2() {
+      let ok = true;
+      const oName = document.getElementById('owner-name');
+      const oEmail = document.getElementById('owner-email');
+      const oPhone = document.getElementById('owner-phone');
+
+      if (!oName.value.trim()) { setField(oName, document.getElementById('owner-name-fb'), 'error', 'Owner full name is required.'); ok = false; }
+      else setField(oName, document.getElementById('owner-name-fb'), 'reset');
+
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(oEmail.value.trim())) { setField(oEmail, document.getElementById('owner-email-fb'), 'error', 'Enter a valid owner email address.'); ok = false; }
+      else setField(oEmail, document.getElementById('owner-email-fb'), 'reset');
+
+      if (!/^03\d{2}[\s-]?\d{7}$/.test(oPhone.value.trim())) { setField(oPhone, document.getElementById('owner-phone-fb'), 'error', 'Enter a valid Pakistani phone number (03XX XXXXXXX).'); ok = false; }
+      else setField(oPhone, document.getElementById('owner-phone-fb'), 'reset');
+
+      return ok;
+    }
+
+    function updateBizStrength(val) {
+      const b1 = document.getElementById('biz-bar-1');
+      const b2 = document.getElementById('biz-bar-2');
+      const b3 = document.getElementById('biz-bar-3');
+      const lbl = document.getElementById('biz-strength-label');
+      [b1, b2, b3].forEach(b => b.className = 'h-1.5 rounded-full bg-surface-muted');
+
+      if (!val) {
+        lbl.className = 'font-body text-body-sm text-on-surface-muted';
+        lbl.textContent = 'Minimum 8 characters with letters & numbers';
+        return 0;
+      }
+      let score = 0;
+      if (val.length >= 8) score++;
+      if (/[A-Z]/.test(val) && /[a-z]/.test(val)) score++;
+      if (/\d/.test(val) || /[^A-Za-z0-9]/.test(val)) score++;
+
+      if (score <= 1 || val.length < 8) {
+        b1.className = 'h-1.5 rounded-full bg-error';
+        lbl.className = 'font-body text-body-sm text-error';
+        lbl.textContent = 'Weak password — use 8+ characters with letters and numbers';
+        return 1;
+      } else if (score === 2) {
+        b1.className = 'h-1.5 rounded-full bg-sunny-yellow';
+        b2.className = 'h-1.5 rounded-full bg-sunny-yellow';
+        lbl.className = 'font-body text-body-sm text-on-yellow-soft';
+        lbl.textContent = 'Fair password — add a number or symbol for stronger security';
+        return 2;
+      } else {
+        b1.className = 'h-1.5 rounded-full bg-success';
+        b2.className = 'h-1.5 rounded-full bg-success';
+        b3.className = 'h-1.5 rounded-full bg-success';
+        lbl.className = 'font-body text-body-sm text-on-success-soft';
+        lbl.textContent = 'Strong password';
+        return 3;
+      }
+    }
+
+    document.getElementById('biz-password').addEventListener('input', (e) => updateBizStrength(e.target.value));
+
+    function validateStep3() {
+      let ok = true;
+      const p1 = document.getElementById('biz-password');
+      const p2 = document.getElementById('biz-confirm-password');
+      const terms = document.getElementById('biz-terms');
+      const termsFb = document.getElementById('biz-terms-fb');
+
+      const str = updateBizStrength(p1.value);
+      if (p1.value.length < 8) { setField(p1, document.getElementById('biz-password-fb'), 'error', 'Password must be at least 8 characters.'); ok = false; }
+      else if (str < 2) { setField(p1, document.getElementById('biz-password-fb'), 'error', 'Password is too weak.'); ok = false; }
+      else setField(p1, document.getElementById('biz-password-fb'), 'valid', 'Strong password');
+
+      if (!p2.value || p2.value !== p1.value) { setField(p2, document.getElementById('biz-confirm-fb'), 'error', 'Passwords do not match.'); ok = false; }
+      else setField(p2, document.getElementById('biz-confirm-fb'), 'valid', 'Passwords match');
+
+      if (!terms.checked) {
+        termsFb.className = 'font-body text-body-sm text-error flex items-center gap-xs';
+        termsFb.innerHTML = `<i data-lucide="alert-circle" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>You must accept the Business Terms and Conditions and Privacy Policy.</span>`;
+        ok = false;
+      } else {
+        termsFb.className = 'hidden';
+      }
+      if (window.lucide) lucide.createIcons();
+      return ok;
+    }
+
+    function nextToStep2() {
+      bizBanner.classList.add('hidden');
+      if (validateStep1()) goToStep(2);
+    }
+    function nextToStep3() {
+      bizBanner.classList.add('hidden');
+      if (validateStep2()) goToStep(3);
+    }
+
+    function toggleBizPassword(inputId, btnId) {
+      const inp = document.getElementById(inputId);
+      const btn = document.getElementById(btnId);
+      const isHidden = inp.type === 'password';
+      inp.type = isHidden ? 'text' : 'password';
+      btn.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+      btn.innerHTML = `<i data-lucide="${isHidden ? 'eye-off' : 'eye'}" class="w-4 h-4" aria-hidden="true"></i>`;
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function setRegisterBtnState(mode) {
+      registerBtn.disabled = false;
+      registerBtn.className = 'w-full inline-flex items-center justify-center gap-sm px-lg py-3.5 rounded-md font-body text-label-lg transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary';
+      if (mode === 'disabled') {
+        registerBtn.disabled = true;
+        registerBtn.classList.add('bg-surface-muted', 'text-on-surface-muted', 'cursor-not-allowed');
+        registerBtn.innerHTML = `<span>Register My Business</span>`;
+      } else if (mode === 'loading') {
+        registerBtn.disabled = true;
+        registerBtn.classList.add('bg-primary', 'text-on-primary', 'opacity-90', 'cursor-wait');
+        registerBtn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin shrink-0" aria-hidden="true"></i><span>Registering Business...</span>`;
+      } else {
+        registerBtn.classList.add('bg-primary', 'text-on-primary', 'hover:bg-primary-hover');
+        registerBtn.innerHTML = `<span>Register My Business</span>`;
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    document.getElementById('biz-registration-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      bizBanner.classList.add('hidden');
+      if (!validateStep3()) return;
+
+      setRegisterBtnState('loading');
+      setTimeout(() => {
+        setRegisterBtnState('default');
+        const bName = document.getElementById('biz-name').value.trim() || 'Sweet Crumbs Bakery';
+        document.getElementById('success-biz-name').textContent = bName;
+        formCard.classList.add('hidden');
+        successCard.classList.remove('hidden');
+        if (window.lucide) lucide.createIcons();
+      }, 650);
+    });
+
+    function applyBizState(state) {
+      formCard.classList.remove('hidden');
+      successCard.classList.add('hidden');
+      bizBanner.classList.add('hidden');
+      setRegisterBtnState('default');
+
+      if (state === 'step-1') {
+        goToStep(1);
+      } else if (state === 'step-1-errors') {
+        goToStep(1);
+        document.getElementById('biz-name').value = '';
+        document.getElementById('biz-email').value = 'invalid-email';
+        document.getElementById('biz-phone').value = '021-1234';
+        validateStep1();
+      } else if (state === 'step-2') {
+        goToStep(2);
+      } else if (state === 'step-2-errors') {
+        goToStep(2);
+        document.getElementById('owner-name').value = '';
+        document.getElementById('owner-email').value = 'owner@bad';
+        document.getElementById('owner-phone').value = '12345';
+        validateStep2();
+      } else if (state === 'step-3') {
+        goToStep(3);
+      } else if (state === 'step-3-errors') {
+        goToStep(3);
+        document.getElementById('biz-password').value = '123';
+        document.getElementById('biz-confirm-password').value = '456';
+        document.getElementById('biz-terms').checked = false;
+        validateStep3();
+      } else if (state === 'loading') {
+        goToStep(3);
+        setRegisterBtnState('loading');
+      } else if (state === 'disabled') {
+        goToStep(3);
+        setRegisterBtnState('disabled');
+      } else if (state === 'email-exists') {
+        goToStep(1);
+        showBizBanner('error', 'mail-x', 'This business email is already registered. Your entered details have been kept—log in or use another email.');
+      } else if (state === 'phone-exists') {
+        goToStep(1);
+        showBizBanner('error', 'phone-off', 'This business phone number is already registered with another partner shop.');
+      } else if (state === 'server-error') {
+        goToStep(3);
+        showBizBanner('error', 'server-crash', 'Server error (500): Registration failed temporarily. Your entered data has been preserved—please retry.');
+      } else if (state === 'network-lost') {
+        goToStep(3);
+        showBizBanner('error', 'wifi-off', 'Network connection lost. Please reconnect to submit your business registration.');
+      } else if (state === 'session-expired') {
+        goToStep(1);
+        showBizBanner('warning', 'clock-alert', 'Your registration session expired. Please review your details and continue.');
+      } else if (state === 'success') {
+        formCard.classList.add('hidden');
+        successCard.classList.remove('hidden');
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+  </script>
+
+
+</body></html>

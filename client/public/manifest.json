@@ -1,0 +1,12 @@
+{
+  "name": "Left No Crumbs",
+  "short_name": "No Crumbs",
+  "description": "Rescue delicious food from local businesses at discounted prices.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFF7ED",
+  "theme_color": "#C2410C",
+  "icons": [
+    { "src": "/icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

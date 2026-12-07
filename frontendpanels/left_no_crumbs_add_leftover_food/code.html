@@ -1,0 +1,883 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Leftover Food — LEFT NO CRUMBS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C2410C',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#832600',
+        'primary-bright': '#F97316',
+        'on-primary-bright': '#262626',
+        'primary-soft': '#FFEDE8',
+        'on-primary-soft': '#5D1800',
+        'sunny-yellow': '#FACC15',
+        'on-sunny-yellow': '#262626',
+        'yellow-soft': '#FFF0CA',
+        'on-yellow-soft': '#3C2F00',
+        'warm-cream': '#FFF7ED',
+        'on-warm-cream': '#262626',
+        'surface': '#FFFFFF',
+        'on-surface': '#262626',
+        'surface-muted': '#F3F0EF',
+        'on-surface-muted': '#6D6D6D',
+        'charcoal': '#262626',
+        'on-charcoal': '#FFFFFF',
+        'charcoal-muted': '#ADABAA',
+        'outline': '#E4E2E1',
+        'outline-warm': '#E9E1D8',
+        'success': '#16A34A',
+        'on-success': '#002109',
+        'success-soft': '#C5FFC8',
+        'on-success-soft': '#005320',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-soft': '#FFEDEA',
+        'on-error-soft': '#690005',
+        'warning': '#D97706',
+        'on-warning': '#262626',
+        'warning-soft': '#FEF3C7',
+        'on-warning-soft': '#78350F',
+        'info': '#2563EB',
+        'on-info': '#FFFFFF',
+        'info-soft': '#EFF6FF',
+        'on-info-soft': '#1E40AF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        'section': '80px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '800' }],
+        'headline-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-surface-muted text-on-surface font-body antialiased selection:bg-primary-soft selection:text-on-primary-soft" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- MOBILE / TABLET SIDEBAR BACKDROP -->
+  <div id="sidebar-backdrop" onclick="closeSidebar()" class="hidden fixed inset-0 z-40 bg-charcoal/50 lg:hidden"></div>
+
+  <!-- FIXED LEFT SIDEBAR (250px Desktop) -->
+  <aside id="dashboard-sidebar" aria-label="Business portal navigation" class="fixed inset-y-0 left-0 z-50 w-[250px] bg-surface border-r border-outline flex flex-col justify-between transform -translate-x-full lg:translate-x-0 transition-transform duration-surface-enter ease-surface-enter">
+    <div class="flex flex-col gap-md p-md overflow-y-auto">
+      <div class="flex items-center justify-between gap-sm pb-sm border-b border-outline">
+        <a href="../landing/LeftNoCrumbsLanding.html" class="inline-flex items-center gap-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm">
+          <span class="w-9 h-9 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <i data-lucide="croissant" class="w-5 h-5" aria-hidden="true"></i>
+          </span>
+          <span class="flex flex-col">
+            <span class="font-headline text-label-lg text-on-surface tracking-tight leading-none">LEFT NO CRUMBS</span>
+            <span class="font-body text-label-sm text-primary mt-0.5">BUSINESS PORTAL</span>
+          </span>
+        </a>
+        <button type="button" onclick="closeSidebar()" aria-label="Close sidebar" class="lg:hidden p-1.5 rounded-sm text-on-surface-muted hover:bg-warm-cream">
+          <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <nav class="flex flex-col gap-xs">
+        <a href="../business-dashboard/BusinessDashboard.html" class="flex items-center gap-sm px-3 py-2.5 rounded-md text-on-surface hover:bg-warm-cream font-body text-label-lg transition-colors">
+          <i data-lucide="layout-dashboard" class="w-4 h-4 text-on-surface-muted shrink-0" aria-hidden="true"></i>
+          <span>Dashboard</span>
+        </a>
+        <a href="../business-dashboard/BusinessDashboard.html#listings" class="flex items-center gap-sm px-3 py-2.5 rounded-md text-on-surface hover:bg-warm-cream font-body text-label-lg transition-colors">
+          <i data-lucide="utensils" class="w-4 h-4 text-on-surface-muted shrink-0" aria-hidden="true"></i>
+          <span>My Food Listings</span>
+        </a>
+        <a href="#add-food" class="flex items-center gap-sm px-3 py-2.5 rounded-md bg-primary-soft text-primary font-body text-label-lg">
+          <i data-lucide="plus-circle" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span>Add Leftover Food</span>
+        </a>
+        <a href="../business-dashboard/BusinessDashboard.html#orders" class="flex items-center gap-sm px-3 py-2.5 rounded-md text-on-surface hover:bg-warm-cream font-body text-label-lg transition-colors">
+          <i data-lucide="shopping-bag" class="w-4 h-4 text-on-surface-muted shrink-0" aria-hidden="true"></i>
+          <span>Orders</span>
+        </a>
+        <a href="../business-dashboard/BusinessDashboard.html#listings" class="flex items-center gap-sm px-3 py-2.5 rounded-md text-on-surface hover:bg-warm-cream font-body text-label-lg transition-colors">
+          <i data-lucide="boxes" class="w-4 h-4 text-on-surface-muted shrink-0" aria-hidden="true"></i>
+          <span>Inventory</span>
+        </a>
+        <a href="../business-dashboard/BusinessDashboard.html#performance" class="flex items-center gap-sm px-3 py-2.5 rounded-md text-on-surface hover:bg-warm-cream font-body text-label-lg transition-colors">
+          <i data-lucide="bar-chart-3" class="w-4 h-4 text-on-surface-muted shrink-0" aria-hidden="true"></i>
+          <span>Analytics</span>
+        </a>
+        <a href="#profile" class="flex items-center gap-sm px-3 py-2.5 rounded-md text-on-surface hover:bg-warm-cream font-body text-label-lg transition-colors">
+          <i data-lucide="store" class="w-4 h-4 text-on-surface-muted shrink-0" aria-hidden="true"></i>
+          <span>Business Profile</span>
+        </a>
+        <a href="#settings" class="flex items-center gap-sm px-3 py-2.5 rounded-md text-on-surface hover:bg-warm-cream font-body text-label-lg transition-colors">
+          <i data-lucide="settings" class="w-4 h-4 text-on-surface-muted shrink-0" aria-hidden="true"></i>
+          <span>Settings</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="p-md border-t border-outline flex flex-col gap-sm bg-surface">
+      <div class="flex flex-col gap-xs">
+        <a href="#help" class="flex items-center gap-sm px-3 py-2 rounded-md text-on-surface-muted hover:bg-warm-cream hover:text-on-surface font-body text-body-sm transition-colors">
+          <i data-lucide="help-circle" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span>Help &amp; Support</span>
+        </a>
+        <a href="../business-login/BusinessLogin.html" class="flex items-center gap-sm px-3 py-2 rounded-md text-error hover:bg-error-soft font-body text-body-sm transition-colors">
+          <i data-lucide="log-out" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span>Logout</span>
+        </a>
+      </div>
+
+      <div class="p-sm rounded-md bg-warm-cream border border-outline-warm flex items-center gap-sm">
+        <span class="w-9 h-9 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0">
+          <i data-lucide="store" class="w-4 h-4" aria-hidden="true"></i>
+        </span>
+        <div class="min-w-0 flex-1">
+          <p class="font-headline text-label-md text-on-surface truncate">Fresh Oven Bakery</p>
+          <p class="font-body text-label-sm text-on-surface-muted truncate">Bakery • Gulberg III</p>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT SHELL -->
+  <div class="lg:pl-[250px] min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- TOP HEADER -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline px-md md:px-lg lg:px-xl py-md">
+      <div class="max-w-[1200px] mx-auto flex flex-wrap items-center justify-between gap-md">
+        <div class="flex items-center gap-sm">
+          <button type="button" onclick="openSidebar()" aria-label="Open navigation menu" class="lg:hidden w-10 h-10 rounded-md border border-outline flex items-center justify-center hover:bg-warm-cream shrink-0">
+            <i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i>
+          </button>
+          <div>
+            <nav aria-label="Breadcrumb" class="font-body text-label-sm text-on-surface-muted flex items-center gap-1 mb-0.5">
+              <a href="../business-dashboard/BusinessDashboard.html" class="hover:text-primary">Dashboard</a>
+              <span aria-hidden="true">/</span>
+              <span class="text-on-surface">Add Leftover Food</span>
+            </nav>
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface leading-tight">Add Leftover Food</h1>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Turn today&#39;s surplus food into a great deal.</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-sm">
+          <span id="add-live-pill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-soft text-on-success-soft font-body text-label-sm">
+            <span class="w-2 h-2 rounded-full bg-success"></span>
+            <span>Live inventory sync</span>
+          </span>
+
+          <a href="../business-dashboard/BusinessDashboard.html" aria-label="Notifications" class="relative w-10 h-10 rounded-md border border-outline bg-surface hover:bg-warm-cream flex items-center justify-center">
+            <i data-lucide="bell" class="w-4 h-4 text-on-surface" aria-hidden="true"></i>
+            <span class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-primary text-on-primary font-body text-label-sm flex items-center justify-center tabular-nums">3</span>
+          </a>
+
+          <span class="w-9 h-9 rounded-md bg-primary text-on-primary font-headline text-label-sm flex items-center justify-center">FO</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 px-md md:px-lg lg:px-xl py-lg">
+      <div class="max-w-[1200px] mx-auto flex flex-col gap-md">
+
+        <!-- Status Notification Banner + Compact State Switcher -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-sm">
+          <div id="add-food-banner" role="alert" aria-live="polite" class="hidden flex-1"></div>
+          <div class="flex items-center gap-xs ml-auto min-w-0 max-w-full">
+            <label for="add-state-select" class="font-body text-label-sm text-on-surface-muted shrink-0">State:</label>
+            <select id="add-state-select" onchange="applyAddState(this.value)" class="min-w-0 max-w-full rounded-md border border-outline bg-surface px-2.5 py-1 font-body text-body-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-primary-soft focus:outline-none">
+              <option value="default">Default (Chicken Patties Example)</option>
+              <option value="discount-low">Discount Below 50%</option>
+              <option value="discount-high">Discount Above 70%</option>
+              <option value="price-invalid">Deal Price &gt; Original Price</option>
+              <option value="upload-progress">Photo Upload Progress</option>
+              <option value="upload-type">Error: Invalid File Type</option>
+              <option value="upload-size">Error: File Too Large</option>
+              <option value="upload-fail">Error: Upload Failed</option>
+              <option value="qty-low">Quantity: Low Stock Warning</option>
+              <option value="qty-sold-out">Quantity: Sold Out (0)</option>
+              <option value="deadline-passed">Deadline Already Passed</option>
+              <option value="deadline-outside">Deadline Outside Closing Time</option>
+              <option value="draft-saved">Draft Saved Notification</option>
+              <option value="disabled">Publish Disabled (Incomplete)</option>
+              <option value="publishing">Publishing (&#34;Publishing...&#34;)</option>
+              <option value="server-error">Error: Server Error</option>
+              <option value="network-lost">Error: Network Lost</option>
+              <option value="connection-lost">Live: Connection Lost</option>
+              <option value="reconnecting">Live: Reconnecting…</option>
+              <option value="success">Success (&#34;Your Food Deal Is Live!&#34;)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- TWO-COLUMN FORM (~65%) + STICKY PREVIEW (~35%) -->
+        <form id="add-food-form" novalidate class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-start">
+
+          <!-- LEFT COLUMN: FORM CARDS (8 of 12 cols ~66%) -->
+          <div class="lg:col-span-8 flex flex-col gap-lg">
+
+            <!-- CARD 1: FOOD DETAILS -->
+            <section class="bg-surface rounded-lg border border-outline shadow-sm p-lg flex flex-col gap-md">
+              <h2 class="font-headline text-headline-sm text-on-surface">Food Details</h2>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+                <div class="flex flex-col gap-xs">
+                  <label for="food-name" class="font-body text-label-md text-on-surface">
+                    Food Name <span class="text-error" aria-hidden="true">*</span>
+                  </label>
+                  <input id="food-name" type="text" value="Chicken Patties" placeholder="e.g. Chicken Patties" oninput="syncPreview()" class="w-full rounded-md border border-outline bg-surface px-md py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-2 focus:ring-primary-soft focus:outline-none">
+                  <span id="food-name-fb" class="hidden font-body text-body-sm text-error"></span>
+                </div>
+
+                <div class="flex flex-col gap-xs">
+                  <label for="food-category" class="font-body text-label-md text-on-surface">
+                    Food Category <span class="text-error" aria-hidden="true">*</span>
+                  </label>
+                  <select id="food-category" onchange="syncPreview()" class="w-full rounded-md border border-outline bg-surface px-md py-3 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary-soft focus:outline-none">
+                    <option value="Bakery" selected>Bakery</option>
+                    <option value="Cakes &amp; Desserts">Cakes &amp; Desserts</option>
+                    <option value="Fast Food">Fast Food</option>
+                    <option value="Snacks">Snacks</option>
+                    <option value="Meals">Meals</option>
+                    <option value="Beverages">Beverages</option>
+                    <option value="Sweets">Sweets</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-xs">
+                <label for="food-desc" class="font-body text-label-md text-on-surface">Food Description</label>
+                <textarea id="food-desc" rows="3" placeholder="Describe the food, ingredients or anything customers should know." oninput="markDirty()" class="w-full rounded-md border border-outline bg-surface px-md py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-2 focus:ring-primary-soft focus:outline-none">Freshly baked flaky puff pastry patties filled with spiced shredded chicken, prepared this afternoon.</textarea>
+              </div>
+
+              <!-- Food Image Upload -->
+              <div class="flex flex-col gap-xs">
+                <span class="font-body text-label-md text-on-surface">Upload Food Photo</span>
+                <div id="upload-dropzone" class="rounded-lg border-2 border-dashed border-outline bg-warm-cream/60 p-md flex flex-col sm:flex-row items-center gap-md">
+                  <div id="upload-thumb-wrap" class="w-full sm:w-32 aspect-[4/3] rounded-md overflow-hidden border border-outline-warm bg-surface shrink-0">
+                    <img id="upload-preview-img" src="https://lh3.googleusercontent.com/aida/ALJJyrCpcPeEuMl9eidGyiqo9QyjqeTzEByyTOX1KEH-0b4C9drjTCWowT4BbOhN1PaSLvqe62RiIGX1iVjpaZBfGOcgTS1e_o_PrhGljMIL3dc8aWbPMvjk6Vk2SkzUM-ZZzNFBhSBDIBQpTV-335hSgpH-XtJDECAD2QFMpDtpcf_Eaj-5DAxFu9DFhSN_KwC1YSR8aGSkW-zSr_83PaEt_mumO8Ul0dl0z8xphlk1dL-ThihmDvTkdtYHGu5N1D8TeA" alt="Uploaded food photo preview" class="w-full h-full object-cover block">
+                  </div>
+                  <div class="flex-1 flex flex-col gap-xs text-center sm:text-left">
+                    <p class="font-headline text-label-lg text-on-surface">Upload Food Photo</p>
+                    <p class="font-body text-body-sm text-on-surface-muted">Drag and drop an image here, or browse files (JPG, PNG up to 5 MB).</p>
+                    <div class="flex flex-wrap items-center justify-center sm:justify-start gap-xs pt-xs">
+                      <label class="cursor-pointer inline-flex items-center gap-xs px-3 py-1.5 rounded-md bg-surface border border-outline font-body text-label-md text-on-surface hover:bg-warm-cream">
+                        <i data-lucide="upload" class="w-4 h-4 text-primary" aria-hidden="true"></i>
+                        <span>Replace image</span>
+                        <input id="food-file-input" type="file" accept="image/jpeg,image/png,image/webp" class="sr-only" onchange="handleFileSelect(this)">
+                      </label>
+                      <button type="button" onclick="removeUploadedImage()" class="inline-flex items-center gap-xs px-3 py-1.5 rounded-md border border-outline font-body text-label-md text-error hover:bg-error-soft">
+                        <i data-lucide="trash-2" class="w-4 h-4" aria-hidden="true"></i>
+                        <span>Remove image</span>
+                      </button>
+                    </div>
+                    <!-- Upload Progress Bar -->
+                    <div id="upload-progress-wrap" class="hidden pt-xs">
+                      <div class="w-full h-2 rounded-full bg-surface-muted overflow-hidden">
+                        <div class="h-full w-2/3 bg-primary rounded-full"></div>
+                      </div>
+                      <span class="font-body text-label-sm text-primary">Uploading photo… 68%</span>
+                    </div>
+                  </div>
+                </div>
+                <span id="upload-error-fb" class="hidden font-body text-body-sm text-error flex items-center gap-xs"></span>
+              </div>
+            </section>
+
+            <!-- CARD 2: PRICING AND DISCOUNT ("Set Your Deal") -->
+            <section class="bg-surface rounded-lg border border-outline shadow-sm p-lg flex flex-col gap-md">
+              <div class="flex flex-wrap items-center justify-between gap-sm">
+                <h2 class="font-headline text-headline-sm text-on-surface">Set Your Deal</h2>
+                <span id="calc-discount-badge" class="px-3 py-1 rounded-full bg-sunny-yellow text-on-sunny-yellow font-headline text-label-lg tabular-nums">50% OFF</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+                <div class="flex flex-col gap-xs">
+                  <label for="orig-price" class="font-body text-label-md text-on-surface">
+                    Original Price (Rs.) <span class="text-error" aria-hidden="true">*</span>
+                  </label>
+                  <input id="orig-price" type="number" min="1" value="300" placeholder="300" oninput="syncPricing()" class="w-full rounded-md border border-outline bg-surface px-md py-3 font-headline text-title-md text-on-surface tabular-nums focus:border-primary focus:ring-2 focus:ring-primary-soft focus:outline-none">
+                </div>
+
+                <div class="flex flex-col gap-xs">
+                  <label for="deal-price" class="font-body text-label-md text-on-surface">
+                    Your Deal Price (Rs.) <span class="text-error" aria-hidden="true">*</span>
+                  </label>
+                  <input id="deal-price" type="number" min="1" value="150" placeholder="150" oninput="syncPricing()" class="w-full rounded-md border border-outline bg-surface px-md py-3 font-headline text-title-md text-primary tabular-nums focus:border-primary focus:ring-2 focus:ring-primary-soft focus:outline-none">
+                </div>
+              </div>
+
+              <p class="font-body text-body-sm text-on-surface-muted inline-flex items-center gap-xs">
+                <i data-lucide="info" class="w-4 h-4 text-primary shrink-0" aria-hidden="true"></i>
+                Offer between 50% and 70% off the original price.
+              </p>
+
+              <div id="pricing-feedback" class="hidden"></div>
+            </section>
+
+            <!-- CARD 3: AVAILABLE QUANTITY -->
+            <section class="bg-surface rounded-lg border border-outline shadow-sm p-lg flex flex-col gap-md">
+              <h2 class="font-headline text-headline-sm text-on-surface">Available Quantity</h2>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+                <div class="flex flex-col gap-xs">
+                  <label for="food-qty" class="font-body text-label-md text-on-surface">
+                    Quantity Available <span class="text-error" aria-hidden="true">*</span>
+                  </label>
+                  <input id="food-qty" type="number" min="0" value="10" placeholder="10" oninput="syncQuantity()" class="w-full rounded-md border border-outline bg-surface px-md py-3 font-headline text-title-md text-on-surface tabular-nums focus:border-primary focus:ring-2 focus:ring-primary-soft focus:outline-none">
+                </div>
+
+                <div class="flex flex-col gap-xs">
+                  <label for="food-unit" class="font-body text-label-md text-on-surface">Unit</label>
+                  <select id="food-unit" onchange="syncQuantity()" class="w-full rounded-md border border-outline bg-surface px-md py-3 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary-soft focus:outline-none">
+                    <option value="Pieces" selected>Pieces</option>
+                    <option value="Boxes">Boxes</option>
+                    <option value="Packs">Packs</option>
+                    <option value="Portions">Portions</option>
+                    <option value="Servings">Servings</option>
+                  </select>
+                </div>
+              </div>
+
+              <p class="font-body text-body-sm text-on-surface-muted">
+                Customers can only order up to the available quantity.
+              </p>
+              <div id="qty-feedback" class="hidden"></div>
+            </section>
+
+            <!-- CARD 4: PICKUP AVAILABILITY -->
+            <section class="bg-surface rounded-lg border border-outline shadow-sm p-lg flex flex-col gap-md">
+              <h2 class="font-headline text-headline-sm text-on-surface">Pickup Availability</h2>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+                <div class="flex flex-col gap-xs">
+                  <label for="pickup-deadline" class="font-body text-label-md text-on-surface">
+                    Pickup Deadline <span class="text-error" aria-hidden="true">*</span>
+                  </label>
+                  <input id="pickup-deadline" type="time" value="21:00" onchange="syncDeadline()" class="w-full rounded-md border border-outline bg-surface px-md py-3 font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-2 focus:ring-primary-soft focus:outline-none">
+                </div>
+
+                <div class="flex flex-col gap-xs">
+                  <label for="closing-time" class="font-body text-label-md text-on-surface">
+                    Shop Closing Time <span class="text-error" aria-hidden="true">*</span>
+                  </label>
+                  <input id="closing-time" type="time" value="21:30" onchange="syncDeadline()" class="w-full rounded-md border border-outline bg-surface px-md py-3 font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-2 focus:ring-primary-soft focus:outline-none">
+                </div>
+              </div>
+
+              <p class="font-body text-body-sm text-on-surface-muted">
+                Your leftover food should be available during the final two hours of your business day.
+              </p>
+              <div id="deadline-feedback" class="hidden"></div>
+            </section>
+
+            <!-- FORM ACTIONS -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-sm pt-xs">
+              <button type="button" onclick="confirmCancel()" class="px-md py-3 rounded-md border border-outline bg-surface font-body text-label-lg text-on-surface-muted hover:bg-surface-muted">
+                Cancel
+              </button>
+
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-sm">
+                <button type="button" onclick="saveAsDraft()" class="px-lg py-3 rounded-md border border-outline bg-surface font-body text-label-lg text-on-surface hover:bg-warm-cream transition-colors">
+                  Save as Draft
+                </button>
+                <button id="publish-btn" type="submit" class="px-xl py-3 rounded-md bg-primary text-on-primary font-body text-label-lg hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors inline-flex items-center justify-center gap-sm">
+                  <span>Publish Food Listing</span>
+                </button>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- RIGHT COLUMN: STICKY LIVE CUSTOMER PREVIEW + SUMMARY (4 of 12 cols ~34%) -->
+          <aside class="lg:col-span-4 lg:sticky lg:top-[96px] flex flex-col gap-md">
+            <div class="bg-surface rounded-lg border border-outline shadow-sm p-lg flex flex-col gap-md">
+              <div class="flex flex-col gap-1">
+                <h2 class="font-headline text-title-md text-on-surface">Live Customer Preview</h2>
+                <span class="font-body text-label-sm text-primary bg-primary-soft px-2.5 py-0.5 rounded-full w-fit">Preview updates automatically</span>
+              </div>
+
+              <!-- Customer-Facing Deal Card Preview -->
+              <article class="bg-surface rounded-lg border border-outline overflow-hidden flex flex-col shadow-sm">
+                <div class="relative aspect-[4/3] bg-surface-muted">
+                  <img id="live-card-img" src="https://lh3.googleusercontent.com/aida/ALJJyrCpcPeEuMl9eidGyiqo9QyjqeTzEByyTOX1KEH-0b4C9drjTCWowT4BbOhN1PaSLvqe62RiIGX1iVjpaZBfGOcgTS1e_o_PrhGljMIL3dc8aWbPMvjk6Vk2SkzUM-ZZzNFBhSBDIBQpTV-335hSgpH-XtJDECAD2QFMpDtpcf_Eaj-5DAxFu9DFhSN_KwC1YSR8aGSkW-zSr_83PaEt_mumO8Ul0dl0z8xphlk1dL-ThihmDvTkdtYHGu5N1D8TeA" alt="Chicken Patties preview" class="w-full h-full object-cover block">
+                  <span id="live-card-discount" class="absolute top-3 left-3 px-3 py-1 rounded-full bg-sunny-yellow text-on-sunny-yellow font-body text-label-sm tabular-nums shadow-sm">50% OFF</span>
+                </div>
+                <div class="p-md flex flex-col gap-sm">
+                  <div>
+                    <h3 id="live-card-name" class="font-headline text-title-md text-on-surface">Chicken Patties</h3>
+                    <p class="font-body text-body-sm text-on-surface-muted">Fresh Oven Bakery</p>
+                  </div>
+                  <div class="flex items-baseline gap-sm">
+                    <span id="live-card-deal" class="font-headline text-headline-sm text-primary tabular-nums">Rs. 150</span>
+                    <span id="live-card-orig" class="font-body text-body-sm text-on-surface-muted line-through tabular-nums">Rs. 300</span>
+                  </div>
+                  <div class="flex flex-col gap-xs pt-xs border-t border-outline text-on-surface-muted">
+                    <span id="live-card-qty" class="font-body text-body-sm inline-flex items-center gap-xs tabular-nums">
+                      <i data-lucide="package" class="w-4 h-4 text-primary shrink-0" aria-hidden="true"></i>
+                      10 Pieces Available
+                    </span>
+                    <span id="live-card-deadline" class="font-body text-body-sm inline-flex items-center gap-xs tabular-nums">
+                      <i data-lucide="clock" class="w-4 h-4 text-primary shrink-0" aria-hidden="true"></i>
+                      Available until 9:00 PM
+                    </span>
+                    <span id="live-card-countdown" class="font-body text-label-sm text-on-success-soft bg-success-soft px-2.5 py-1 rounded-full w-fit inline-flex items-center gap-1 tabular-nums">
+                      <i data-lucide="timer" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
+                      Available for 1h 25m more
+                    </span>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Compact Listing Summary -->
+              <div class="bg-warm-cream rounded-md border border-outline-warm p-md flex flex-col gap-xs">
+                <h3 class="font-headline text-label-lg text-on-surface mb-xs">Listing Summary</h3>
+                <div class="flex justify-between font-body text-body-sm">
+                  <span class="text-on-surface-muted">Original price</span>
+                  <span id="sum-orig" class="text-on-surface tabular-nums">Rs. 300</span>
+                </div>
+                <div class="flex justify-between font-body text-body-sm">
+                  <span class="text-on-surface-muted">Deal price</span>
+                  <span id="sum-deal" class="font-headline text-label-lg text-primary tabular-nums">Rs. 150</span>
+                </div>
+                <div class="flex justify-between font-body text-body-sm">
+                  <span class="text-on-surface-muted">Discount</span>
+                  <span id="sum-disc" class="font-headline text-label-lg text-primary tabular-nums">50% OFF</span>
+                </div>
+                <div class="flex justify-between font-body text-body-sm">
+                  <span class="text-on-surface-muted">Available quantity</span>
+                  <span id="sum-qty" class="text-on-surface tabular-nums">10 Pieces</span>
+                </div>
+                <div class="flex justify-between font-body text-body-sm">
+                  <span class="text-on-surface-muted">Pickup deadline</span>
+                  <span id="sum-deadline" class="text-on-surface tabular-nums">9:00 PM</span>
+                </div>
+              </div>
+            </div>
+          </aside>
+
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <!-- CONFIRMATION MODAL: YOUR FOOD DEAL IS LIVE! -->
+  <div id="publish-success-modal" role="dialog" aria-modal="true" aria-labelledby="publish-success-title" class="hidden fixed inset-0 z-50 bg-charcoal/60 flex items-center justify-center p-md">
+    <div class="bg-surface rounded-lg border border-outline shadow-xl w-full max-w-md p-xl flex flex-col items-center text-center gap-md">
+      <span class="w-16 h-16 rounded-full bg-success-soft text-on-success-soft flex items-center justify-center">
+        <i data-lucide="check-circle-2" class="w-9 h-9" aria-hidden="true"></i>
+      </span>
+      <div class="flex flex-col gap-xs">
+        <h2 id="publish-success-title" class="font-headline text-headline-md text-on-surface">Your Food Deal Is Live!</h2>
+        <p class="font-body text-body-md text-on-surface-muted">Your leftover food listing is now visible to nearby customers.</p>
+      </div>
+      <div class="w-full rounded-md bg-warm-cream border border-outline-warm p-md flex flex-col gap-xs text-left">
+        <div class="flex justify-between font-body text-body-sm"><span class="text-on-surface-muted">Listing</span><span id="pub-name" class="font-headline text-on-surface">Chicken Patties</span></div>
+        <div class="flex justify-between font-body text-body-sm"><span class="text-on-surface-muted">Discount</span><span id="pub-disc" class="font-headline text-primary tabular-nums">50% OFF</span></div>
+        <div class="flex justify-between font-body text-body-sm"><span class="text-on-surface-muted">Quantity</span><span id="pub-qty" class="font-headline text-on-surface tabular-nums">10 Pieces</span></div>
+      </div>
+      <div class="w-full flex flex-col gap-sm pt-xs">
+        <a href="../business-dashboard/BusinessDashboard.html#listings" class="w-full py-3 rounded-md bg-primary text-on-primary font-body text-label-lg hover:bg-primary-hover text-center">View My Listings</a>
+        <button type="button" onclick="resetForAnother()" class="w-full py-2.5 rounded-md border border-outline font-body text-label-lg text-on-surface hover:bg-warm-cream">Add Another Food Item</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CANCEL CONFIRMATION DIALOG -->
+  <div id="cancel-modal" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-50 bg-charcoal/60 flex items-center justify-center p-md">
+    <div class="bg-surface rounded-lg border border-outline shadow-xl w-full max-w-sm p-lg flex flex-col gap-md">
+      <h2 class="font-headline text-headline-sm text-on-surface">Discard unsaved changes?</h2>
+      <p class="font-body text-body-sm text-on-surface-muted">You have unsaved changes to this food listing. Are you sure you want to leave?</p>
+      <div class="grid grid-cols-2 gap-sm">
+        <button type="button" onclick="document.getElementById(&#39;cancel-modal&#39;).classList.add(&#39;hidden&#39;)" class="py-2.5 rounded-md border border-outline font-body text-label-md">Keep Editing</button>
+        <a href="../business-dashboard/BusinessDashboard.html" class="py-2.5 rounded-md bg-error text-on-error font-body text-label-md text-center">Discard &amp; Leave</a>
+      </div>
+    </div>
+  </div>
+
+  <script data-stitch-original-script="6af51b99cafb8d5f===../../images/hero_bakery_spread.jpg">
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+      try {
+        const saved = localStorage.getItem('lnc_add_food_draft');
+        if (saved) {
+          const d = JSON.parse(saved);
+          if (d.name) document.getElementById('food-name').value = d.name;
+          syncPreview();
+        }
+      } catch (e) {}
+    });
+
+    const sidebar = document.getElementById('dashboard-sidebar');
+    const backdrop = document.getElementById('sidebar-backdrop');
+    function openSidebar() { sidebar.classList.remove('-translate-x-full'); backdrop.classList.remove('hidden'); }
+    function closeSidebar() { sidebar.classList.add('-translate-x-full'); backdrop.classList.add('hidden'); }
+
+    let hasDirtyChanges = false;
+    function markDirty() { hasDirtyChanges = true; }
+
+    function showBanner(variant, icon, msg) {
+      const el = document.getElementById('add-food-banner');
+      const styles = {
+        info: 'bg-info-soft text-on-info-soft border-outline',
+        success: 'bg-success-soft text-on-success-soft border-outline',
+        warning: 'bg-warning-soft text-on-warning-soft border-outline-warm',
+        error: 'bg-error-soft text-on-error-soft border-outline'
+      };
+      el.className = `flex-1 flex items-center justify-between gap-sm px-md py-sm rounded-md border ${styles[variant]}`;
+      el.innerHTML = `<div class="flex items-center gap-sm"><i data-lucide="${icon}" class="w-4 h-4 shrink-0"></i><span class="font-body text-body-sm">${msg}</span></div><button type="button" onclick="this.parentElement.classList.add('hidden')" class="p-0.5"><i data-lucide="x" class="w-4 h-4"></i></button>`;
+      el.classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function showInlineFeedback(el, variant, icon, msg) {
+      const styles = {
+        success: 'bg-success-soft text-on-success-soft',
+        warning: 'bg-warning-soft text-on-warning-soft',
+        error: 'bg-error-soft text-on-error-soft'
+      };
+      el.className = `flex items-center gap-xs px-3 py-2 rounded-md font-body text-body-sm ${styles[variant]}`;
+      el.innerHTML = `<i data-lucide="${icon}" class="w-4 h-4 shrink-0"></i><span>${msg}</span>`;
+      el.classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function syncPreview() {
+      markDirty();
+      const name = document.getElementById('food-name').value.trim() || 'Untitled Food Item';
+      document.getElementById('live-card-name').textContent = name;
+    }
+
+    function syncPricing() {
+      markDirty();
+      const orig = parseFloat(document.getElementById('orig-price').value);
+      const deal = parseFloat(document.getElementById('deal-price').value);
+      const fb = document.getElementById('pricing-feedback');
+      const badge = document.getElementById('calc-discount-badge');
+      const cardBadge = document.getElementById('live-card-discount');
+
+      if (!orig || !deal || orig <= 0 || deal <= 0) {
+        showInlineFeedback(fb, 'error', 'alert-circle', 'Both original price and deal price must be greater than Rs. 0.');
+        badge.textContent = '—% OFF';
+        return false;
+      }
+      if (deal >= orig) {
+        showInlineFeedback(fb, 'error', 'alert-circle', 'Your deal price must be lower than the original price.');
+        badge.textContent = '0% OFF';
+        return false;
+      }
+      const pct = Math.round(((orig - deal) / orig) * 100);
+      badge.textContent = `${pct}% OFF`;
+      cardBadge.textContent = `${pct}% OFF`;
+      document.getElementById('live-card-orig').textContent = `Rs. ${orig}`;
+      document.getElementById('live-card-deal').textContent = `Rs. ${deal}`;
+      document.getElementById('sum-orig').textContent = `Rs. ${orig}`;
+      document.getElementById('sum-deal').textContent = `Rs. ${deal}`;
+      document.getElementById('sum-disc').textContent = `${pct}% OFF`;
+
+      if (pct < 50) {
+        showInlineFeedback(fb, 'error', 'alert-circle', `Discount is ${pct}%. Left No Crumbs requires at least 50% off (50%–70% range).`);
+        return false;
+      }
+      if (pct > 70) {
+        showInlineFeedback(fb, 'warning', 'alert-triangle', `Discount is ${pct}%, above the recommended 70% maximum.`);
+        return false;
+      }
+      showInlineFeedback(fb, 'success', 'check-circle-2', `Valid ${pct}% discount within the 50%–70% marketplace range.`);
+      return true;
+    }
+
+    function syncQuantity() {
+      markDirty();
+      const qtyRaw = document.getElementById('food-qty').value;
+      const qty = Number(qtyRaw);
+      const unit = document.getElementById('food-unit').value;
+      const fb = document.getElementById('qty-feedback');
+
+      document.getElementById('live-card-qty').innerHTML = `<i data-lucide="package" class="w-4 h-4 text-primary shrink-0"></i>${isNaN(qty) ? 0 : qty} ${unit} Available`;
+      document.getElementById('sum-qty').textContent = `${isNaN(qty) ? 0 : qty} ${unit}`;
+
+      if (qtyRaw === '' || isNaN(qty)) {
+        showInlineFeedback(fb, 'error', 'alert-circle', 'Please enter a valid available quantity.');
+        return false;
+      }
+      if (qty < 0) {
+        showInlineFeedback(fb, 'error', 'alert-circle', 'Quantity cannot be negative.');
+        return false;
+      }
+      if (qty === 0) {
+        showInlineFeedback(fb, 'warning', 'package-x', 'Quantity is 0 — listing will appear as Sold Out.');
+        return false;
+      }
+      if (qty <= 3) {
+        showInlineFeedback(fb, 'warning', 'alert-triangle', `Low stock warning: only ${qty} ${unit.toLowerCase()} available.`);
+        return true;
+      }
+      fb.classList.add('hidden');
+      if (window.lucide) lucide.createIcons();
+      return true;
+    }
+
+    function formatTime12(val) {
+      if (!val) return '—';
+      const [h, m] = val.split(':').map(Number);
+      const ampm = h >= 12 ? 'PM' : 'AM';
+      const hr = h % 12 || 12;
+      return `${hr}:${String(m).padStart(2, '0')} ${ampm}`;
+    }
+
+    function syncDeadline() {
+      markDirty();
+      const p = document.getElementById('pickup-deadline').value;
+      const c = document.getElementById('closing-time').value;
+      const fb = document.getElementById('deadline-feedback');
+
+      const formatted = formatTime12(p);
+      document.getElementById('live-card-deadline').innerHTML = `<i data-lucide="clock" class="w-4 h-4 text-primary shrink-0"></i>Available until ${formatted}`;
+      document.getElementById('sum-deadline').textContent = formatted;
+
+      if (!p) {
+        showInlineFeedback(fb, 'error', 'alert-circle', 'Pickup deadline is required.');
+        return false;
+      }
+      if (c && p > c) {
+        showInlineFeedback(fb, 'error', 'alert-circle', 'Pickup deadline cannot be later than your shop closing time.');
+        return false;
+      }
+      fb.classList.add('hidden');
+      if (window.lucide) lucide.createIcons();
+      return true;
+    }
+
+    function handleFileSelect(input) {
+      const fb = document.getElementById('upload-error-fb');
+      fb.classList.add('hidden');
+      const file = input.files && input.files[0];
+      if (!file) return;
+      if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+        fb.textContent = 'Invalid file type. Please upload a JPG, PNG, or WebP image.';
+        fb.classList.remove('hidden');
+        return;
+      }
+      if (file.size > 5 * 1024 * 1024) {
+        fb.textContent = 'File is too large. Maximum image size is 5 MB.';
+        fb.classList.remove('hidden');
+        return;
+      }
+      document.getElementById('upload-progress-wrap').classList.remove('hidden');
+      setTimeout(() => {
+        document.getElementById('upload-progress-wrap').classList.add('hidden');
+        showBanner('success', 'check-circle-2', `Photo "${file.name}" uploaded successfully.`);
+      }, 500);
+    }
+
+    function removeUploadedImage() {
+      document.getElementById('upload-preview-img').src = 'https://lh3.googleusercontent.com/aida/ALJJyrBfCpJjW9DMBB1fPaV7GsB5Tq_mueHmIWehtR-g-7NS80WO-JI0bP1CF2RruLq7ZYnRRm3Z6MUABCMMnEgE2A6VA9JgTLWqH2id9w5bec7hc9xctsWjz3GOULdAi33H79CpEQovBsg58iq80nEzDJ76ruePzFCkZmS6NQUzUcXFPx8J-WRlIWpWgGdTHmwBrsKf_pACgmyTpBe44QLCdD0T5NtKSUJ0z-z61qhCpbTaS2HtSUnjO59pBIbsX7w';
+      showBanner('info', 'image-off', 'Photo reset to default bakery preview.');
+    }
+
+    function saveAsDraft() {
+      try {
+        localStorage.setItem('lnc_add_food_draft', JSON.stringify({ name: document.getElementById('food-name').value }));
+      } catch (e) {}
+      hasDirtyChanges = false;
+      showBanner('success', 'save', 'Draft saved! You can return anytime to finish and publish.');
+    }
+
+    function confirmCancel() {
+      if (hasDirtyChanges) {
+        document.getElementById('cancel-modal').classList.remove('hidden');
+      } else {
+        window.location.href = '../business-dashboard/BusinessDashboard.html';
+      }
+    }
+
+    function setPublishBtn(mode) {
+      const btn = document.getElementById('publish-btn');
+      btn.disabled = false;
+      btn.className = 'px-xl py-3 rounded-md font-body text-label-lg transition-colors inline-flex items-center justify-center gap-sm';
+      if (mode === 'disabled') {
+        btn.disabled = true;
+        btn.classList.add('bg-surface-muted', 'text-on-surface-muted', 'cursor-not-allowed');
+        btn.innerHTML = `<span>Publish Food Listing</span>`;
+      } else if (mode === 'loading') {
+        btn.disabled = true;
+        btn.classList.add('bg-primary', 'text-on-primary', 'opacity-90', 'cursor-wait');
+        btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>Publishing...</span>`;
+      } else {
+        btn.classList.add('bg-primary', 'text-on-primary', 'hover:bg-primary-hover');
+        btn.innerHTML = `<span>Publish Food Listing</span>`;
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    document.getElementById('add-food-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const okPrice = syncPricing();
+      const okQty = syncQuantity();
+      const okDeadline = syncDeadline();
+      if (!okPrice || !okQty || !okDeadline) {
+        showBanner('error', 'alert-circle', 'Please fix the highlighted fields before publishing.');
+        return;
+      }
+      setPublishBtn('loading');
+      setTimeout(() => {
+        setPublishBtn('default');
+        document.getElementById('pub-name').textContent = document.getElementById('food-name').value.trim() || 'Chicken Patties';
+        document.getElementById('pub-disc').textContent = document.getElementById('calc-discount-badge').textContent;
+        document.getElementById('pub-qty').textContent = `${document.getElementById('food-qty').value} ${document.getElementById('food-unit').value}`;
+        document.getElementById('publish-success-modal').classList.remove('hidden');
+        if (window.lucide) lucide.createIcons();
+      }, 600);
+    });
+
+    function resetForAnother() {
+      document.getElementById('publish-success-modal').classList.add('hidden');
+      document.getElementById('food-name').value = '';
+      syncPreview();
+    }
+
+    function applyAddState(state) {
+      document.getElementById('add-food-banner').classList.add('hidden');
+      document.getElementById('upload-error-fb').classList.add('hidden');
+      document.getElementById('upload-progress-wrap').classList.add('hidden');
+      document.getElementById('publish-success-modal').classList.add('hidden');
+      setPublishBtn('default');
+
+      const pill = document.getElementById('add-live-pill');
+      pill.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-soft text-on-success-soft font-body text-label-sm';
+      pill.innerHTML = `<span class="w-2 h-2 rounded-full bg-success"></span><span>Live inventory sync</span>`;
+
+      if (state === 'default') {
+        document.getElementById('orig-price').value = 300;
+        document.getElementById('deal-price').value = 150;
+        document.getElementById('food-qty').value = 10;
+        document.getElementById('pickup-deadline').value = '21:00';
+        document.getElementById('closing-time').value = '21:30';
+        syncPricing(); syncQuantity(); syncDeadline();
+      } else if (state === 'discount-below-50') {
+        document.getElementById('orig-price').value = 300;
+        document.getElementById('deal-price').value = 210;
+        syncPricing();
+      } else if (state === 'discount-above-70') {
+        document.getElementById('orig-price').value = 300;
+        document.getElementById('deal-price').value = 60;
+        syncPricing();
+      } else if (state === 'price-invalid') {
+        document.getElementById('orig-price').value = 300;
+        document.getElementById('deal-price').value = 350;
+        syncPricing();
+      } else if (state === 'upload-progress') {
+        document.getElementById('upload-progress-wrap').classList.remove('hidden');
+      } else if (state === 'upload-type') {
+        const fb = document.getElementById('upload-error-fb');
+        fb.textContent = 'Invalid file type. Please upload a JPG, PNG, or WebP food photo.';
+        fb.classList.remove('hidden');
+      } else if (state === 'upload-size') {
+        const fb = document.getElementById('upload-error-fb');
+        fb.textContent = 'File too large (8.4 MB). Maximum allowed size is 5 MB.';
+        fb.classList.remove('hidden');
+      } else if (state === 'upload-fail') {
+        const fb = document.getElementById('upload-error-fb');
+        fb.textContent = 'Upload failed due to a temporary connection issue. Please try again.';
+        fb.classList.remove('hidden');
+      } else if (state === 'qty-low') {
+        document.getElementById('food-qty').value = 2;
+        syncQuantity();
+      } else if (state === 'qty-sold-out') {
+        document.getElementById('food-qty').value = 0;
+        syncQuantity();
+      } else if (state === 'deadline-passed') {
+        showInlineFeedback(document.getElementById('deadline-feedback'), 'error', 'alert-circle', 'Selected pickup deadline has already passed for today.');
+      } else if (state === 'deadline-outside') {
+        document.getElementById('pickup-deadline').value = '22:30';
+        document.getElementById('closing-time').value = '21:30';
+        syncDeadline();
+      } else if (state === 'draft-saved') {
+        saveAsDraft();
+      } else if (state === 'disabled') {
+        setPublishBtn('disabled');
+      } else if (state === 'publishing') {
+        setPublishBtn('loading');
+      } else if (state === 'server-error') {
+        showBanner('error', 'server-crash', 'Server error (500): Could not publish listing. Your form details are preserved—please retry.');
+      } else if (state === 'network-lost') {
+        showBanner('error', 'wifi-off', 'Network connection lost. Please reconnect before publishing.');
+      } else if (state === 'connection-lost') {
+        pill.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-error-soft text-on-error-soft font-body text-label-sm';
+        pill.innerHTML = `<i data-lucide="wifi-off" class="w-3.5 h-3.5"></i><span>Connection lost</span>`;
+        showBanner('error', 'wifi-off', 'Live inventory sync lost. We will prevent overselling once reconnected.');
+      } else if (state === 'reconnecting') {
+        pill.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-warning-soft text-on-warning-soft font-body text-label-sm';
+        pill.innerHTML = `<i data-lucide="loader-2" class="w-3.5 h-3.5 animate-spin"></i><span>Reconnecting…</span>`;
+      } else if (state === 'success') {
+        document.getElementById('publish-success-modal').classList.remove('hidden');
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+  </script>
+
+
+</body></html>

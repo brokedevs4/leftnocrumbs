@@ -1,0 +1,1203 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order #LNC1024 — LEFT NO CRUMBS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C2410C',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#832600',
+        'primary-bright': '#F97316',
+        'on-primary-bright': '#262626',
+        'primary-soft': '#FFEDE8',
+        'on-primary-soft': '#5D1800',
+        'sunny-yellow': '#FACC15',
+        'on-sunny-yellow': '#262626',
+        'yellow-soft': '#FFF0CA',
+        'on-yellow-soft': '#3C2F00',
+        'warm-cream': '#FFF7ED',
+        'on-warm-cream': '#262626',
+        'surface': '#FFFFFF',
+        'on-surface': '#262626',
+        'surface-muted': '#F3F0EF',
+        'on-surface-muted': '#6D6D6D',
+        'charcoal': '#262626',
+        'on-charcoal': '#FFFFFF',
+        'charcoal-muted': '#ADABAA',
+        'outline': '#E4E2E1',
+        'outline-warm': '#E9E1D8',
+        'success': '#16A34A',
+        'on-success': '#002109',
+        'success-soft': '#C5FFC8',
+        'on-success-soft': '#005320',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-soft': '#FFEDEA',
+        'on-error-soft': '#690005',
+        'warning': '#D97706',
+        'on-warning': '#262626',
+        'warning-soft': '#FEF3C7',
+        'on-warning-soft': '#78350F',
+        'info': '#2563EB',
+        'on-info': '#FFFFFF',
+        'info-soft': '#EFF6FF',
+        'on-info-soft': '#1E40AF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        'section': '80px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '800' }],
+        'headline-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-surface-muted text-on-surface font-body antialiased selection:bg-primary-soft selection:text-on-primary-soft" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- MOBILE / TABLET SIDEBAR BACKDROP -->
+  <div id="sidebar-backdrop" onclick="closeSidebar()" class="hidden fixed inset-0 z-40 bg-charcoal/50 lg:hidden"></div>
+
+  <!-- FIXED LEFT SIDEBAR (250px Desktop) -->
+  <aside id="dashboard-sidebar" aria-label="Business portal navigation" class="fixed inset-y-0 left-0 z-50 w-[250px] bg-surface border-r border-outline flex flex-col justify-between transform -translate-x-full lg:translate-x-0 transition-transform duration-surface-enter ease-surface-enter">
+    <div class="flex flex-col gap-md p-md overflow-y-auto">
+      <div class="flex items-center justify-between gap-sm pb-sm border-b border-outline">
+        <a href="../landing/LeftNoCrumbsLanding.html" class="inline-flex items-center gap-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm">
+          <span class="w-9 h-9 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <i data-lucide="croissant" class="w-5 h-5" aria-hidden="true"></i>
+          </span>
+          <span class="flex flex-col">
+            <span class="font-headline text-label-lg text-on-surface tracking-tight leading-none">LEFT NO CRUMBS</span>
+            <span class="font-body text-label-sm text-primary mt-0.5">BUSINESS PORTAL</span>
+          </span>
+        </a>
+        <button type="button" onclick="closeSidebar()" aria-label="Close sidebar" class="lg:hidden p-1.5 rounded-sm text-on-surface-muted hover:bg-warm-cream">
+          <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <nav class="flex flex-col gap-xs">
+        <a href="../business-dashboard/BusinessDashboard.html" class="flex items-center gap-sm px-3 py-2.5 rounded-md text-on-surface hover:bg-warm-cream font-body text-label-lg transition-colors">
+          <i data-lucide="layout-dashboard" class="w-4 h-4 text-on-surface-muted shrink-0" aria-hidden="true"></i>
+          <span>Dashboard</span>
+        </a>
+        <a href="../manage-listings/ManageFoodListings.html" class="flex items-center gap-sm px-3 py-2.5 rounded-md text-on-surface hover:bg-warm-cream font-body text-label-lg transition-colors">
+          <i data-lucide="utensils" class="w-4 h-4 text-on-surface-muted shrink-0" aria-hidden="true"></i>
+          <span>My Food Listings</span>
+        </a>
+        <a href="../add-food/AddLeftoverFood.html" class="flex items-center gap-sm px-3 py-2.5 rounded-md text-on-surface hover:bg-warm-cream font-body text-label-lg transition-colors">
+          <i data-lucide="plus-circle" class="w-4 h-4 text-on-surface-muted shrink-0" aria-hidden="true"></i>
+          <span>Add Leftover Food</span>
+        </a>
+        <a href="../business-orders/IncomingOrders.html" class="flex items-center gap-sm px-3 py-2.5 rounded-md bg-primary-soft text-primary font-body text-label-lg" aria-current="page">
+          <i data-lucide="shopping-bag" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span>Orders</span>
+        </a>
+        <a href="../manage-listings/ManageFoodListings.html" class="flex items-center gap-sm px-3 py-2.5 rounded-md text-on-surface hover:bg-warm-cream font-body text-label-lg transition-colors">
+          <i data-lucide="boxes" class="w-4 h-4 text-on-surface-muted shrink-0" aria-hidden="true"></i>
+          <span>Inventory</span>
+        </a>
+        <a href="../business-dashboard/BusinessDashboard.html#performance" class="flex items-center gap-sm px-3 py-2.5 rounded-md text-on-surface hover:bg-warm-cream font-body text-label-lg transition-colors">
+          <i data-lucide="bar-chart-3" class="w-4 h-4 text-on-surface-muted shrink-0" aria-hidden="true"></i>
+          <span>Analytics</span>
+        </a>
+        <a href="#profile" class="flex items-center gap-sm px-3 py-2.5 rounded-md text-on-surface hover:bg-warm-cream font-body text-label-lg transition-colors">
+          <i data-lucide="store" class="w-4 h-4 text-on-surface-muted shrink-0" aria-hidden="true"></i>
+          <span>Business Profile</span>
+        </a>
+        <a href="#settings" class="flex items-center gap-sm px-3 py-2.5 rounded-md text-on-surface hover:bg-warm-cream font-body text-label-lg transition-colors">
+          <i data-lucide="settings" class="w-4 h-4 text-on-surface-muted shrink-0" aria-hidden="true"></i>
+          <span>Settings</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="p-md border-t border-outline flex flex-col gap-sm bg-surface">
+      <div class="flex flex-col gap-xs">
+        <a href="#help" class="flex items-center gap-sm px-3 py-2 rounded-md text-on-surface-muted hover:bg-warm-cream hover:text-on-surface font-body text-body-sm transition-colors">
+          <i data-lucide="help-circle" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span>Help &amp; Support</span>
+        </a>
+        <a href="../business-login/BusinessLogin.html" class="flex items-center gap-sm px-3 py-2 rounded-md text-error hover:bg-error-soft font-body text-body-sm transition-colors">
+          <i data-lucide="log-out" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span>Logout</span>
+        </a>
+      </div>
+
+      <div class="p-sm rounded-md bg-warm-cream border border-outline-warm flex items-center gap-sm">
+        <span class="w-9 h-9 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0">
+          <i data-lucide="store" class="w-4 h-4" aria-hidden="true"></i>
+        </span>
+        <div class="min-w-0 flex-1">
+          <p class="font-headline text-label-md text-on-surface truncate">Sweet Crumbs Bakery</p>
+          <p class="font-body text-label-sm text-on-surface-muted truncate">Bakery • Gulberg III</p>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT SHELL -->
+  <div class="lg:pl-[250px] min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- STICKY TOP HEADER -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline px-md md:px-lg lg:px-xl py-md">
+      <div class="max-w-[1200px] mx-auto flex flex-wrap items-center justify-between gap-md">
+        <div class="flex items-center gap-sm">
+          <button type="button" onclick="openSidebar()" aria-label="Open navigation menu" class="lg:hidden w-10 h-10 rounded-md border border-outline flex items-center justify-center hover:bg-warm-cream shrink-0">
+            <i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i>
+          </button>
+          <div>
+            <nav aria-label="Breadcrumb" class="font-body text-label-sm text-on-surface-muted flex flex-wrap items-center gap-1 mb-0.5">
+              <a href="../business-dashboard/BusinessDashboard.html" class="hover:text-primary">Dashboard</a>
+              <span aria-hidden="true">/</span>
+              <a href="../business-orders/IncomingOrders.html" class="hover:text-primary">Orders</a>
+              <span aria-hidden="true">/</span>
+              <span class="text-on-surface">Order Details</span>
+            </nav>
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface leading-tight">Order Details</h1>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-sm">
+          <span id="live-connection-pill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-soft text-on-success-soft font-body text-label-sm">
+            <span class="w-2 h-2 rounded-full bg-success"></span>
+            <span>Live updates connected</span>
+          </span>
+
+          <a href="../business-orders/IncomingOrders.html" aria-label="Notifications" class="relative w-10 h-10 rounded-md border border-outline bg-surface hover:bg-warm-cream flex items-center justify-center">
+            <i data-lucide="bell" class="w-4 h-4 text-on-surface" aria-hidden="true"></i>
+            <span class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-primary text-on-primary font-body text-label-sm flex items-center justify-center tabular-nums">5</span>
+          </a>
+
+          <span class="w-9 h-9 rounded-md bg-primary text-on-primary font-headline text-label-sm flex items-center justify-center" title="Sweet Crumbs Bakery">SC</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 px-md md:px-lg lg:px-xl py-lg">
+      <div class="max-w-[1200px] mx-auto flex flex-col gap-lg">
+
+        <!-- TOP BAR: BACK LINK, ORDER META & STATE SWITCHER -->
+        <div class="flex flex-wrap items-center justify-between gap-md">
+          <div class="flex flex-wrap items-center gap-sm">
+            <a href="../business-orders/IncomingOrders.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-outline bg-surface hover:bg-warm-cream font-body text-label-md text-on-surface transition-colors">
+              <i data-lucide="arrow-left" class="w-4 h-4 text-on-surface-muted" aria-hidden="true"></i>
+              <span>Back to Orders</span>
+            </a>
+            <div class="flex flex-wrap items-center gap-sm pl-1">
+              <span class="font-headline text-title-md text-on-surface tabular-nums">#LNC1024</span>
+              <span id="top-status-badge" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-info-soft text-on-info-soft font-body text-label-sm">New</span>
+              <span class="font-body text-body-sm text-on-surface-muted">• Placed today at 10:15 AM</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-xs min-w-0 max-w-full">
+            <label for="order-state-select" class="font-body text-label-sm text-on-surface-muted shrink-0">State:</label>
+            <select id="order-state-select" onchange="applyOrderState(this.value)" class="min-w-0 max-w-full rounded-md border border-outline bg-surface px-2.5 py-1.5 font-body text-body-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-primary-soft focus:outline-none">
+              <option value="new">New Order (Default)</option>
+              <option value="accepted">Accepted</option>
+              <option value="preparing">Preparing</option>
+              <option value="ready">Ready for Pickup</option>
+              <option value="completed">Completed</option>
+              <option value="rejected">Rejected</option>
+              <option value="cancelled">Cancelled by Customer</option>
+              <option value="conflict">Live: Updated by Another Staff</option>
+              <option value="qty-changed">Live: Item Quantity Changed</option>
+              <option value="connection-lost">WebSocket: Connection Lost</option>
+              <option value="reconnecting">WebSocket: Reconnecting…</option>
+              <option value="restored">WebSocket: Live Updates Restored</option>
+              <option value="loading">Loading Skeleton</option>
+              <option value="error">Error: Unable to Load Order</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- LIVE / STATUS NOTIFICATION BANNER -->
+        <div id="order-banner" role="alert" aria-live="polite" class="hidden"></div>
+
+        <!-- LOADING SKELETON -->
+        <section id="order-loading-view" class="hidden flex-col gap-lg" aria-label="Loading order details">
+          <div class="bg-surface rounded-lg border border-outline p-lg animate-pulse flex flex-col gap-md">
+            <div class="h-5 w-40 bg-surface-muted rounded-sm"></div>
+            <div class="grid grid-cols-5 gap-md">
+              <div class="h-12 bg-surface-muted rounded-md"></div>
+              <div class="h-12 bg-surface-muted rounded-md"></div>
+              <div class="h-12 bg-surface-muted rounded-md"></div>
+              <div class="h-12 bg-surface-muted rounded-md"></div>
+              <div class="h-12 bg-surface-muted rounded-md"></div>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-lg">
+            <div class="lg:col-span-8 bg-surface rounded-lg border border-outline p-lg animate-pulse h-64"></div>
+            <div class="lg:col-span-4 bg-surface rounded-lg border border-outline p-lg animate-pulse h-64"></div>
+          </div>
+        </section>
+
+        <!-- ERROR VIEW -->
+        <section id="order-error-view" class="hidden bg-surface rounded-lg border border-error/30 p-xl text-center flex-col items-center gap-md" aria-label="Order load error">
+          <span class="w-12 h-12 rounded-full bg-error-soft text-error flex items-center justify-center">
+            <i data-lucide="alert-triangle" class="w-6 h-6" aria-hidden="true"></i>
+          </span>
+          <div class="max-w-md">
+            <h2 class="font-headline text-headline-sm text-on-surface">Unable to load order details</h2>
+            <p class="font-body text-body-md text-on-surface-muted mt-1">We couldn&#39;t fetch order #LNC1024 right now. Please check your connection and try again.</p>
+          </div>
+          <button type="button" onclick="applyOrderState(&#39;new&#39;)" class="inline-flex items-center gap-xs px-4 py-2.5 rounded-md bg-primary hover:bg-primary-hover text-on-primary font-body text-label-lg transition-colors">
+            <i data-lucide="refresh-cw" class="w-4 h-4" aria-hidden="true"></i>
+            <span>Retry</span>
+          </button>
+        </section>
+
+        <!-- MAIN ORDER WORKSPACE -->
+        <div id="order-main-view" class="flex flex-col gap-lg">
+
+          <!-- 1. ORDER STATUS TIMELINE CARD -->
+          <section class="bg-surface rounded-lg border border-outline shadow-sm p-md md:p-lg" aria-label="Order status timeline">
+            <div class="flex flex-wrap items-center justify-between gap-sm mb-md">
+              <h2 class="font-headline text-title-md text-on-surface">Order Progress</h2>
+              <span id="timeline-subtitle" class="font-body text-body-sm text-on-surface-muted">Awaiting shop confirmation</span>
+            </div>
+
+            <!-- Standard 5-Stage Horizontal Timeline -->
+            <div id="standard-timeline" class="grid grid-cols-2 sm:grid-cols-5 gap-sm md:gap-md">
+              <!-- Populated by JS -->
+            </div>
+
+            <!-- Terminal Rejected / Cancelled Banner -->
+            <div id="terminal-timeline" class="hidden rounded-md border border-error/30 bg-error-soft p-md flex flex-wrap items-start gap-sm">
+              <span class="w-9 h-9 rounded-md bg-error text-on-error flex items-center justify-center shrink-0">
+                <i data-lucide="x-circle" class="w-5 h-5" aria-hidden="true"></i>
+              </span>
+              <div class="flex-1 min-w-0">
+                <p id="terminal-title" class="font-headline text-title-md text-on-error-soft">Order Rejected</p>
+                <p id="terminal-desc" class="font-body text-body-sm text-on-error-soft mt-0.5">Reason: Items unavailable • Updated at 10:18 AM</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- TWO-COLUMN DETAIL GRID -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-start">
+
+            <!-- LEFT COLUMN (8 Cols): ITEMS, SUMMARY, NOTES, ACTIVITY -->
+            <div class="lg:col-span-8 flex flex-col gap-lg min-w-0">
+
+              <!-- 2. ORDERED FOOD ITEMS CARD -->
+              <section class="bg-surface rounded-lg border border-outline shadow-sm p-md md:p-lg" aria-labelledby="items-heading">
+                <div class="flex flex-wrap items-center justify-between gap-sm pb-md border-b border-outline">
+                  <div>
+                    <h2 id="items-heading" class="font-headline text-title-md text-on-surface">Order Items</h2>
+                    <p id="items-count-subtitle" class="font-body text-body-sm text-on-surface-muted">2 food items • 3 total portions</p>
+                  </div>
+                  <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-warm-cream border border-outline-warm font-body text-label-sm text-on-surface">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5 text-primary" aria-hidden="true"></i>
+                    <span>52% average savings</span>
+                  </span>
+                </div>
+
+                <div id="order-items-list" class="divide-y divide-outline">
+                  <!-- Item 1: Chicken Patties -->
+                  <article class="py-md flex flex-col sm:flex-row sm:items-center justify-between gap-md">
+                    <div class="flex items-start gap-md min-w-0">
+                      <img src="https://lh3.googleusercontent.com/aida/ALJJyrCpcPeEuMl9eidGyiqo9QyjqeTzEByyTOX1KEH-0b4C9drjTCWowT4BbOhN1PaSLvqe62RiIGX1iVjpaZBfGOcgTS1e_o_PrhGljMIL3dc8aWbPMvjk6Vk2SkzUM-ZZzNFBhSBDIBQpTV-335hSgpH-XtJDECAD2QFMpDtpcf_Eaj-5DAxFu9DFhSN_KwC1YSR8aGSkW-zSr_83PaEt_mumO8Ul0dl0z8xphlk1dL-ThihmDvTkdtYHGu5N1D8TeA" alt="Chicken Patties" class="w-16 h-16 rounded-md object-cover border border-outline shrink-0">
+                      <div class="min-w-0">
+                        <div class="flex flex-wrap items-center gap-xs">
+                          <h3 class="font-headline text-title-md text-on-surface">Chicken Patties</h3>
+                          <span class="px-2 py-0.5 rounded-full bg-primary-soft text-on-primary-soft font-body text-label-sm">-50%</span>
+                        </div>
+                        <p class="font-body text-body-sm text-on-surface-muted mt-0.5">
+                          Qty: <strong id="patties-qty" class="text-on-surface tabular-nums">2</strong>
+                          • Orig <span class="line-through tabular-nums">Rs. 300</span> each
+                          • Disc <strong class="text-on-surface tabular-nums">Rs. 150</strong> each
+                        </p>
+                      </div>
+                    </div>
+                    <div class="flex sm:flex-col items-center sm:items-end justify-between gap-1 shrink-0 pl-20 sm:pl-0">
+                      <span class="font-body text-label-sm text-on-surface-muted">Subtotal</span>
+                      <span id="patties-subtotal" class="font-headline text-title-md text-on-surface tabular-nums">Rs. 300</span>
+                    </div>
+                  </article>
+
+                  <!-- Item 2: Chocolate Donut -->
+                  <article class="py-md flex flex-col sm:flex-row sm:items-center justify-between gap-md">
+                    <div class="flex items-start gap-md min-w-0">
+                      <img src="https://lh3.googleusercontent.com/aida/ALJJyrDsTxRp0fBXmjpzkc8H_ZEM96y9xwfUZHP6_kCDVYFAJj-L622J_DukwiopCujvWb7NJaluZccj78cuRaprdT0h-nuq143-qTBG4N-bnkywESfZinBpIzxwgTzwenySYyuUUmucooGaFn7hYufW3BUPuwsYl3C6wVT2Bg5eZW1eA-yrLsgEB87jdMlTwwHzmk0KzOg5PpUt6NAOBcfngbFNqxqNEuzNbaUXEMYAcR6VckAvMrGH6EZ1YXS8m4b-X24" alt="Chocolate Donut" class="w-16 h-16 rounded-md object-cover border border-outline shrink-0">
+                      <div class="min-w-0">
+                        <div class="flex flex-wrap items-center gap-xs">
+                          <h3 class="font-headline text-title-md text-on-surface">Chocolate Donut</h3>
+                          <span class="px-2 py-0.5 rounded-full bg-primary-soft text-on-primary-soft font-body text-label-sm">-60%</span>
+                        </div>
+                        <p class="font-body text-body-sm text-on-surface-muted mt-0.5">
+                          Qty: <strong class="text-on-surface tabular-nums">1</strong>
+                          • Orig <span class="line-through tabular-nums">Rs. 180</span>
+                          • Disc <strong class="text-on-surface tabular-nums">Rs. 72</strong>
+                        </p>
+                      </div>
+                    </div>
+                    <div class="flex sm:flex-col items-center sm:items-end justify-between gap-1 shrink-0 pl-20 sm:pl-0">
+                      <span class="font-body text-label-sm text-on-surface-muted">Subtotal</span>
+                      <span class="font-headline text-title-md text-on-surface tabular-nums">Rs. 72</span>
+                    </div>
+                  </article>
+                </div>
+
+                <!-- 3. ORDER SUMMARY CARD (Inside bottom of Items card for clean visual hierarchy) -->
+                <div class="mt-sm pt-md border-t border-outline bg-warm-cream rounded-md p-md flex flex-col gap-xs">
+                  <div class="flex items-center justify-between gap-sm font-body text-body-sm text-on-surface-muted">
+                    <span>Original total value</span>
+                    <span id="summary-original" class="line-through tabular-nums">Rs. 780</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-sm font-body text-body-sm">
+                    <span class="text-on-surface">Customer savings</span>
+                    <span id="summary-savings" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-success-soft text-on-success-soft font-body text-label-sm tabular-nums">Saved Rs. 408</span>
+                  </div>
+                  <div class="pt-xs mt-xs border-t border-outline-warm flex items-center justify-between gap-sm">
+                    <span class="font-headline text-title-md text-on-surface">Discounted Order Total</span>
+                    <span id="summary-total" class="font-headline text-headline-md text-primary tabular-nums">Rs. 372</span>
+                  </div>
+                </div>
+              </section>
+
+              <!-- 4. CUSTOMER NOTES & INTERNAL SHOP NOTES -->
+              <section class="grid grid-cols-1 xl:grid-cols-2 gap-lg" aria-label="Order notes">
+                <!-- Customer Instructions (Read-only) -->
+                <div class="bg-surface rounded-lg border border-outline shadow-sm p-md md:p-lg flex flex-col gap-sm">
+                  <div class="flex items-center justify-between gap-xs">
+                    <span class="inline-flex items-center gap-1.5 font-headline text-label-md text-on-surface uppercase tracking-wider">
+                      <i data-lucide="message-square" class="w-4 h-4 text-info" aria-hidden="true"></i>
+                      <span>Customer Instructions</span>
+                    </span>
+                    <span class="px-2 py-0.5 rounded-full bg-info-soft text-on-info-soft font-body text-label-sm whitespace-nowrap">From customer</span>
+                  </div>
+                  <div class="rounded-md bg-warm-cream border border-outline-warm p-md flex-1">
+                    <p class="font-body text-body-md text-on-surface">&#34;Please pack the items carefully.&#34;</p>
+                  </div>
+                </div>
+
+                <!-- Internal Shop Notes (Staff-only) -->
+                <div class="bg-surface rounded-lg border border-outline shadow-sm p-md md:p-lg flex flex-col gap-sm">
+                  <div class="flex items-center justify-between gap-xs">
+                    <span class="inline-flex items-center gap-1.5 font-headline text-label-md text-on-surface uppercase tracking-wider">
+                      <i data-lucide="lock" class="w-4 h-4 text-on-surface-muted" aria-hidden="true"></i>
+                      <span>Internal Shop Notes</span>
+                    </span>
+                    <span class="px-2 py-0.5 rounded-full bg-surface-muted text-on-surface-muted font-body text-label-sm whitespace-nowrap">Staff only</span>
+                  </div>
+
+                  <div id="saved-shop-notes" class="flex flex-col gap-xs empty:hidden"></div>
+
+                  <form onsubmit="saveShopNote(event)" class="flex flex-col gap-xs mt-auto">
+                    <label for="shop-note-input" class="sr-only">Internal shop note</label>
+                    <textarea id="shop-note-input" rows="2" placeholder="Add an internal note about this order..." class="w-full rounded-md border border-outline bg-surface px-3 py-2 font-body text-body-sm text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-2 focus:ring-primary-soft focus:outline-none"></textarea>
+                    <div class="flex flex-wrap items-center justify-between gap-sm">
+                      <span class="font-body text-label-sm text-on-surface-muted">Not visible to customer</span>
+                      <button type="submit" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-charcoal hover:bg-on-surface text-on-primary font-body text-label-md whitespace-nowrap shrink-0 transition-colors">
+                        <i data-lucide="save" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                        <span class="whitespace-nowrap">Save Note</span>
+                      </button>
+                    </div>
+                  </form>
+                </div>
+              </section>
+
+              <!-- 5. ORDER ACTIVITY HISTORY -->
+              <section class="bg-surface rounded-lg border border-outline shadow-sm p-md md:p-lg" aria-labelledby="activity-heading">
+                <div class="flex items-center justify-between gap-sm pb-md border-b border-outline">
+                  <h2 id="activity-heading" class="font-headline text-title-md text-on-surface">Order Activity</h2>
+                  <span class="font-body text-label-sm text-on-surface-muted">Automatic audit log</span>
+                </div>
+                <ol id="order-activity-list" class="mt-md flex flex-col gap-md">
+                  <!-- Populated by JS -->
+                </ol>
+              </section>
+
+            </div>
+
+            <!-- RIGHT COLUMN (4 Cols): MANAGE ORDER, CUSTOMER INFO, FULFILMENT -->
+            <div class="lg:col-span-4 flex flex-col gap-lg min-w-0">
+
+              <!-- 6. ORDER ACTION PANEL ("Manage Order") -->
+              <section class="bg-surface rounded-lg border border-outline shadow-sm p-md md:p-lg flex flex-col gap-md" aria-labelledby="manage-heading">
+                <div class="flex items-center justify-between gap-sm">
+                  <h2 id="manage-heading" class="font-headline text-title-md text-on-surface">Manage Order</h2>
+                  <span id="panel-status-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-info-soft text-on-info-soft font-body text-label-sm">New</span>
+                </div>
+                <p id="manage-helper-text" class="font-body text-body-sm text-on-surface-muted text-balance">Review the items and confirm whether Sweet Crumbs Bakery can fulfil this order.</p>
+
+                <div id="manage-actions-container" class="flex flex-col gap-sm">
+                  <!-- Populated dynamically by JS -->
+                </div>
+              </section>
+
+              <!-- 7. CUSTOMER INFORMATION CARD -->
+              <section class="bg-surface rounded-lg border border-outline shadow-sm p-md md:p-lg flex flex-col gap-md" aria-labelledby="customer-heading">
+                <div class="flex flex-wrap items-center justify-between gap-sm">
+                  <h2 id="customer-heading" class="font-headline text-title-md text-on-surface whitespace-nowrap">Customer Information</h2>
+                  <span class="w-8 h-8 rounded-md bg-warm-cream text-primary flex items-center justify-center font-headline text-label-md shrink-0">AK</span>
+                </div>
+
+                <dl class="flex flex-col gap-sm font-body text-body-sm">
+                  <div class="flex items-center justify-between gap-sm py-1 border-b border-outline">
+                    <dt class="text-on-surface-muted">Name</dt>
+                    <dd class="font-medium text-on-surface">Ahmed Khan</dd>
+                  </div>
+                  <div class="flex items-center justify-between gap-sm py-1 border-b border-outline">
+                    <dt class="text-on-surface-muted">Email</dt>
+                    <dd class="text-on-surface truncate">ahmed@example.com</dd>
+                  </div>
+                  <div class="flex items-center justify-between gap-sm py-1 border-b border-outline">
+                    <dt class="text-on-surface-muted">Phone</dt>
+                    <dd class="flex items-center gap-1.5">
+                      <span id="customer-phone" class="font-medium text-on-surface tabular-nums">+92 300 1234567</span>
+                      <button type="button" onclick="copyPhone()" aria-label="Copy phone number" title="Copy phone number" class="p-1 rounded-sm border border-outline hover:bg-warm-cream text-on-surface-muted hover:text-primary transition-colors">
+                        <i data-lucide="copy" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                      </button>
+                    </dd>
+                  </div>
+                  <div class="flex items-center justify-between gap-sm py-1 border-b border-outline">
+                    <dt class="text-on-surface-muted">Order ID</dt>
+                    <dd class="font-medium text-on-surface tabular-nums">#LNC1024</dd>
+                  </div>
+                  <div class="flex items-center justify-between gap-sm py-1">
+                    <dt class="text-on-surface-muted">Order placed</dt>
+                    <dd class="text-on-surface tabular-nums">10:15 AM</dd>
+                  </div>
+                </dl>
+
+                <div class="flex items-center gap-sm">
+                  <a href="tel:+923001234567" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-md border border-outline bg-surface hover:bg-warm-cream font-body text-label-md text-on-surface transition-colors">
+                    <i data-lucide="phone" class="w-4 h-4 text-primary" aria-hidden="true"></i>
+                    <span>Call Customer</span>
+                  </a>
+                  <button type="button" id="copy-feedback-btn" onclick="copyPhone()" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-md border border-outline bg-surface hover:bg-warm-cream font-body text-label-md text-on-surface transition-colors">
+                    <i data-lucide="copy" class="w-4 h-4 text-on-surface-muted" aria-hidden="true"></i>
+                    <span id="copy-btn-label">Copy</span>
+                  </button>
+                </div>
+              </section>
+
+              <!-- 8. FULFILMENT DETAILS CARD -->
+              <section class="bg-surface rounded-lg border border-outline shadow-sm p-md md:p-lg flex flex-col gap-md" aria-labelledby="fulfilment-heading">
+                <div class="flex flex-wrap items-center justify-between gap-sm">
+                  <h2 id="fulfilment-heading" class="font-headline text-title-md text-on-surface whitespace-nowrap">Fulfilment Details</h2>
+                  <div class="inline-flex rounded-md border border-outline p-0.5 bg-surface-muted min-w-0 shrink-0" role="group" aria-label="Fulfilment mode">
+                    <button type="button" id="mode-pickup-btn" onclick="setFulfilmentMode(&#39;pickup&#39;)" class="px-2.5 py-1 rounded-sm font-body text-label-sm bg-surface text-on-surface shadow-sm whitespace-nowrap">Pickup</button>
+                    <button type="button" id="mode-delivery-btn" onclick="setFulfilmentMode(&#39;delivery&#39;)" class="px-2.5 py-1 rounded-sm font-body text-label-sm text-on-surface-muted hover:text-on-surface whitespace-nowrap">Delivery</button>
+                  </div>
+                </div>
+
+                <!-- Pickup View -->
+                <dl id="fulfilment-pickup" class="flex flex-col gap-sm font-body text-body-sm">
+                  <div class="flex items-center justify-between gap-sm py-1 border-b border-outline">
+                    <dt class="text-on-surface-muted">Method</dt>
+                    <dd class="inline-flex items-center gap-1 font-medium text-on-surface">
+                      <i data-lucide="store" class="w-3.5 h-3.5 text-primary" aria-hidden="true"></i>
+                      <span>In-Store Pickup</span>
+                    </dd>
+                  </div>
+                  <div class="flex items-center justify-between gap-sm py-1 border-b border-outline">
+                    <dt class="text-on-surface-muted">Pickup deadline</dt>
+                    <dd class="font-medium text-on-surface tabular-nums">9:00 PM</dd>
+                  </div>
+                  <div class="flex items-center justify-between gap-sm py-1 border-b border-outline">
+                    <dt class="text-on-surface-muted">Shop closing time</dt>
+                    <dd class="text-on-surface tabular-nums">9:00 PM</dd>
+                  </div>
+                  <div class="flex items-center justify-between gap-sm py-1">
+                    <dt class="text-on-surface-muted">Pickup status</dt>
+                    <dd id="pickup-status-text" class="font-medium text-primary">Awaiting customer pickup</dd>
+                  </div>
+                </dl>
+
+                <!-- Delivery View (Adaptable for shops offering delivery) -->
+                <dl id="fulfilment-delivery" class="hidden flex-col gap-sm font-body text-body-sm">
+                  <div class="flex items-center justify-between gap-sm py-1 border-b border-outline">
+                    <dt class="text-on-surface-muted">Method</dt>
+                    <dd class="inline-flex items-center gap-1 font-medium text-on-surface">
+                      <i data-lucide="bike" class="w-3.5 h-3.5 text-primary" aria-hidden="true"></i>
+                      <span>Local Delivery</span>
+                    </dd>
+                  </div>
+                  <div class="py-1 border-b border-outline flex flex-col gap-0.5">
+                    <dt class="text-on-surface-muted">Delivery address</dt>
+                    <dd class="font-medium text-on-surface">House 14, Street 6, Gulberg III, Lahore</dd>
+                  </div>
+                  <div class="py-1 border-b border-outline flex flex-col gap-0.5">
+                    <dt class="text-on-surface-muted">Delivery instructions</dt>
+                    <dd class="text-on-surface">Ring bell at main gate on arrival</dd>
+                  </div>
+                  <div class="flex items-center justify-between gap-sm py-1">
+                    <dt class="text-on-surface-muted">Delivery status</dt>
+                    <dd id="delivery-status-text" class="font-medium text-primary">Awaiting dispatch</dd>
+                  </div>
+                </dl>
+              </section>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- STATUS UPDATE CONFIRMATION MODAL -->
+  <div id="status-modal" class="hidden fixed inset-0 z-50 bg-charcoal/50 flex items-center justify-center p-md" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="w-full max-w-md bg-surface rounded-lg border border-outline shadow-lg p-lg flex flex-col gap-md">
+      <div class="flex items-start justify-between gap-sm">
+        <div class="flex items-center gap-sm">
+          <span id="modal-icon-box" class="w-10 h-10 rounded-md bg-primary-soft text-primary flex items-center justify-center shrink-0">
+            <i data-lucide="check-circle-2" class="w-5 h-5" aria-hidden="true"></i>
+          </span>
+          <div>
+            <h3 id="modal-title" class="font-headline text-title-md text-on-surface">Accept This Order?</h3>
+            <p class="font-body text-label-sm text-on-surface-muted">Order #LNC1024 • Ahmed Khan</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeStatusModal()" aria-label="Close modal" class="p-1.5 rounded-sm text-on-surface-muted hover:bg-warm-cream">
+          <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <p id="modal-description" class="font-body text-body-sm text-on-surface-muted">
+        Confirming will notify the customer that Sweet Crumbs Bakery has accepted their order.
+      </p>
+
+      <!-- Reject Reason Fields (Only visible when rejecting) -->
+      <div id="reject-fields" class="hidden flex-col gap-sm">
+        <div>
+          <label for="reject-reason-select" class="block font-body text-label-md text-on-surface mb-1">Reason for rejection</label>
+          <select id="reject-reason-select" class="w-full rounded-md border border-outline bg-surface px-3 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-primary-soft focus:outline-none">
+            <option value="Items unavailable">Items unavailable</option>
+            <option value="Insufficient stock">Insufficient stock</option>
+            <option value="Unable to fulfil order">Unable to fulfil order</option>
+            <option value="Shop closing soon">Shop closing soon</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="reject-notes-input" class="block font-body text-label-md text-on-surface mb-1">Optional note for customer</label>
+          <textarea id="reject-notes-input" rows="2" placeholder="Add brief details (optional)..." class="w-full rounded-md border border-outline bg-surface px-3 py-2 font-body text-body-sm text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-2 focus:ring-primary-soft focus:outline-none"></textarea>
+        </div>
+      </div>
+
+      <!-- Modal Error Alert -->
+      <div id="modal-error-alert" class="hidden rounded-md border border-error/30 bg-error-soft p-sm flex items-start gap-xs text-on-error-soft font-body text-body-sm" role="alert">
+        <i data-lucide="alert-circle" class="w-4 h-4 text-error shrink-0 mt-0.5" aria-hidden="true"></i>
+        <span>Failed to update order status. Please try again.</span>
+      </div>
+
+      <!-- Optional failure simulation toggle for testing -->
+      <label class="inline-flex items-center gap-2 font-body text-label-sm text-on-surface-muted cursor-pointer select-none">
+        <input id="simulate-failure-checkbox" type="checkbox" class="rounded-sm border-outline text-primary focus:ring-primary-soft">
+        <span>Simulate network failure on confirm</span>
+      </label>
+
+      <div class="flex flex-wrap items-center justify-end gap-sm pt-sm border-t border-outline">
+        <button type="button" id="modal-cancel-btn" onclick="closeStatusModal()" class="px-4 py-2 rounded-md border border-outline bg-surface hover:bg-warm-cream font-body text-label-md text-on-surface transition-colors">
+          Cancel
+        </button>
+        <button type="button" id="modal-confirm-btn" onclick="confirmStatusUpdate()" class="inline-flex items-center gap-xs px-4 py-2 rounded-md bg-primary hover:bg-primary-hover text-on-primary font-body text-label-md transition-colors">
+          <span id="modal-confirm-label">Confirm</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STAGES = [
+      { key: 'new', label: 'Order Placed', defaultTime: '10:15 AM' },
+      { key: 'accepted', label: 'Accepted', defaultTime: '10:18 AM' },
+      { key: 'preparing', label: 'Preparing', defaultTime: '10:22 AM' },
+      { key: 'ready', label: 'Ready for Pickup', defaultTime: '10:40 AM' },
+      { key: 'completed', label: 'Completed', defaultTime: '11:05 AM' }
+    ];
+
+    const STAGE_INDEX = { new: 0, accepted: 1, preparing: 2, ready: 3, completed: 4 };
+
+    let currentStatus = 'new';
+    let pendingAction = null;
+    let fulfilmentMode = 'pickup';
+    let activityLog = [
+      { time: '10:15 AM', icon: 'shopping-bag', tone: 'info', text: 'Customer placed order.' },
+      { time: '10:16 AM', icon: 'bell-ring', tone: 'primary', text: 'New order notification sent to shop.' }
+    ];
+
+    function openSidebar() {
+      document.getElementById('dashboard-sidebar').classList.remove('-translate-x-full');
+      document.getElementById('sidebar-backdrop').classList.remove('hidden');
+    }
+    function closeSidebar() {
+      document.getElementById('dashboard-sidebar').classList.add('-translate-x-full');
+      document.getElementById('sidebar-backdrop').classList.add('hidden');
+    }
+
+    function setConnectionPill(mode) {
+      const pill = document.getElementById('live-connection-pill');
+      if (mode === 'lost') {
+        pill.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-error-soft text-on-error-soft font-body text-label-sm';
+        pill.innerHTML = '<span class="w-2 h-2 rounded-full bg-error"></span><span>Connection lost</span>';
+      } else if (mode === 'reconnecting') {
+        pill.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-warning-soft text-on-warning-soft font-body text-label-sm';
+        pill.innerHTML = '<span class="w-2 h-2 rounded-full bg-warning"></span><span>Reconnecting…</span>';
+      } else if (mode === 'restored') {
+        pill.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-soft text-on-success-soft font-body text-label-sm';
+        pill.innerHTML = '<span class="w-2 h-2 rounded-full bg-success"></span><span>Live updates restored</span>';
+      } else {
+        pill.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-soft text-on-success-soft font-body text-label-sm';
+        pill.innerHTML = '<span class="w-2 h-2 rounded-full bg-success"></span><span>Live updates connected</span>';
+      }
+    }
+
+    function showBanner(type, message) {
+      const banner = document.getElementById('order-banner');
+      if (!message) {
+        banner.className = 'hidden';
+        banner.innerHTML = '';
+        return;
+      }
+      const styles = {
+        success: 'bg-success-soft border-success/30 text-on-success-soft',
+        warning: 'bg-warning-soft border-warning/30 text-on-warning-soft',
+        error: 'bg-error-soft border-error/30 text-on-error-soft',
+        info: 'bg-info-soft border-info/30 text-on-info-soft'
+      };
+      const icons = { success: 'check-circle-2', warning: 'alert-triangle', error: 'wifi-off', info: 'info' };
+      banner.className = `rounded-md border px-md py-sm flex items-center justify-between gap-sm font-body text-body-sm ${styles[type] || styles.info}`;
+      banner.innerHTML = `
+        <div class="flex items-center gap-sm">
+          <i data-lucide="${icons[type] || 'info'}" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span>${message}</span>
+        </div>
+        <button type="button" onclick="showBanner(null, '')" aria-label="Dismiss message" class="p-1 rounded-sm hover:bg-surface/40">
+          <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+      `;
+      lucide.createIcons();
+    }
+
+    function renderBadges() {
+      const map = {
+        new: { label: 'New', cls: 'bg-info-soft text-on-info-soft' },
+        accepted: { label: 'Accepted', cls: 'bg-primary-soft text-on-primary-soft' },
+        preparing: { label: 'Preparing', cls: 'bg-warning-soft text-on-warning-soft' },
+        ready: { label: 'Ready for Pickup', cls: 'bg-success-soft text-on-success-soft' },
+        completed: { label: 'Completed', cls: 'bg-success-soft text-on-success-soft' },
+        rejected: { label: 'Rejected', cls: 'bg-error-soft text-on-error-soft' },
+        cancelled: { label: 'Cancelled', cls: 'bg-error-soft text-on-error-soft' }
+      };
+      const cfg = map[currentStatus] || map.new;
+      ['top-status-badge', 'panel-status-badge'].forEach(id => {
+        const el = document.getElementById(id);
+        el.textContent = cfg.label;
+        el.className = `inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-body text-label-sm ${cfg.cls}`;
+      });
+    }
+
+    function renderTimeline(reasonText) {
+      const std = document.getElementById('standard-timeline');
+      const term = document.getElementById('terminal-timeline');
+      const sub = document.getElementById('timeline-subtitle');
+
+      if (currentStatus === 'rejected' || currentStatus === 'cancelled') {
+        std.classList.add('hidden');
+        term.classList.remove('hidden');
+        const isCancelled = currentStatus === 'cancelled';
+        document.getElementById('terminal-title').textContent = isCancelled ? 'Order Cancelled by Customer' : 'Order Rejected by Shop';
+        document.getElementById('terminal-desc').textContent = reasonText || (isCancelled ? 'Customer cancelled before preparation started • 10:18 AM' : 'Reason: Items unavailable • 10:18 AM');
+        sub.textContent = 'Terminal status — no further actions required';
+        return;
+      }
+
+      std.classList.remove('hidden');
+      term.classList.add('hidden');
+
+      const activeIdx = STAGE_INDEX[currentStatus] ?? 0;
+      const subtitles = {
+        new: 'Awaiting shop confirmation',
+        accepted: 'Accepted — ready to start preparation',
+        preparing: 'Kitchen is preparing items',
+        ready: 'Packed and waiting at pickup counter',
+        completed: 'Order fulfilled and completed'
+      };
+      sub.textContent = subtitles[currentStatus] || '';
+
+      std.innerHTML = STAGES.map((stage, idx) => {
+        const isCompleted = idx < activeIdx || (currentStatus === 'completed' && idx === 4);
+        const isCurrent = idx === activeIdx && currentStatus !== 'completed';
+
+        let circleCls = 'bg-surface-muted text-on-surface-muted border-outline';
+        let icon = 'circle';
+        let cardCls = 'border-outline bg-surface';
+        let timeText = 'Pending';
+
+        if (isCompleted) {
+          circleCls = 'bg-success text-on-primary border-success';
+          icon = 'check';
+          cardCls = 'border-success/30 bg-success-soft/40';
+          timeText = stage.defaultTime;
+        } else if (isCurrent) {
+          circleCls = 'bg-primary text-on-primary border-primary';
+          icon = 'clock';
+          cardCls = 'border-primary bg-primary-soft/50';
+          timeText = 'In progress';
+        }
+
+        return `
+          <div class="rounded-md border p-sm flex flex-col gap-xs ${cardCls}">
+            <div class="flex items-center gap-xs">
+              <span class="w-6 h-6 rounded-full border flex items-center justify-center shrink-0 ${circleCls}">
+                <i data-lucide="${icon}" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              </span>
+              <span class="font-headline text-label-md text-on-surface leading-tight">${stage.label}</span>
+            </div>
+            <span class="font-body text-label-sm text-on-surface-muted pl-8 tabular-nums">${timeText}</span>
+          </div>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    function renderManagePanel(conflictMode) {
+      const container = document.getElementById('manage-actions-container');
+      const helper = document.getElementById('manage-helper-text');
+      const pickupText = document.getElementById('pickup-status-text');
+      const deliveryText = document.getElementById('delivery-status-text');
+
+      if (conflictMode) {
+        helper.textContent = 'This order was just updated to "Preparing" by another staff member. Refresh or continue from the latest status.';
+        container.innerHTML = `
+          <div class="rounded-md border border-warning/30 bg-warning-soft p-sm font-body text-body-sm text-on-warning-soft flex items-start gap-xs">
+            <i data-lucide="users" class="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true"></i>
+            <span>Conflicting transition blocked to prevent duplicate updates.</span>
+          </div>
+          <button type="button" onclick="applyOrderState('preparing')" class="w-full inline-flex items-center justify-center gap-xs px-4 py-2.5 rounded-md bg-primary hover:bg-primary-hover text-on-primary font-body text-label-lg transition-colors">
+            <i data-lucide="refresh-cw" class="w-4 h-4" aria-hidden="true"></i>
+            <span>Sync Latest Status</span>
+          </button>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      const pickupMap = {
+        new: 'Awaiting order acceptance',
+        accepted: 'Confirmed — awaiting preparation',
+        preparing: 'Being prepared for pickup',
+        ready: 'Ready at counter for pickup',
+        completed: 'Picked up by customer',
+        rejected: 'Order rejected',
+        cancelled: 'Cancelled by customer'
+      };
+      const deliveryMap = {
+        new: 'Awaiting order acceptance',
+        accepted: 'Confirmed — awaiting dispatch',
+        preparing: 'Packing for local delivery',
+        ready: 'Out for delivery',
+        completed: 'Delivered to customer',
+        rejected: 'Order rejected',
+        cancelled: 'Cancelled by customer'
+      };
+      pickupText.textContent = pickupMap[currentStatus] || 'Awaiting customer pickup';
+      deliveryText.textContent = deliveryMap[currentStatus] || 'Awaiting dispatch';
+
+      if (currentStatus === 'new') {
+        helper.textContent = 'Review the items and confirm whether Sweet Crumbs Bakery can fulfil this order.';
+        container.innerHTML = `
+          <button type="button" onclick="openStatusModal('accept')" class="w-full inline-flex items-center justify-center gap-xs px-4 py-2.5 rounded-md bg-primary hover:bg-primary-hover text-on-primary font-body text-label-lg transition-colors">
+            <i data-lucide="check" class="w-4 h-4" aria-hidden="true"></i>
+            <span>Accept Order</span>
+          </button>
+          <button type="button" onclick="openStatusModal('reject')" class="w-full inline-flex items-center justify-center gap-xs px-4 py-2.5 rounded-md border border-error text-error bg-surface hover:bg-error-soft font-body text-label-lg transition-colors">
+            <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+            <span>Reject Order</span>
+          </button>
+        `;
+      } else if (currentStatus === 'accepted') {
+        helper.textContent = 'Order accepted. Start preparing the items before the pickup window.';
+        container.innerHTML = `
+          <button type="button" onclick="openStatusModal('prepare')" class="w-full inline-flex items-center justify-center gap-xs px-4 py-2.5 rounded-md bg-primary hover:bg-primary-hover text-on-primary font-body text-label-lg transition-colors">
+            <i data-lucide="chef-hat" class="w-4 h-4" aria-hidden="true"></i>
+            <span>Start Preparing</span>
+          </button>
+        `;
+      } else if (currentStatus === 'preparing') {
+        helper.textContent = 'Let the customer know when their food bag is packed and ready.';
+        container.innerHTML = `
+          <button type="button" onclick="openStatusModal('ready')" class="w-full inline-flex items-center justify-center gap-xs px-4 py-2.5 rounded-md bg-primary hover:bg-primary-hover text-on-primary font-body text-label-lg transition-colors">
+            <i data-lucide="package-check" class="w-4 h-4" aria-hidden="true"></i>
+            <span>Mark as Ready for Pickup</span>
+          </button>
+        `;
+      } else if (currentStatus === 'ready') {
+        helper.textContent = 'Once Ahmed Khan collects the order at the counter, mark it completed.';
+        container.innerHTML = `
+          <button type="button" onclick="openStatusModal('complete')" class="w-full inline-flex items-center justify-center gap-xs px-4 py-2.5 rounded-md bg-success hover:bg-on-success-soft text-on-primary font-body text-label-lg transition-colors">
+            <i data-lucide="check-check" class="w-4 h-4" aria-hidden="true"></i>
+            <span>Mark as Completed</span>
+          </button>
+        `;
+      } else if (currentStatus === 'completed') {
+        helper.textContent = 'This order has been fulfilled and handed over to the customer.';
+        container.innerHTML = `
+          <div class="rounded-md bg-success-soft border border-success/30 p-md flex items-center gap-sm text-on-success-soft">
+            <i data-lucide="check-circle-2" class="w-5 h-5 text-success shrink-0" aria-hidden="true"></i>
+            <div>
+              <p class="font-headline text-label-lg">Order Completed</p>
+              <p class="font-body text-label-sm">Handed over at 11:05 AM</p>
+            </div>
+          </div>
+        `;
+      } else {
+        helper.textContent = 'No further actions are available for this order.';
+        container.innerHTML = `
+          <div class="rounded-md bg-error-soft border border-error/30 p-md flex items-center gap-sm text-on-error-soft">
+            <i data-lucide="x-circle" class="w-5 h-5 text-error shrink-0" aria-hidden="true"></i>
+            <div>
+              <p class="font-headline text-label-lg">${currentStatus === 'cancelled' ? 'Order Cancelled' : 'Order Rejected'}</p>
+              <p class="font-body text-label-sm">Status locked</p>
+            </div>
+          </div>
+        `;
+      }
+      lucide.createIcons();
+    }
+
+    function renderActivity() {
+      const list = document.getElementById('order-activity-list');
+      const toneMap = {
+        info: 'bg-info-soft text-on-info-soft',
+        primary: 'bg-primary-soft text-primary',
+        success: 'bg-success-soft text-on-success-soft',
+        warning: 'bg-warning-soft text-on-warning-soft',
+        error: 'bg-error-soft text-error'
+      };
+      list.innerHTML = activityLog.map(item => `
+        <li class="flex items-start gap-sm">
+          <span class="w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${toneMap[item.tone] || toneMap.info}">
+            <i data-lucide="${item.icon}" class="w-4 h-4" aria-hidden="true"></i>
+          </span>
+          <div class="min-w-0 flex-1 pt-0.5">
+            <p class="font-body text-body-sm text-on-surface">${item.text}</p>
+            <p class="font-body text-label-sm text-on-surface-muted tabular-nums mt-0.5">${item.time}</p>
+          </div>
+        </li>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function setFulfilmentMode(mode) {
+      fulfilmentMode = mode;
+      const pickupEl = document.getElementById('fulfilment-pickup');
+      const deliveryEl = document.getElementById('fulfilment-delivery');
+      const pBtn = document.getElementById('mode-pickup-btn');
+      const dBtn = document.getElementById('mode-delivery-btn');
+      if (mode === 'pickup') {
+        pickupEl.classList.remove('hidden');
+        deliveryEl.classList.add('hidden');
+        pBtn.className = 'px-2.5 py-1 rounded-sm font-body text-label-sm bg-surface text-on-surface shadow-sm';
+        dBtn.className = 'px-2.5 py-1 rounded-sm font-body text-label-sm text-on-surface-muted hover:text-on-surface';
+      } else {
+        pickupEl.classList.add('hidden');
+        deliveryEl.classList.remove('hidden');
+        deliveryEl.classList.add('flex');
+        dBtn.className = 'px-2.5 py-1 rounded-sm font-body text-label-sm bg-surface text-on-surface shadow-sm';
+        pBtn.className = 'px-2.5 py-1 rounded-sm font-body text-label-sm text-on-surface-muted hover:text-on-surface';
+      }
+    }
+
+    function copyPhone() {
+      const phone = '+92 300 1234567';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(phone).catch(() => {});
+      }
+      const label = document.getElementById('copy-btn-label');
+      label.textContent = 'Copied!';
+      setTimeout(() => { label.textContent = 'Copy'; }, 1800);
+    }
+
+    function saveShopNote(e) {
+      e.preventDefault();
+      const input = document.getElementById('shop-note-input');
+      const text = input.value.trim();
+      if (!text) return;
+      const container = document.getElementById('saved-shop-notes');
+      const noteEl = document.createElement('div');
+      noteEl.className = 'rounded-md bg-surface-muted border border-outline px-3 py-2 font-body text-body-sm text-on-surface';
+      noteEl.innerHTML = `<p>${text.replace(/</g, '&lt;')}</p><p class="text-label-sm text-on-surface-muted mt-0.5">Added just now &bull; Staff only</p>`;
+      container.appendChild(noteEl);
+      input.value = '';
+      activityLog.push({ time: 'Just now', icon: 'lock', tone: 'info', text: 'Staff added an internal note.' });
+      renderActivity();
+    }
+
+    function openStatusModal(action) {
+      pendingAction = action;
+      const modal = document.getElementById('status-modal');
+      const title = document.getElementById('modal-title');
+      const desc = document.getElementById('modal-description');
+      const iconBox = document.getElementById('modal-icon-box');
+      const rejectFields = document.getElementById('reject-fields');
+      const confirmBtn = document.getElementById('modal-confirm-btn');
+      const confirmLabel = document.getElementById('modal-confirm-label');
+      document.getElementById('modal-error-alert').classList.add('hidden');
+      document.getElementById('simulate-failure-checkbox').checked = false;
+
+      const configs = {
+        accept: {
+          title: 'Accept This Order?',
+          desc: 'Confirming will notify Ahmed Khan that Sweet Crumbs Bakery has accepted order #LNC1024.',
+          icon: 'check-circle-2',
+          iconCls: 'bg-primary-soft text-primary',
+          btnCls: 'bg-primary hover:bg-primary-hover text-on-primary',
+          label: 'Accept Order',
+          reject: false
+        },
+        prepare: {
+          title: 'Start Preparing?',
+          desc: 'Move order #LNC1024 to Preparing and notify the customer their food is being packed.',
+          icon: 'chef-hat',
+          iconCls: 'bg-warning-soft text-on-warning-soft',
+          btnCls: 'bg-primary hover:bg-primary-hover text-on-primary',
+          label: 'Start Preparing',
+          reject: false
+        },
+        ready: {
+          title: 'Order Ready for Pickup!',
+          desc: 'Notify Ahmed Khan that their order #LNC1024 is ready for collection before 9:00 PM.',
+          icon: 'package-check',
+          iconCls: 'bg-success-soft text-on-success-soft',
+          btnCls: 'bg-primary hover:bg-primary-hover text-on-primary',
+          label: 'Mark Ready for Pickup',
+          reject: false
+        },
+        complete: {
+          title: 'Complete This Order?',
+          desc: 'Confirm that Ahmed Khan has collected all items for order #LNC1024.',
+          icon: 'check-check',
+          iconCls: 'bg-success-soft text-on-success-soft',
+          btnCls: 'bg-success hover:bg-on-success-soft text-on-primary',
+          label: 'Complete Order',
+          reject: false
+        },
+        reject: {
+          title: 'Reject This Order?',
+          desc: 'Select a reason below. The customer will be notified immediately.',
+          icon: 'x-circle',
+          iconCls: 'bg-error-soft text-error',
+          btnCls: 'bg-error hover:bg-on-error-soft text-on-primary',
+          label: 'Reject Order',
+          reject: true
+        }
+      };
+
+      const cfg = configs[action];
+      title.textContent = cfg.title;
+      desc.textContent = cfg.desc;
+      iconBox.className = `w-10 h-10 rounded-md flex items-center justify-center shrink-0 ${cfg.iconCls}`;
+      iconBox.innerHTML = `<i data-lucide="${cfg.icon}" class="w-5 h-5" aria-hidden="true"></i>`;
+      confirmBtn.className = `inline-flex items-center gap-xs px-4 py-2 rounded-md font-body text-label-md transition-colors ${cfg.btnCls}`;
+      confirmLabel.textContent = cfg.label;
+      rejectFields.classList.toggle('hidden', !cfg.reject);
+      rejectFields.classList.toggle('flex', cfg.reject);
+
+      modal.classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeStatusModal() {
+      document.getElementById('status-modal').classList.add('hidden');
+      pendingAction = null;
+    }
+
+    function confirmStatusUpdate() {
+      const confirmBtn = document.getElementById('modal-confirm-btn');
+      const cancelBtn = document.getElementById('modal-cancel-btn');
+      const confirmLabel = document.getElementById('modal-confirm-label');
+      const errorAlert = document.getElementById('modal-error-alert');
+      const shouldFail = document.getElementById('simulate-failure-checkbox').checked;
+
+      errorAlert.classList.add('hidden');
+      confirmBtn.disabled = true;
+      cancelBtn.disabled = true;
+      confirmLabel.textContent = 'Updating order…';
+
+      setTimeout(() => {
+        confirmBtn.disabled = false;
+        cancelBtn.disabled = false;
+
+        if (shouldFail) {
+          confirmLabel.textContent = 'Retry';
+          errorAlert.classList.remove('hidden');
+          return;
+        }
+
+        const nextMap = { accept: 'accepted', prepare: 'preparing', ready: 'ready', complete: 'completed', reject: 'rejected' };
+        const nextStatus = nextMap[pendingAction] || 'new';
+        let reasonText = '';
+
+        if (pendingAction === 'reject') {
+          const reason = document.getElementById('reject-reason-select').value;
+          reasonText = `Reason: ${reason} • Just now`;
+          activityLog.push({ time: 'Just now', icon: 'x-circle', tone: 'error', text: `Order rejected (${reason}).` });
+        } else if (pendingAction === 'accept') {
+          activityLog.push({ time: 'Just now', icon: 'check', tone: 'primary', text: 'Shop accepted order.' });
+        } else if (pendingAction === 'prepare') {
+          activityLog.push({ time: 'Just now', icon: 'chef-hat', tone: 'warning', text: 'Shop started preparing order.' });
+        } else if (pendingAction === 'ready') {
+          activityLog.push({ time: 'Just now', icon: 'package-check', tone: 'success', text: 'Order marked ready for pickup.' });
+        } else if (pendingAction === 'complete') {
+          activityLog.push({ time: 'Just now', icon: 'check-check', tone: 'success', text: 'Order completed and handed over.' });
+        }
+
+        currentStatus = nextStatus;
+        closeStatusModal();
+        renderBadges();
+        renderTimeline(reasonText);
+        renderManagePanel(false);
+        renderActivity();
+        showBanner('success', `Order #LNC1024 updated to ${document.getElementById('top-status-badge').textContent}.`);
+      }, 450);
+    }
+
+    function applyOrderState(state) {
+      const loadingView = document.getElementById('order-loading-view');
+      const errorView = document.getElementById('order-error-view');
+      const mainView = document.getElementById('order-main-view');
+
+      loadingView.classList.add('hidden');
+      loadingView.classList.remove('flex');
+      errorView.classList.add('hidden');
+      errorView.classList.remove('flex');
+      mainView.classList.remove('hidden');
+      setConnectionPill('connected');
+      showBanner(null, '');
+
+      // Reset default item quantity
+      document.getElementById('patties-qty').textContent = '2';
+      document.getElementById('patties-subtotal').textContent = 'Rs. 300';
+      document.getElementById('items-count-subtitle').textContent = '2 food items • 3 total portions';
+      document.getElementById('summary-original').textContent = 'Rs. 780';
+      document.getElementById('summary-savings').textContent = 'Saved Rs. 408';
+      document.getElementById('summary-total').textContent = 'Rs. 372';
+
+      if (state === 'loading') {
+        mainView.classList.add('hidden');
+        loadingView.classList.remove('hidden');
+        loadingView.classList.add('flex');
+        return;
+      }
+      if (state === 'error') {
+        mainView.classList.add('hidden');
+        errorView.classList.remove('hidden');
+        errorView.classList.add('flex');
+        return;
+      }
+
+      if (state === 'connection-lost') {
+        setConnectionPill('lost');
+        showBanner('error', 'Live updates connection lost. Status changes will retry when reconnected.');
+      } else if (state === 'reconnecting') {
+        setConnectionPill('reconnecting');
+        showBanner('warning', 'Reconnecting to live order updates…');
+      } else if (state === 'restored') {
+        setConnectionPill('restored');
+        showBanner('success', 'Live updates restored. Order #LNC1024 is up to date.');
+      } else if (state === 'qty-changed') {
+        document.getElementById('patties-qty').textContent = '3';
+        document.getElementById('patties-subtotal').textContent = 'Rs. 450';
+        document.getElementById('items-count-subtitle').textContent = '2 food items • 4 total portions';
+        document.getElementById('summary-original').textContent = 'Rs. 1,080';
+        document.getElementById('summary-savings').textContent = 'Saved Rs. 558';
+        document.getElementById('summary-total').textContent = 'Rs. 522';
+        showBanner('info', 'Live update: Customer increased Chicken Patties quantity from 2 to 3.');
+      } else if (state === 'conflict') {
+        currentStatus = 'accepted';
+        showBanner('warning', 'Another staff member just updated this order to Preparing.');
+        renderBadges();
+        renderTimeline();
+        renderManagePanel(true);
+        renderActivity();
+        return;
+      } else {
+        currentStatus = state;
+      }
+
+      renderBadges();
+      renderTimeline();
+      renderManagePanel(false);
+      renderActivity();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      applyOrderState('new');
+      lucide.createIcons();
+    });
+  </script>
+
+
+</body></html>

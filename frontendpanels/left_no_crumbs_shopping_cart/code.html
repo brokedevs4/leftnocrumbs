@@ -1,0 +1,847 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Shopping Cart — LEFT NO CRUMBS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C2410C',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#832600',
+        'primary-bright': '#F97316',
+        'on-primary-bright': '#262626',
+        'primary-soft': '#FFEDE8',
+        'on-primary-soft': '#5D1800',
+        'sunny-yellow': '#FACC15',
+        'on-sunny-yellow': '#262626',
+        'yellow-soft': '#FFF0CA',
+        'on-yellow-soft': '#3C2F00',
+        'warm-cream': '#FFF7ED',
+        'on-warm-cream': '#262626',
+        'surface': '#FFFFFF',
+        'on-surface': '#262626',
+        'surface-muted': '#F3F0EF',
+        'on-surface-muted': '#6D6D6D',
+        'charcoal': '#262626',
+        'on-charcoal': '#FFFFFF',
+        'charcoal-muted': '#ADABAA',
+        'outline': '#E4E2E1',
+        'outline-warm': '#E9E1D8',
+        'success': '#16A34A',
+        'on-success': '#002109',
+        'success-soft': '#C5FFC8',
+        'on-success-soft': '#005320',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-soft': '#FFEDEA',
+        'on-error-soft': '#690005',
+        'warning': '#D97706',
+        'on-warning': '#262626',
+        'warning-soft': '#FEF3C7',
+        'on-warning-soft': '#78350F',
+        'info': '#2563EB',
+        'on-info': '#FFFFFF',
+        'info-soft': '#EFF6FF',
+        'on-info-soft': '#1E40AF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        'section': '80px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '800' }],
+        'headline-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-surface-muted text-on-surface font-body antialiased selection:bg-primary-soft selection:text-on-primary-soft" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- 1. STICKY CUSTOMER NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 bg-surface border-b border-outline">
+    <div class="max-w-[1280px] mx-auto px-md md:px-lg lg:px-xl min-h-[76px] flex items-center justify-between gap-md">
+      <!-- Left: Brand Logo -->
+      <a href="../landing/LeftNoCrumbsLanding.html" class="inline-flex items-center gap-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary rounded-sm shrink-0">
+        <span class="w-10 h-10 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0">
+          <i data-lucide="croissant" class="w-5 h-5" aria-hidden="true"></i>
+        </span>
+        <span class="flex flex-col">
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface tracking-tight leading-none">LEFT NO CRUMBS</span>
+          <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-muted mt-0.5">Good food. Less waste.</span>
+        </span>
+      </a>
+
+      <!-- Center: Customer Links -->
+      <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-xl">
+        <a href="../landing/LeftNoCrumbsLanding.html" class="font-body text-label-lg text-on-surface hover:text-primary transition-colors">Home</a>
+        <a href="../explore-deals/ExploreDeals.html" class="font-body text-label-lg text-on-surface hover:text-primary transition-colors">Explore Deals</a>
+        <a href="../landing/LeftNoCrumbsLanding.html#how-it-works" class="font-body text-label-lg text-on-surface hover:text-primary transition-colors">How It Works</a>
+        <a href="../landing/LeftNoCrumbsLanding.html#impact" class="font-body text-label-lg text-on-surface hover:text-primary transition-colors">About Us</a>
+      </nav>
+
+      <!-- Right: Location, Active Cart Icon, Profile Dropdown -->
+      <div class="hidden lg:flex items-center gap-sm shrink-0">
+        <a href="../explore-deals/ExploreDeals.html" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-md border border-outline bg-warm-cream hover:border-primary font-body text-label-md text-on-surface transition-colors">
+          <i data-lucide="map-pin" class="w-4 h-4 text-primary shrink-0" aria-hidden="true"></i>
+          <span class="max-w-[140px] truncate">Gulberg III, Lahore</span>
+        </a>
+
+        <a href="#cart" aria-label="Shopping cart" aria-current="page" class="relative w-10 h-10 rounded-md border border-primary bg-primary-soft text-primary flex items-center justify-center transition-colors">
+          <i data-lucide="shopping-bag" class="w-4 h-4" aria-hidden="true"></i>
+          <span id="cart-count-badge" class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-primary text-on-primary font-body text-label-sm flex items-center justify-center tabular-nums">3</span>
+        </a>
+
+        <div class="relative">
+          <button type="button" id="profile-menu-btn" onclick="toggleProfileDropdown()" aria-expanded="false" aria-haspopup="true" class="inline-flex items-center gap-xs p-1 pr-2 rounded-md border border-outline bg-surface hover:bg-warm-cream transition-colors">
+            <span class="w-8 h-8 rounded-sm bg-primary text-on-primary font-headline text-label-sm flex items-center justify-center">AK</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-on-surface-muted" aria-hidden="true"></i>
+          </button>
+
+          <div id="profile-dropdown" class="hidden absolute right-0 mt-2 w-48 rounded-md bg-surface border border-outline shadow-lg py-1 z-50" role="menu">
+            <div class="px-3 py-2 border-b border-outline">
+              <p class="font-headline text-label-md text-on-surface">Ahmed Khan</p>
+              <p class="font-body text-label-sm text-on-surface-muted truncate">ahmed@example.com</p>
+            </div>
+            <a href="#my-orders" onclick="closeProfileDropdown()" class="flex items-center gap-2 px-3 py-2 font-body text-body-sm text-on-surface hover:bg-warm-cream" role="menuitem">
+              <i data-lucide="receipt" class="w-4 h-4 text-on-surface-muted" aria-hidden="true"></i>
+              <span>My Orders</span>
+            </a>
+            <a href="#my-profile" onclick="closeProfileDropdown()" class="flex items-center gap-2 px-3 py-2 font-body text-body-sm text-on-surface hover:bg-warm-cream" role="menuitem">
+              <i data-lucide="user" class="w-4 h-4 text-on-surface-muted" aria-hidden="true"></i>
+              <span>My Profile</span>
+            </a>
+            <a href="../login/CustomerLogin.html" class="flex items-center gap-2 px-3 py-2 font-body text-body-sm text-error hover:bg-error-soft border-t border-outline" role="menuitem">
+              <i data-lucide="log-out" class="w-4 h-4" aria-hidden="true"></i>
+              <span>Logout</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile / Tablet Right Actions -->
+      <div class="flex lg:hidden items-center gap-xs">
+        <a href="#cart" aria-label="Shopping cart" aria-current="page" class="relative w-10 h-10 rounded-md border border-primary bg-primary-soft text-primary flex items-center justify-center">
+          <i data-lucide="shopping-bag" class="w-4 h-4" aria-hidden="true"></i>
+          <span id="mobile-cart-badge" class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-primary text-on-primary font-body text-label-sm flex items-center justify-center tabular-nums">3</span>
+        </a>
+        <button id="mobile-menu-toggle" type="button" onclick="toggleMobileMenu()" aria-label="Toggle navigation menu" aria-expanded="false" class="w-10 h-10 rounded-md border border-outline bg-surface flex items-center justify-center hover:bg-warm-cream">
+          <i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile / Tablet Collapsible Drawer -->
+    <div id="mobile-nav-drawer" class="hidden lg:hidden border-t border-outline bg-surface px-md py-md">
+      <nav aria-label="Mobile navigation" class="flex flex-col gap-xs mb-md">
+        <a href="../landing/LeftNoCrumbsLanding.html" class="px-sm py-2 rounded-sm font-body text-label-lg text-on-surface hover:bg-warm-cream">Home</a>
+        <a href="../explore-deals/ExploreDeals.html" class="px-sm py-2 rounded-sm font-body text-label-lg text-on-surface hover:bg-warm-cream">Explore Deals</a>
+        <a href="../landing/LeftNoCrumbsLanding.html#how-it-works" class="px-sm py-2 rounded-sm font-body text-label-lg text-on-surface hover:bg-warm-cream">How It Works</a>
+        <a href="../landing/LeftNoCrumbsLanding.html#impact" class="px-sm py-2 rounded-sm font-body text-label-lg text-on-surface hover:bg-warm-cream">About Us</a>
+      </nav>
+      <div class="flex flex-col gap-xs pt-sm border-t border-outline">
+        <a href="#my-orders" class="px-sm py-2 rounded-sm font-body text-body-sm text-on-surface hover:bg-warm-cream">My Orders</a>
+        <a href="#my-profile" class="px-sm py-2 rounded-sm font-body text-body-sm text-on-surface hover:bg-warm-cream">My Profile</a>
+        <a href="../login/CustomerLogin.html" class="px-sm py-2 rounded-sm font-body text-body-sm text-error hover:bg-error-soft">Logout</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="cart" class="py-lg min-h-[calc(1024px-160px)]" data-stitch-vh="min-h-[calc(1024px-160px)]===min-h-[calc(100vh-160px)]">
+    <div class="max-w-[1280px] mx-auto px-md md:px-lg lg:px-xl flex flex-col gap-lg">
+
+      <!-- 2. PAGE HEADER + BREADCRUMB + STATE SWITCHER -->
+      <div class="flex flex-wrap items-end justify-between gap-md">
+        <div>
+          <nav aria-label="Breadcrumb" class="font-body text-body-sm text-on-surface-muted flex items-center gap-1 mb-1">
+            <a href="../landing/LeftNoCrumbsLanding.html" class="hover:text-primary">Home</a>
+            <span aria-hidden="true">/</span>
+            <span class="text-on-surface font-medium">Shopping Cart</span>
+          </nav>
+          <div class="flex flex-wrap items-center gap-sm">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">Your Shopping Cart</h1>
+            <span id="header-item-count" class="px-2.5 py-0.5 rounded-full bg-primary-soft text-on-primary-soft font-body text-label-md tabular-nums">3 items</span>
+          </div>
+          <p class="font-body text-body-md text-on-surface-muted mt-0.5">Review your delicious deals before placing your order.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-sm min-w-0 max-w-full">
+          <span id="ws-status-pill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-soft text-on-success-soft font-body text-label-sm">
+            <span class="w-2 h-2 rounded-full bg-success"></span>
+            <span>Live updates connected</span>
+          </span>
+
+          <div class="flex items-center gap-xs min-w-0 max-w-full">
+            <label for="cart-state-select" class="font-body text-label-sm text-on-surface-muted shrink-0">State:</label>
+            <select id="cart-state-select" onchange="applyCartState(this.value)" class="min-w-0 max-w-full rounded-md border border-outline bg-surface px-2.5 py-1.5 font-body text-body-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-primary-soft focus:outline-none">
+              <option value="live">Cart Loaded (Default)</option>
+              <option value="limited-stock">Stock Limited (Only 2 Left)</option>
+              <option value="qty-exceeds">Live: Requested Qty Exceeds Stock</option>
+              <option value="sold-out">Live: Item Became Sold Out</option>
+              <option value="expired">Live: Item Expired</option>
+              <option value="qty-failed">Error: Quantity Update Failed</option>
+              <option value="empty">Empty Cart</option>
+              <option value="loading">Loading Skeleton</option>
+              <option value="load-error">Error: Failed to Load Cart</option>
+              <option value="network-error">Network Unavailable</option>
+              <option value="ws-lost">WebSocket: Connection Lost</option>
+              <option value="ws-reconnecting">WebSocket: Reconnecting…</option>
+              <option value="ws-restored">WebSocket: Live Updates Restored</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- LIVE / TOAST BANNER -->
+      <div id="cart-banner" role="alert" aria-live="polite" class="hidden"></div>
+
+      <!-- LOADING SKELETON VIEW -->
+      <section id="cart-loading-view" class="hidden grid-cols-1 lg:grid-cols-12 gap-lg" aria-label="Loading shopping cart">
+        <div class="lg:col-span-8 flex flex-col gap-md">
+          <div class="bg-surface rounded-lg border border-outline p-lg animate-pulse h-36"></div>
+          <div class="bg-surface rounded-lg border border-outline p-lg animate-pulse h-36"></div>
+        </div>
+        <div class="lg:col-span-4 bg-surface rounded-lg border border-outline p-lg animate-pulse h-64"></div>
+      </section>
+
+      <!-- ERROR VIEW (Failed to load / Network unavailable) -->
+      <section id="cart-error-view" class="hidden bg-surface rounded-lg border border-outline p-xl text-center flex-col items-center gap-md" aria-label="Cart error">
+        <span class="w-12 h-12 rounded-full bg-error-soft text-error flex items-center justify-center">
+          <i data-lucide="alert-triangle" class="w-6 h-6" aria-hidden="true"></i>
+        </span>
+        <div class="max-w-md">
+          <h2 id="cart-error-title" class="font-headline text-headline-sm text-on-surface">Failed to load cart</h2>
+          <p id="cart-error-desc" class="font-body text-body-md text-on-surface-muted mt-1">We couldn&#39;t load your shopping cart right now. Please try again.</p>
+        </div>
+        <button type="button" onclick="applyCartState(&#39;live&#39;)" class="inline-flex items-center gap-xs px-md py-2.5 rounded-md bg-primary hover:bg-primary-hover text-on-primary font-body text-label-lg transition-colors">
+          <i data-lucide="refresh-cw" class="w-4 h-4" aria-hidden="true"></i>
+          <span>Retry</span>
+        </button>
+      </section>
+
+      <!-- EMPTY CART VIEW -->
+      <section id="cart-empty-view" class="hidden flex-col gap-xl" aria-label="Empty shopping cart">
+        <div class="bg-surface rounded-lg border border-outline shadow-sm p-xl text-center flex flex-col items-center gap-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBsPfc3hXhskqiOwJINpAEvdlxor8IqsNl6E84ocyZGhKM2Y288D596kgmdf1B4jy7f0mTCx8b4AT6FlU8NUN1Yje7pF3Gw7xzpa8vhgVFF2GKSczOc942I8Zh9kjC4BL2utQGH_XE4kUU6P26pRog0hugGUaeD4B050Xh3oFagvaTK6aCSJheadqhxJR3SYH37V1OnzT9RtUM00ZMxDAPqo1L0KYYbkTHyfQb7pUZ3jx0_m9IXhveCPyPz" alt="Left No Crumbs food rescue bag" class="w-32 h-32 rounded-lg object-cover border border-outline-warm">
+          <div class="max-w-md">
+            <h2 class="font-headline text-headline-md text-on-surface">Your Cart Is Empty</h2>
+            <p class="font-body text-body-md text-on-surface-muted mt-1">Looks like you haven&#39;t rescued any food yet. Explore nearby deals and find something delicious.</p>
+          </div>
+          <a href="../explore-deals/ExploreDeals.html" class="inline-flex items-center gap-xs px-lg py-3 rounded-md bg-primary hover:bg-primary-hover text-on-primary font-body text-label-lg transition-colors">
+            <i data-lucide="compass" class="w-4 h-4" aria-hidden="true"></i>
+            <span>Explore Deals</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-md">
+          <h3 class="font-headline text-headline-sm text-on-surface">Popular Deals You Might Like</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-md">
+            <article class="bg-surface rounded-lg border border-outline shadow-sm overflow-hidden flex flex-col justify-between">
+              <div>
+                <div class="relative aspect-[16/10] bg-surface-muted">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrD0zLa8GHnOnC1-krnzhlSL_L01VuuTiaS8ETyu9mjLoCXq7K7p8ZFx3xMwLOBO6oyncMr1Vt3KKtRjY3RWrXIx7NzUIEDxeGKuu2Tup4Z8FNs4I7DwLfmNhrg9GUzsHpDipbQNxgC1wd_tNGW4mgFknzuwiz5F3Cp2p2yIkiGf6duf_ow8Y1AszTH2yCETZKhKk4aceOAXPqKlAILwSDi8KBYHb7PkRMSjBxCvPHJBHHi3hGHJoLR8Xb2yG6H1JnaOtrgj" alt="Butter Croissants" class="w-full h-full object-cover">
+                  <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-primary text-on-primary font-headline text-label-sm">70% OFF</span>
+                </div>
+                <div class="p-md">
+                  <h4 class="font-headline text-title-md text-on-surface">Butter Croissants</h4>
+                  <p class="font-body text-body-sm text-on-surface-muted">Morning Oven</p>
+                  <div class="flex items-baseline gap-xs mt-xs">
+                    <span class="font-headline text-title-md text-primary tabular-nums">Rs. 75</span>
+                    <span class="font-body text-label-sm text-on-surface-muted line-through tabular-nums">Rs. 250</span>
+                  </div>
+                </div>
+              </div>
+              <div class="px-md pb-md">
+                <a href="../food-details/FoodDetails.html" class="block w-full text-center px-3 py-2 rounded-md border border-outline bg-surface hover:bg-warm-cream font-body text-label-md text-on-surface transition-colors">View Deal</a>
+              </div>
+            </article>
+
+            <article class="bg-surface rounded-lg border border-outline shadow-sm overflow-hidden flex flex-col justify-between">
+              <div>
+                <div class="relative aspect-[16/10] bg-surface-muted">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBLlPCRT69cu5EICwjxAa6LRGi9UBsyOOQyh2zO0hNnZaIoIM-G0P4qqHoyjGvMOiEyBvi0Yr4wJNKlAPGLm8LqmhIY58ADyfqcIxU02ljbcBHQMGuYnRgQbcG3rb8p8UNR9YsWvkkR_GGmJYl-DSwFo6lVRjiJAa6GitPZWEpjF_BtvfjyCwe-8o1fSeZ3uJr6_hD-s3v0ICBNrDFpVq7N9bEjpkIUPwU2pW5oZ3j28T-VQfp3z5aMFw" alt="Vegetable Rolls" class="w-full h-full object-cover">
+                  <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-primary text-on-primary font-headline text-label-sm">50% OFF</span>
+                </div>
+                <div class="p-md">
+                  <h4 class="font-headline text-title-md text-on-surface">Vegetable Rolls</h4>
+                  <p class="font-body text-body-sm text-on-surface-muted">Daily Bites Cafe</p>
+                  <div class="flex items-baseline gap-xs mt-xs">
+                    <span class="font-headline text-title-md text-primary tabular-nums">Rs. 100</span>
+                    <span class="font-body text-label-sm text-on-surface-muted line-through tabular-nums">Rs. 200</span>
+                  </div>
+                </div>
+              </div>
+              <div class="px-md pb-md">
+                <a href="../food-details/FoodDetails.html" class="block w-full text-center px-3 py-2 rounded-md border border-outline bg-surface hover:bg-warm-cream font-body text-label-md text-on-surface transition-colors">View Deal</a>
+              </div>
+            </article>
+
+            <article class="bg-surface rounded-lg border border-outline shadow-sm overflow-hidden flex flex-col justify-between">
+              <div>
+                <div class="relative aspect-[16/10] bg-surface-muted">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDsTxRp0fBXmjpzkc8H_ZEM96y9xwfUZHP6_kCDVYFAJj-L622J_DukwiopCujvWb7NJaluZccj78cuRaprdT0h-nuq143-qTBG4N-bnkywESfZinBpIzxwgTzwenySYyuUUmucooGaFn7hYufW3BUPuwsYl3C6wVT2Bg5eZW1eA-yrLsgEB87jdMlTwwHzmk0KzOg5PpUt6NAOBcfngbFNqxqNEuzNbaUXEMYAcR6VckAvMrGH6EZ1YXS8m4b-X24" alt="Chocolate Donuts" class="w-full h-full object-cover">
+                  <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-primary text-on-primary font-headline text-label-sm">60% OFF</span>
+                </div>
+                <div class="p-md">
+                  <h4 class="font-headline text-title-md text-on-surface">Chocolate Donuts</h4>
+                  <p class="font-body text-body-sm text-on-surface-muted">Sugar Studio</p>
+                  <div class="flex items-baseline gap-xs mt-xs">
+                    <span class="font-headline text-title-md text-primary tabular-nums">Rs. 72</span>
+                    <span class="font-body text-label-sm text-on-surface-muted line-through tabular-nums">Rs. 180</span>
+                  </div>
+                </div>
+              </div>
+              <div class="px-md pb-md">
+                <a href="../food-details/FoodDetails.html" class="block w-full text-center px-3 py-2 rounded-md border border-outline bg-surface hover:bg-warm-cream font-body text-label-md text-on-surface transition-colors">View Deal</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- MAIN TWO-COLUMN CART VIEW -->
+      <div id="cart-main-view" class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-start">
+
+        <!-- LEFT COLUMN (8 Cols): GROUPED CART ITEMS + PICKUP INFORMATION -->
+        <div class="lg:col-span-8 flex flex-col gap-lg min-w-0">
+
+          <!-- Grouped Cart Items Container -->
+          <div id="cart-items-container" class="flex flex-col gap-lg">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- PICKUP INFORMATION SECTION -->
+          <section class="bg-surface rounded-lg border border-outline shadow-sm p-md md:p-lg flex flex-col gap-md" aria-labelledby="pickup-info-heading">
+            <div class="flex flex-wrap items-center justify-between gap-sm">
+              <h2 id="pickup-info-heading" class="font-headline text-title-md text-on-surface">Pickup Information</h2>
+              <span class="font-body text-label-sm text-on-surface-muted">Items may come from different shops</span>
+            </div>
+
+            <div class="rounded-md bg-warning-soft border border-warning/30 p-sm flex items-start gap-xs text-on-warning-soft font-body text-body-sm">
+              <i data-lucide="clock" class="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true"></i>
+              <span>Please check each shop&#39;s pickup deadline before placing your order.</span>
+            </div>
+
+            <div id="pickup-shops-list" class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+              <!-- Populated by JS -->
+            </div>
+          </section>
+
+        </div>
+
+        <!-- RIGHT COLUMN (4 Cols): STICKY ORDER SUMMARY -->
+        <aside class="lg:col-span-4 lg:sticky lg:top-24 bg-surface rounded-lg border border-outline shadow-sm p-md md:p-lg flex flex-col gap-md" aria-labelledby="summary-heading">
+          <div class="flex items-center justify-between gap-sm pb-sm border-b border-outline">
+            <h2 id="summary-heading" class="font-headline text-title-md text-on-surface">Order Summary</h2>
+            <span id="summary-savings-badge" class="px-2.5 py-0.5 rounded-full bg-success-soft text-on-success-soft font-body text-label-sm tabular-nums">You saved Rs. 540!</span>
+          </div>
+
+          <dl class="flex flex-col gap-sm font-body text-body-sm">
+            <div class="flex items-center justify-between gap-sm">
+              <dt class="text-on-surface-muted">Original Total</dt>
+              <dd id="summary-original" class="text-on-surface-muted line-through tabular-nums">Rs. 1,000</dd>
+            </div>
+            <div class="flex items-center justify-between gap-sm">
+              <dt class="text-on-surface">Your Savings</dt>
+              <dd id="summary-savings" class="font-medium text-on-success-soft tabular-nums">-Rs. 540</dd>
+            </div>
+            <div class="pt-sm mt-xs border-t border-outline flex items-center justify-between gap-sm">
+              <dt class="font-headline text-title-md text-on-surface">Discounted Food Total</dt>
+              <dd id="summary-total" class="font-headline text-headline-md text-primary tabular-nums">Rs. 460</dd>
+            </div>
+          </dl>
+
+          <div id="checkout-warning-box" class="hidden rounded-md bg-error-soft border border-error/30 p-sm text-on-error-soft font-body text-body-sm">
+            Resolve unavailable items in your cart before continuing to checkout.
+          </div>
+
+          <div class="flex flex-col gap-xs pt-xs">
+            <button type="button" id="checkout-btn" onclick="handleCheckout()" class="w-full inline-flex items-center justify-center gap-xs px-lg py-3 rounded-md bg-primary hover:bg-primary-hover text-on-primary font-headline text-title-md shadow-sm disabled:bg-surface-muted disabled:text-on-surface-muted disabled:cursor-not-allowed transition-colors">
+              <span id="checkout-btn-label">Continue to Checkout</span>
+              <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+            </button>
+            <p class="font-body text-label-sm text-on-surface-muted text-center">Your food deals are subject to availability.</p>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- REMOVE ITEM CONFIRMATION MODAL -->
+  <div id="remove-modal" class="hidden fixed inset-0 z-50 bg-charcoal/50 flex items-center justify-center p-md" role="dialog" aria-modal="true" aria-labelledby="remove-modal-title">
+    <div class="w-full max-w-md bg-surface rounded-lg border border-outline shadow-lg p-lg flex flex-col gap-md">
+      <div class="flex items-start gap-sm">
+        <span class="w-10 h-10 rounded-md bg-error-soft text-error flex items-center justify-center shrink-0">
+          <i data-lucide="trash-2" class="w-5 h-5" aria-hidden="true"></i>
+        </span>
+        <div>
+          <h3 id="remove-modal-title" class="font-headline text-title-md text-on-surface">Remove This Item?</h3>
+          <p id="remove-modal-desc" class="font-body text-body-sm text-on-surface-muted mt-1">Are you sure you want to remove Chicken Patties from your cart?</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-end gap-sm pt-sm border-t border-outline">
+        <button type="button" onclick="closeRemoveModal()" class="px-4 py-2 rounded-md border border-outline bg-surface hover:bg-warm-cream font-body text-label-md text-on-surface transition-colors">Keep Item</button>
+        <button type="button" onclick="confirmRemoveItem()" class="px-4 py-2 rounded-md bg-error hover:bg-on-error-soft text-on-error font-body text-label-md transition-colors">Remove Item</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-charcoal text-on-primary py-xl border-t border-outline">
+    <div class="max-w-[1280px] mx-auto px-md md:px-lg lg:px-xl flex flex-wrap items-center justify-between gap-md">
+      <div class="flex items-center gap-sm">
+        <span class="w-9 h-9 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0">
+          <i data-lucide="croissant" class="w-5 h-5" aria-hidden="true"></i>
+        </span>
+        <div>
+          <p class="font-headline text-title-md">LEFT NO CRUMBS</p>
+          <p class="font-body text-label-sm text-outline">Good food. Less waste.</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-lg font-body text-body-sm text-outline">
+        <a href="../landing/LeftNoCrumbsLanding.html" class="hover:text-on-primary">Home</a>
+        <a href="../explore-deals/ExploreDeals.html" class="hover:text-on-primary">Explore Deals</a>
+        <a href="../business-register/BusinessRegistration.html" class="hover:text-on-primary">Partner With Us</a>
+        <a href="../business-login/BusinessLogin.html" class="hover:text-on-primary">Business Portal</a>
+      </div>
+    </div>
+  </footer>
+
+  <script data-stitch-original-script="43c75093e72dcd86===../../images/deal_chicken_patties.jpg|||bb5f60cebfab15bf===../../images/deal_cake_slice.jpg">
+    const DEFAULT_CART = [
+      {
+        id: 1,
+        name: 'Chicken Patties',
+        business: 'Fresh Oven Bakery',
+        location: 'Gulberg III, Lahore',
+        orig: 300,
+        disc: 150,
+        pct: 50,
+        qty: 2,
+        maxStock: 8,
+        deadline: '9:00 PM',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrCpcPeEuMl9eidGyiqo9QyjqeTzEByyTOX1KEH-0b4C9drjTCWowT4BbOhN1PaSLvqe62RiIGX1iVjpaZBfGOcgTS1e_o_PrhGljMIL3dc8aWbPMvjk6Vk2SkzUM-ZZzNFBhSBDIBQpTV-335hSgpH-XtJDECAD2QFMpDtpcf_Eaj-5DAxFu9DFhSN_KwC1YSR8aGSkW-zSr_83PaEt_mumO8Ul0dl0z8xphlk1dL-ThihmDvTkdtYHGu5N1D8TeA',
+        status: 'available'
+      },
+      {
+        id: 2,
+        name: 'Chocolate Cake Slice',
+        business: 'Sweet Cravings',
+        location: 'Gulberg III, Lahore',
+        orig: 400,
+        disc: 160,
+        pct: 60,
+        qty: 1,
+        maxStock: 5,
+        deadline: '8:30 PM',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrDSHIZMW4FN7uKagtBphjyEPBAdSdbVQswK-XsFHSJnSt6iuf6ISEUhgpsrkiB363aqAmweNa3e0ZpAjPwV2fSGyDVl_ozMk6lYIAIa6f_h6hx0pw4XskFuUJ-zagIwxzB8NXGwpbVoU4qYJrmnOu683ZJoHtcTQK6n1EyfgG3qEX_NTEuPQApZ3qVcwCar42e9mGBLRXb-BjrhbMBwGueOvEIDIQa9TudwLRDKvF5ji-EmefR__pLwKw',
+        status: 'available'
+      }
+    ];
+
+    let cartItems = JSON.parse(JSON.stringify(DEFAULT_CART));
+    let pendingRemoveId = null;
+    let simulateQtyFail = false;
+
+    function toggleMobileMenu() {
+      const drawer = document.getElementById('mobile-nav-drawer');
+      const btn = document.getElementById('mobile-menu-toggle');
+      const isHidden = drawer.classList.toggle('hidden');
+      btn.setAttribute('aria-expanded', String(!isHidden));
+    }
+
+    function toggleProfileDropdown() {
+      const dd = document.getElementById('profile-dropdown');
+      const btn = document.getElementById('profile-menu-btn');
+      const isHidden = dd.classList.toggle('hidden');
+      btn.setAttribute('aria-expanded', String(!isHidden));
+    }
+    function closeProfileDropdown() {
+      document.getElementById('profile-dropdown').classList.add('hidden');
+      document.getElementById('profile-menu-btn').setAttribute('aria-expanded', 'false');
+    }
+
+    function setWsPill(mode) {
+      const pill = document.getElementById('ws-status-pill');
+      if (mode === 'lost') {
+        pill.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-error-soft text-on-error-soft font-body text-label-sm';
+        pill.innerHTML = '<span class="w-2 h-2 rounded-full bg-error"></span><span>Connection lost</span>';
+      } else if (mode === 'reconnecting') {
+        pill.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-warning-soft text-on-warning-soft font-body text-label-sm';
+        pill.innerHTML = '<span class="w-2 h-2 rounded-full bg-warning"></span><span>Reconnecting…</span>';
+      } else if (mode === 'restored') {
+        pill.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-soft text-on-success-soft font-body text-label-sm';
+        pill.innerHTML = '<span class="w-2 h-2 rounded-full bg-success"></span><span>Live updates restored</span>';
+      } else {
+        pill.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-soft text-on-success-soft font-body text-label-sm';
+        pill.innerHTML = '<span class="w-2 h-2 rounded-full bg-success"></span><span>Live updates connected</span>';
+      }
+    }
+
+    function showBanner(type, message) {
+      const banner = document.getElementById('cart-banner');
+      if (!message) {
+        banner.className = 'hidden';
+        banner.innerHTML = '';
+        return;
+      }
+      const styles = {
+        success: 'bg-success-soft border-success/30 text-on-success-soft',
+        warning: 'bg-warning-soft border-warning/30 text-on-warning-soft',
+        error: 'bg-error-soft border-error/30 text-on-error-soft',
+        info: 'bg-info-soft border-info/30 text-on-info-soft'
+      };
+      const icons = { success: 'check-circle-2', warning: 'alert-triangle', error: 'alert-circle', info: 'info' };
+      banner.className = `rounded-md border px-md py-sm flex items-center justify-between gap-sm font-body text-body-sm ${styles[type] || styles.info}`;
+      banner.innerHTML = `
+        <div class="flex items-center gap-sm">
+          <i data-lucide="${icons[type] || 'info'}" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span>${message}</span>
+        </div>
+        <button type="button" onclick="showBanner(null, '')" aria-label="Dismiss message" class="p-1 rounded-sm hover:bg-surface/40">
+          <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+      `;
+      lucide.createIcons();
+    }
+
+    function renderCart() {
+      const container = document.getElementById('cart-items-container');
+      const pickupList = document.getElementById('pickup-shops-list');
+      const mainView = document.getElementById('cart-main-view');
+      const emptyView = document.getElementById('cart-empty-view');
+
+      const totalQty = cartItems.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('cart-count-badge').textContent = totalQty;
+      document.getElementById('mobile-cart-badge').textContent = totalQty;
+      document.getElementById('header-item-count').textContent = `${totalQty} item${totalQty === 1 ? '' : 's'}`;
+
+      if (cartItems.length === 0) {
+        mainView.classList.add('hidden');
+        emptyView.classList.remove('hidden');
+        emptyView.classList.add('flex');
+        return;
+      }
+
+      emptyView.classList.add('hidden');
+      emptyView.classList.remove('flex');
+      mainView.classList.remove('hidden');
+
+      // Group items by business
+      const groups = {};
+      cartItems.forEach(item => {
+        if (!groups[item.business]) groups[item.business] = [];
+        groups[item.business].push(item);
+      });
+
+      container.innerHTML = Object.entries(groups).map(([business, items]) => `
+        <section class="bg-surface rounded-lg border border-outline shadow-sm overflow-hidden" aria-label="${business} items">
+          <div class="px-md md:px-lg py-sm bg-warm-cream border-b border-outline-warm flex flex-wrap items-center justify-between gap-sm">
+            <div class="flex items-center gap-xs">
+              <i data-lucide="store" class="w-4 h-4 text-primary" aria-hidden="true"></i>
+              <h2 class="font-headline text-title-md text-on-surface">${business}</h2>
+            </div>
+            <span class="font-body text-label-sm text-on-surface-muted">Pickup before ${items[0].deadline}</span>
+          </div>
+
+          <div class="divide-y divide-outline">
+            ${items.map(item => {
+              const isUnavailable = item.status === 'sold-out' || item.status === 'expired';
+              const exceeds = item.status === 'exceeds' || item.qty > item.maxStock;
+              const stockMsg = item.status === 'sold-out'
+                ? 'This item is now sold out.'
+                : item.status === 'expired'
+                  ? 'Pickup window has expired.'
+                  : exceeds
+                    ? `Requested quantity (${item.qty}) exceeds latest stock (${item.maxStock} left).`
+                    : item.maxStock <= 3
+                      ? `Only ${item.maxStock} pieces available.`
+                      : '';
+
+              return `
+                <article class="p-md md:p-lg flex flex-col sm:flex-row gap-md ${isUnavailable ? 'bg-error-soft/40' : ''}">
+                  <img src="${item.img}" alt="${item.name}" class="w-24 h-24 rounded-md object-cover border border-outline shrink-0">
+
+                  <div class="flex-1 min-w-0 flex flex-col justify-between gap-sm">
+                    <div class="flex flex-wrap items-start justify-between gap-sm">
+                      <div>
+                        <div class="flex flex-wrap items-center gap-xs">
+                          <h3 class="font-headline text-title-md text-on-surface">${item.name}</h3>
+                          <span class="px-2 py-0.5 rounded-full bg-primary-soft text-on-primary-soft font-headline text-label-sm">${item.pct}% OFF</span>
+                        </div>
+                        <p class="font-body text-body-sm text-on-surface-muted mt-0.5">
+                          <span class="line-through tabular-nums">Rs. ${item.orig}</span>
+                          <strong class="text-primary tabular-nums ml-1">Rs. ${item.disc} each</strong>
+                          &bull; Pickup before ${item.deadline}
+                        </p>
+                      </div>
+                      <div class="text-left sm:text-right">
+                        <span class="font-body text-label-sm text-on-surface-muted block">Subtotal</span>
+                        <span class="font-headline text-title-md text-on-surface tabular-nums">Rs. ${item.disc * item.qty}</span>
+                      </div>
+                    </div>
+
+                    ${stockMsg ? `
+                      <div class="rounded-md px-3 py-1.5 font-body text-label-sm flex items-center justify-between gap-sm ${isUnavailable || exceeds ? 'bg-error-soft text-on-error-soft border border-error/30' : 'bg-warning-soft text-on-warning-soft border border-warning/30'}">
+                        <span>${stockMsg}</span>
+                        ${exceeds && !isUnavailable ? `<button type="button" onclick="clampItemQty(${item.id})" class="underline font-medium shrink-0">Update to ${item.maxStock}</button>` : ''}
+                      </div>
+                    ` : ''}
+
+                    <div class="flex flex-wrap items-center justify-between gap-sm pt-xs">
+                      <div class="inline-flex items-center rounded-md border border-outline bg-surface">
+                        <button
+                          type="button"
+                          onclick="updateQty(${item.id}, -1)"
+                          aria-label="Decrease ${item.name} quantity"
+                          ${item.qty <= 1 || isUnavailable ? 'disabled' : ''}
+                          class="w-9 h-9 flex items-center justify-center text-on-surface hover:bg-warm-cream disabled:opacity-40 disabled:cursor-not-allowed rounded-l-md"
+                        >
+                          <i data-lucide="minus" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                        </button>
+                        <span class="w-10 text-center font-headline text-label-lg text-on-surface tabular-nums">${item.qty}</span>
+                        <button
+                          type="button"
+                          onclick="updateQty(${item.id}, 1)"
+                          aria-label="Increase ${item.name} quantity"
+                          ${item.qty >= item.maxStock || isUnavailable ? 'disabled' : ''}
+                          class="w-9 h-9 flex items-center justify-center text-on-surface hover:bg-warm-cream disabled:opacity-40 disabled:cursor-not-allowed rounded-r-md"
+                        >
+                          <i data-lucide="plus" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                        </button>
+                      </div>
+
+                      <button type="button" onclick="openRemoveModal(${item.id})" class="inline-flex items-center gap-1 font-body text-label-md text-error hover:underline">
+                        <i data-lucide="trash-2" class="w-4 h-4" aria-hidden="true"></i>
+                        <span>Remove</span>
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              `;
+            }).join('')}
+          </div>
+        </section>
+      `).join('');
+
+      pickupList.innerHTML = Object.entries(groups).map(([business, items]) => `
+        <div class="rounded-md border border-outline bg-warm-cream p-md flex flex-col gap-1">
+          <p class="font-headline text-label-lg text-on-surface">${business}</p>
+          <p class="font-body text-body-sm text-primary font-medium">Pickup deadline: ${items[0].deadline}</p>
+          <p class="font-body text-label-sm text-on-surface-muted">${items[0].location}</p>
+        </div>
+      `).join('');
+
+      // Totals
+      const origTotal = cartItems.reduce((s, i) => s + i.orig * i.qty, 0);
+      const discTotal = cartItems.reduce((s, i) => s + i.disc * i.qty, 0);
+      const savings = origTotal - discTotal;
+
+      document.getElementById('summary-original').textContent = `Rs. ${origTotal.toLocaleString()}`;
+      document.getElementById('summary-savings').textContent = `-Rs. ${savings.toLocaleString()}`;
+      document.getElementById('summary-savings-badge').textContent = `You saved Rs. ${savings.toLocaleString()}!`;
+      document.getElementById('summary-total').textContent = `Rs. ${discTotal.toLocaleString()}`;
+
+      const hasInvalid = cartItems.some(i => i.status === 'sold-out' || i.status === 'expired' || i.status === 'exceeds' || i.qty > i.maxStock);
+      document.getElementById('checkout-btn').disabled = hasInvalid || cartItems.length === 0;
+      document.getElementById('checkout-warning-box').classList.toggle('hidden', !hasInvalid);
+
+      lucide.createIcons();
+    }
+
+    function updateQty(id, delta) {
+      if (simulateQtyFail) {
+        showBanner('error', 'Quantity update failed. Please check your connection and try again.');
+        return;
+      }
+      const item = cartItems.find(i => i.id === id);
+      if (!item) return;
+      const next = item.qty + delta;
+      if (next < 1 || next > item.maxStock) return;
+      item.qty = next;
+      item.status = 'available';
+      showBanner('success', 'Cart successfully updated.');
+      renderCart();
+    }
+
+    function clampItemQty(id) {
+      const item = cartItems.find(i => i.id === id);
+      if (!item) return;
+      item.qty = item.maxStock;
+      item.status = 'available';
+      showBanner('success', `Updated ${item.name} quantity to ${item.maxStock}.`);
+      renderCart();
+    }
+
+    function openRemoveModal(id) {
+      const item = cartItems.find(i => i.id === id);
+      if (!item) return;
+      pendingRemoveId = id;
+      document.getElementById('remove-modal-desc').textContent = `Are you sure you want to remove ${item.name} from your cart?`;
+      document.getElementById('remove-modal').classList.remove('hidden');
+    }
+
+    function closeRemoveModal() {
+      pendingRemoveId = null;
+      document.getElementById('remove-modal').classList.add('hidden');
+    }
+
+    function confirmRemoveItem() {
+      const item = cartItems.find(i => i.id === pendingRemoveId);
+      cartItems = cartItems.filter(i => i.id !== pendingRemoveId);
+      closeRemoveModal();
+      showBanner('success', item ? `${item.name} removed from your cart.` : 'Cart item removed.');
+      renderCart();
+    }
+
+    function handleCheckout() {
+      const btn = document.getElementById('checkout-btn');
+      const label = document.getElementById('checkout-btn-label');
+      btn.disabled = true;
+      label.textContent = 'Checking availability…';
+      setTimeout(() => {
+        btn.disabled = false;
+        label.textContent = 'Continue to Checkout';
+        showBanner('success', 'All items verified! Proceeding to pickup checkout…');
+      }, 450);
+    }
+
+    function applyCartState(state) {
+      cartItems = JSON.parse(JSON.stringify(DEFAULT_CART));
+      simulateQtyFail = false;
+
+      const loading = document.getElementById('cart-loading-view');
+      const errorView = document.getElementById('cart-error-view');
+      const emptyView = document.getElementById('cart-empty-view');
+      const mainView = document.getElementById('cart-main-view');
+
+      loading.classList.add('hidden');
+      loading.classList.remove('grid');
+      errorView.classList.add('hidden');
+      errorView.classList.remove('flex');
+      emptyView.classList.add('hidden');
+      emptyView.classList.remove('flex');
+      mainView.classList.remove('hidden');
+      setWsPill('connected');
+      showBanner(null, '');
+
+      if (state === 'loading') {
+        mainView.classList.add('hidden');
+        loading.classList.remove('hidden');
+        loading.classList.add('grid');
+        return;
+      }
+      if (state === 'load-error' || state === 'network-error') {
+        mainView.classList.add('hidden');
+        errorView.classList.remove('hidden');
+        errorView.classList.add('flex');
+        document.getElementById('cart-error-title').textContent = state === 'load-error' ? 'Failed to load cart' : 'Network unavailable';
+        document.getElementById('cart-error-desc').textContent = state === 'load-error'
+          ? "We couldn't load your shopping cart right now. Please try again."
+          : 'You appear to be offline. Check your connection and retry.';
+        return;
+      }
+      if (state === 'empty') {
+        cartItems = [];
+      } else if (state === 'limited-stock') {
+        cartItems[0].maxStock = 2;
+      } else if (state === 'qty-exceeds') {
+        cartItems[0].qty = 3;
+        cartItems[0].maxStock = 2;
+        cartItems[0].status = 'exceeds';
+        showBanner('warning', 'Chicken Patties stock decreased. Please update quantity or remove item.');
+      } else if (state === 'sold-out') {
+        cartItems[1].maxStock = 0;
+        cartItems[1].status = 'sold-out';
+        showBanner('error', 'Chocolate Cake Slice just sold out. Remove it to continue to checkout.');
+      } else if (state === 'expired') {
+        cartItems[1].status = 'expired';
+        showBanner('error', 'Chocolate Cake Slice pickup window has expired. Remove it to continue.');
+      } else if (state === 'qty-failed') {
+        simulateQtyFail = true;
+        showBanner('error', 'Quantity update failed. Click + or - to preview the error state.');
+      } else if (state === 'ws-lost') {
+        setWsPill('lost');
+        showBanner('error', 'Live updates connection lost. Stock will be re-verified at checkout.');
+      } else if (state === 'ws-reconnecting') {
+        setWsPill('reconnecting');
+        showBanner('warning', 'Reconnecting to live inventory updates…');
+      } else if (state === 'ws-restored') {
+        setWsPill('restored');
+        showBanner('success', 'Live updates restored. Your cart items are up to date.');
+      }
+
+      renderCart();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      applyCartState('live');
+      lucide.createIcons();
+    });
+  </script>
+
+
+</body></html>

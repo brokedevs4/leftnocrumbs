@@ -1,0 +1,25 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: "DM Sans", sans-serif;
+  color: #262626;
+  background: #FFFFFF;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; min-width: 320px; min-height: 100vh; }
+button, input, textarea, select { font: inherit; }
+button, a { transition: 150ms ease-out; }
+.font-headline { font-family: "Manrope", sans-serif; }
+.tabular-nums { font-variant-numeric: tabular-nums; }
+.container-app { max-width: 1280px; margin: 0 auto; padding-inline: 16px; }
+@media (min-width: 768px) { .container-app { padding-inline: 24px; } }
+@media (min-width: 1024px) { .container-app { padding-inline: 32px; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
