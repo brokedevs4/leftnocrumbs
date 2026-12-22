@@ -6,6 +6,7 @@ import { useAuth } from '../../context/AuthContext'
 import { mockDeals } from '../../mockData'
 import { getMockOrders, subscribeToMockOrders } from '../../mockOrderStore'
 import { apiRequest } from '../../api/client'
+import { formatTimeRemaining, isDealExpired, useNow } from '../../utils/expiry'
 
 export default function BusinessDashboard() {
   const [stats, setStats] = useState({ todayOrders: 8, revenue: 2896, mealsSaved: 42 })
@@ -14,6 +15,8 @@ export default function BusinessDashboard() {
   const [apiError, setApiError] = useState('')
   const { user } = useAuth()
   const userKey = user?.id || user?._id || user?.email
+  const now = useNow(10000)
+  const activeListings = listings.filter((deal) => !isDealExpired(deal, now))
 
   useEffect(() => {
     let active = true
@@ -90,14 +93,22 @@ export default function BusinessDashboard() {
           <Link to="/business/listings" className="text-sm font-semibold text-primary">Manage listings</Link>
         </div>
         <div className="grid gap-4 p-5 md:grid-cols-2">
-          {listings.map((deal) => (
-            <article key={deal.id} className="flex items-center gap-4 rounded-md border border-outline p-3">
-              <img src={deal.imageUrl} alt={deal.title} className="h-16 w-16 rounded-md object-cover"/>
-              <div className="min-w-0 flex-1"><h3 className="truncate font-semibold">{deal.title}</h3><p className="text-sm text-neutral-500">{deal.quantity} left · Rs. {deal.discountedPrice}</p></div>
-              <StatusBadge status="active"/>
-            </article>
-          ))}
-          {listings.length === 0 && <p className="text-sm text-neutral-500">No active listings right now.</p>}
+          {activeListings.map((deal) => {
+            const expiryInfo = deal.expiresAt ? formatTimeRemaining(deal.expiresAt, now) : null
+            return (
+              <article key={deal.id} className="flex items-center gap-4 rounded-md border border-outline p-3">
+                <img src={deal.imageUrl} alt={deal.title} className="h-16 w-16 rounded-md object-cover"/>
+                <div className="min-w-0 flex-1">
+                  <h3 className="truncate font-semibold">{deal.title}</h3>
+                  <p className="text-sm text-neutral-500">
+                    {deal.quantity} left · Rs. {deal.discountedPrice}{expiryInfo ? ` · ${expiryInfo.label}` : ''}
+                  </p>
+                </div>
+                <StatusBadge status="active"/>
+              </article>
+            )
+          })}
+          {activeListings.length === 0 && <p className="text-sm text-neutral-500">No active listings right now.</p>}
         </div>
       </section>
     </div>

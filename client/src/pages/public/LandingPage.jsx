@@ -6,12 +6,14 @@ import Footer from '../../components/Footer'
 import DealCard from '../../components/DealCard'
 import { mockDeals } from '../../mockData'
 import { apiRequest } from '../../api/client'
+import { isDealExpired, useNow } from '../../utils/expiry'
 
 export default function LandingPage() {
   const [area,setArea] = useState('')
   const [locationMessage,setLocationMessage] = useState('')
   const [featuredDeals,setFeaturedDeals] = useState([])
   const navigate = useNavigate()
+  const now = useNow(10000)
 
   useEffect(() => {
     let active = true
@@ -24,6 +26,8 @@ export default function LandingPage() {
       })
     return () => { active = false }
   }, [])
+
+  const activeFeaturedDeals = featuredDeals.filter((deal) => !isDealExpired(deal, now))
 
   const useLocation = () => {
     if (!navigator.geolocation) { setLocationMessage('Location is unavailable. Enter your area manually below.'); return }
@@ -89,7 +93,7 @@ export default function LandingPage() {
         <section id="deals" className="py-16 border-t border-outline">
           <div className="container-app">
             <div className="flex items-end justify-between mb-8"><div><h2 className="font-headline text-[28px] md:text-[40px] font-bold">Deals worth grabbing.</h2><p className="mt-2 text-lg text-neutral-600">Great food. Smaller prices. Less waste.</p></div></div>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">{featuredDeals.slice(0,4).map(deal=><DealCard key={deal.id} deal={deal}/>)}</div>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">{activeFeaturedDeals.slice(0,4).map(deal=><DealCard key={deal.id} deal={deal}/>)}</div>
           </div>
         </section>
       </main>

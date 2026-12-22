@@ -1,35 +1,42 @@
 const crypto = require('node:crypto')
 const express = require('express')
-const bcrypt = require('bcryptjs')
-const jwt = require('jsonwebtoken')
 const mongoose = require('mongoose')
+const Stripe = require('stripe')
 const FoodListing = require('../models/FoodListing')
 const Notification = require('../models/Notification')
 const Order = require('../models/Order')
 const User = require('../models/User')
 const { protect, requireRole } = require('../middleware/auth')
+const { isPlaceholder } = require('../utils/sendEmail')
+const { deleteExpiredListings } = require('../jobs/expireListings')
 
 const router = express.Router()
 const asyncRoute = (handler) => (req, res, next) => Promise.resolve(handler(req, res, next)).catch(next)
 const fail = (status, message) => Object.assign(new Error(message), { status })
 const isValidId = (id) => mongoose.Types.ObjectId.isValid(id)
 
-function publicUser(user) {
-  const data = user.toObject ? user.toObject() : { ...user }
-  delete data.passwordHash
-  data.id = String(data._id)
-  data._id = String(data._id)
-  data.favourites = (data.favourites || []).map((id) => String(id._id || id))
-  return data
-}
-
 function formatPickupDeadline(value) {
   if (!value) return ''
-  return new Intl.DateTimeFormat('en-PK', {
+  const date = new Date(value)
+  if (Number.isNaN(date.getTime())) return ''
+  const dayKey = (d) => new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Karachi',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(d)
+  const timeText = new Intl.DateTimeFormat('en-PK', {
     timeZone: 'Asia/Karachi',
     hour: 'numeric',
     minute: '2-digit',
-  }).format(new Date(value))
+  }).format(date)
+  if (dayKey(date) === dayKey(new Date())) return timeText
+  const dateText = new Intl.DateTimeFormat('en-PK', {
+    timeZone: 'Asia/Karachi',
+    month: 'short',
+    day: 'numeric',
+  }).format(date)
+  return `${dateText}, ${timeText}`
 }
 
 function dealDto(listing) {
@@ -41,6 +48,8 @@ function dealDto(listing) {
   const businessId = business?._id || data.businessId
   const profile = business?.businessProfile || {}
   const id = String(data._id || data.id)
+  const rawDeadline = data.pickupDeadline ? new Date(data.pickupDeadline) : null
+  const validDeadline = rawDeadline && !Number.isNaN(rawDeadline.getTime()) ? rawDeadline : null
 
   return {
     ...data,
@@ -52,7 +61,8 @@ function dealDto(listing) {
     rating: profile.avgRating || data.rating || 0,
     ratingCount: profile.ratingCount || data.ratingCount || 0,
     distance: data.distance || 'Nearby',
-    pickupDeadline: formatPickupDeadline(data.pickupDeadline) || data.pickupDeadline,
+    expiresAt: validDeadline ? validDeadline.toISOString() : (data.expiresAt || null),
+    pickupDeadline: validDeadline ? formatPickupDeadline(validDeadline) : data.pickupDeadline,
   }
 }
 
@@ -79,9 +89,12 @@ function orderDto(order, business = null, customer = null) {
   }
 }
 
-function parsePickupDeadline(value) {
-  if (typeof value === 'string' && /^\d{1,2}:\d{2}$/.test(value)) {
-    const [hour, minute] = value.split(':').map(Number)
+function parsePickupDeadline(value, { requireFuture = true } = {}) {
+  if (value === undefined || value === null || String(value).trim() === '') {
+    throw fail(400, 'Expiry date and time is required.')
+  }
+  if (typeof value === 'string' && /^\d{1,2}:\d{2}$/.test(value.trim())) {
+    const [hour, minute] = value.trim().split(':').map(Number)
     const parts = new Intl.DateTimeFormat('en-GB', {
       timeZone: 'Asia/Karachi',
       year: 'numeric',
@@ -94,12 +107,9 @@ function parsePickupDeadline(value) {
     return deadline
   }
   const date = new Date(value)
-  if (Number.isNaN(date.getTime())) throw fail(400, 'Enter a valid pickup deadline.')
+  if (Number.isNaN(date.getTime())) throw fail(400, 'Enter a valid expiry date and time.')
+  if (requireFuture && date <= new Date()) throw fail(400, 'Expiry date and time must be in the future.')
   return date
-}
-
-function issueToken(user) {
-  return jwt.sign({ sub: String(user._id) }, process.env.JWT_SECRET, { expiresIn: '7d' })
 }
 
 function escapeRegex(value) {
@@ -130,64 +140,8 @@ function listingView(listing) {
   return FoodListing.findById(listing._id).populate('businessId', 'name businessProfile')
 }
 
-async function registerAccount(req, res, role) {
-  const body = req.body || {}
-  const name = role === 'business' ? body.ownerName?.trim() : body.name?.trim()
-  const email = body.email?.trim().toLowerCase()
-  const phone = body.phone?.trim()
-  const password = body.password
-
-  if (!name || !email || !phone || !password) throw fail(400, 'Name, email, phone, and password are required.')
-  if (password.length < 6) throw fail(400, 'Password must be at least 6 characters.')
-
-  const userData = {
-    role,
-    name,
-    email,
-    phone,
-    passwordHash: await bcrypt.hash(password, 10),
-  }
-
-  if (role === 'business') {
-    const shopName = body.shopName?.trim()
-    const addressLine = body.address?.trim()
-    if (!shopName || !addressLine) throw fail(400, 'Shop name and shop address are required.')
-    const [area, city] = addressLine.split(',').map((part) => part.trim())
-    userData.businessProfile = {
-      shopName,
-      category: body.category || 'Other',
-      addressLine,
-      area: area || addressLine,
-      city: city || 'Lahore',
-    }
-  }
-
-  const user = await User.create(userData)
-  res.status(201).json({ token: issueToken(user), user: publicUser(user) })
-}
-
-router.post('/auth/customer/register', asyncRoute((req, res) => registerAccount(req, res, 'customer')))
-router.post('/auth/business/register', asyncRoute((req, res) => registerAccount(req, res, 'business')))
-
-router.post('/auth/login', asyncRoute(async (req, res) => {
-  const email = req.body?.email?.trim().toLowerCase()
-  const password = req.body?.password
-  if (!email || !password) throw fail(400, 'Email and password are required.')
-
-  const user = await User.findOne({ email }).select('+passwordHash')
-  if (!user || !(await bcrypt.compare(password, user.passwordHash))) {
-    throw fail(401, 'Email or password is incorrect.')
-  }
-  res.json({ token: issueToken(user), user: publicUser(user) })
-}))
-
-router.get('/auth/me', protect, (req, res) => res.json(publicUser(req.user)))
-router.post('/auth/forgot-password', asyncRoute(async (req, res) => {
-  if (!req.body?.email?.trim()) throw fail(400, 'Email is required.')
-  res.json({ message: 'If an account exists for this email, reset instructions have been sent.' })
-}))
-
 router.get('/deals', asyncRoute(async (req, res) => {
+  await deleteExpiredListings()
   const filters = {
     status: 'active',
     quantity: { $gt: 0 },
@@ -210,6 +164,7 @@ router.get('/deals', asyncRoute(async (req, res) => {
 }))
 
 router.get('/deals/:id', asyncRoute(async (req, res) => {
+  await deleteExpiredListings()
   if (!isValidId(req.params.id)) throw fail(404, 'Deal not found.')
   const listing = await FoodListing.findOne({
     _id: req.params.id,
@@ -230,6 +185,7 @@ router.get('/deals/:id', asyncRoute(async (req, res) => {
 }))
 
 router.get('/listings/mine', protect, requireRole('business'), asyncRoute(async (req, res) => {
+  await deleteExpiredListings()
   const listings = await FoodListing.find({ businessId: req.user._id })
     .sort({ createdAt: -1 })
     .populate('businessId', 'name businessProfile')
@@ -259,7 +215,7 @@ router.post('/listings', protect, requireRole('business'), asyncRoute(async (req
     discountedPrice,
     initialQuantity: quantity,
     quantity,
-    pickupDeadline: parsePickupDeadline(body.pickupDeadline),
+    pickupDeadline: parsePickupDeadline(body.expiresAt ?? body.pickupDeadline, { requireFuture: true }),
   })
   res.status(201).json(dealDto(await listingView(listing)))
 }))
@@ -273,9 +229,12 @@ router.patch('/listings/:id', protect, requireRole('business'), asyncRoute(async
   const allowed = ['title', 'description', 'category', 'imageUrl', 'originalPrice', 'discountedPrice', 'quantity', 'pickupDeadline', 'status']
   for (const key of allowed) {
     if (body[key] === undefined) continue
-    if (key === 'pickupDeadline') listing[key] = parsePickupDeadline(body[key])
+    if (key === 'pickupDeadline') listing[key] = parsePickupDeadline(body[key], { requireFuture: true })
     else if (['originalPrice', 'discountedPrice', 'quantity'].includes(key)) listing[key] = Number(body[key])
     else listing[key] = body[key]
+  }
+  if (body.expiresAt !== undefined && body.pickupDeadline === undefined) {
+    listing.pickupDeadline = parsePickupDeadline(body.expiresAt, { requireFuture: true })
   }
   if (!listing.title.trim()) throw fail(400, 'Listing title is required.')
   if (listing.originalPrice <= 0 || listing.discountedPrice <= 0 || listing.discountedPrice >= listing.originalPrice) {
@@ -300,7 +259,21 @@ router.post('/orders', protect, requireRole('customer'), asyncRoute(async (req, 
   const body = req.body || {}
   if (!Array.isArray(body.items) || body.items.length === 0) throw fail(400, 'Add at least one item to your order.')
   if (!['pickup', 'delivery'].includes(body.fulfilmentType)) throw fail(400, 'Choose pickup or delivery.')
-  if (!['jazzcash', 'easypaisa', 'cash'].includes(body.paymentMethod)) throw fail(400, 'Choose a supported payment method.')
+  if (!['jazzcash', 'easypaisa', 'cash', 'stripe'].includes(body.paymentMethod)) throw fail(400, 'Choose a supported payment method.')
+  if (body.paymentMethod === 'stripe') {
+    if (!body.stripePaymentIntentId || typeof body.stripePaymentIntentId !== 'string' || !body.stripePaymentIntentId.trim()) {
+      throw fail(400, 'Stripe payment confirmation is required.')
+    }
+    const stripeKey = process.env.STRIPE_SECRET_KEY
+    if (isPlaceholder(stripeKey) || !String(stripeKey).trim().startsWith('sk_')) {
+      throw fail(400, 'Stripe is not configured on the server.')
+    }
+    const stripe = new Stripe(String(stripeKey).trim())
+    const intent = await stripe.paymentIntents.retrieve(body.stripePaymentIntentId.trim())
+    if (!intent || intent.status !== 'succeeded') {
+      throw fail(400, 'Stripe payment has not been completed.')
+    }
+  }
   if (body.fulfilmentType === 'delivery' && !body.deliveryAddress?.addressLine?.trim()) {
     throw fail(400, 'A delivery address is required.')
   }
@@ -366,7 +339,12 @@ router.post('/orders', protect, requireRole('customer'), asyncRoute(async (req, 
         fulfilmentType: body.fulfilmentType,
         deliveryAddress: body.fulfilmentType === 'delivery' ? body.deliveryAddress : undefined,
         paymentMethod: body.paymentMethod,
-        paymentStatus: body.paymentMethod === 'cash' ? 'pending_cash' : 'paid_simulated',
+        paymentStatus: body.paymentMethod === 'cash'
+          ? 'pending_cash'
+          : body.paymentMethod === 'stripe'
+            ? 'paid_stripe'
+            : 'paid_simulated',
+        ...(body.paymentMethod === 'stripe' ? { stripePaymentIntentId: body.stripePaymentIntentId.trim() } : {}),
         subtotal: group.subtotal,
         deliveryFee,
         totalAmount: group.subtotal + deliveryFee,
@@ -544,6 +522,7 @@ router.patch('/customer/profile', protect, requireRole('customer'), asyncRoute(a
 }))
 
 router.get('/customer/favourites', protect, requireRole('customer'), asyncRoute(async (req, res) => {
+  await deleteExpiredListings()
   const listings = await FoodListing.find({
     businessId: { $in: req.user.favourites },
     status: 'active',
@@ -567,6 +546,7 @@ router.post('/customer/favourites/:businessId', protect, requireRole('customer')
 }))
 
 router.get('/business/dashboard', protect, requireRole('business'), asyncRoute(async (req, res) => {
+  await deleteExpiredListings()
   const now = new Date()
   const start = new Date(now)
   start.setHours(0, 0, 0, 0)
@@ -583,8 +563,8 @@ router.get('/business/dashboard', protect, requireRole('business'), asyncRoute(a
       { $unwind: '$items' },
       { $group: { _id: null, mealsSaved: { $sum: '$items.quantity' } } },
     ]),
-    FoodListing.countDocuments({ businessId: req.user._id, status: 'active', quantity: { $gt: 0 } }),
-    FoodListing.find({ businessId: req.user._id, status: 'active', quantity: { $gt: 0 } })
+    FoodListing.countDocuments({ businessId: req.user._id, status: 'active', quantity: { $gt: 0 }, pickupDeadline: { $gt: now } }),
+    FoodListing.find({ businessId: req.user._id, status: 'active', quantity: { $gt: 0 }, pickupDeadline: { $gt: now } })
       .sort({ createdAt: -1 })
       .limit(6)
       .populate('businessId', 'name businessProfile'),

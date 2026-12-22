@@ -6,6 +6,7 @@ import Navbar from '../../components/Navbar'
 import DealCard from '../../components/DealCard'
 import { mockDeals } from '../../mockData'
 import { apiRequest } from '../../api/client'
+import { isDealExpired, useNow } from '../../utils/expiry'
 
 const categories = ['All', 'Bakery & Pastries', 'Sweets & Mithai', 'Meals & Savoury', 'Beverages', 'Surprise Bag']
 
@@ -19,6 +20,7 @@ export default function ExploreDeals() {
   const [apiError, setApiError] = useState('')
   const [view, setView] = useState('list')
   const mapRef = useRef(null)
+  const now = useNow(10000)
 
   useEffect(() => {
     const requestedArea = new URLSearchParams(location.search).get('area')
@@ -39,12 +41,13 @@ export default function ExploreDeals() {
   const filteredDeals = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase()
     return deals.filter((deal) => (
-      (category === 'All' || deal.category === category)
+      !isDealExpired(deal, now)
+      && (category === 'All' || deal.category === category)
       && (!normalizedQuery
         || deal.title.toLowerCase().includes(normalizedQuery)
         || deal.businessName.toLowerCase().includes(normalizedQuery))
     ))
-  }, [deals, category, query])
+  }, [deals, category, query, now])
 
   useEffect(() => {
     if (view !== 'map' || !mapRef.current) return undefined

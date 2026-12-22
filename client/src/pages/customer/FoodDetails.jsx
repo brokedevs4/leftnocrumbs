@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { ArrowLeft, Clock, Heart, MapPin, Minus, Plus, Star } from 'lucide-react'
+import { ArrowLeft, AlertTriangle, Clock, Heart, MapPin, Minus, Plus, Star } from 'lucide-react'
 import Navbar from '../../components/Navbar'
 import { useCart } from '../../context/CartContext'
 import { getFavouriteIds, setFavouriteIds } from '../../favouriteStore'
 import { mockDeals } from '../../mockData'
 import { apiRequest } from '../../api/client'
 import { useAuth } from '../../context/AuthContext'
+import { formatExpiryDateTime, formatTimeRemaining, isDealExpired, useNow } from '../../utils/expiry'
 
 const isMongoId = (value) => /^[a-f\d]{24}$/i.test(String(value))
 
@@ -19,11 +20,41 @@ export default function FoodDetails() {
   const [added, setAdded] = useState(false)
   const [favourite, setFavourite] = useState(() => localDeal ? getFavouriteIds().includes(localDeal.businessId || localDeal.id) : false)
   const [apiError, setApiError] = useState('')
-  const { addItem } = useCart()
+  const { addItem, removeItem } = useCart()
   const { user } = useAuth()
+  const now = useNow(1000)
+  const expired = deal ? isDealExpired(deal, now) : false
+  const expiryInfo = deal?.expiresAt ? formatTimeRemaining(deal.expiresAt, now, { includeSeconds: true }) : null
+  const expiryDisplay = formatExpiryDateTime(deal?.expiresAt) || deal?.pickupDeadline
+
+  useEffect(() => {
+    if (deal && expired) {
+      removeItem(deal.id || deal._id)
+    }
+  }, [deal, expired, removeItem])
 
   useEffect(() => {
     let active = true
+    if (!isMongoId(id) && localDeal) {
+      setDeal(localDeal)
+      setFavourite(getFavouriteIds().includes(localDeal.businessId || localDeal.id))
+      setLoading(false)
+      if (deal && expired) {
+    return (
+      <div className="min-h-screen">
+        <Navbar/>
+        <main className="container-app py-20 text-center">
+          <AlertTriangle className="mx-auto text-error" size={40}/>
+          <h1 className="mt-4 font-headline text-3xl font-bold">This deal has expired</h1>
+          <p className="mt-2 text-neutral-600">Its expiry time has passed and it has been automatically removed from Left No Crumbs.</p>
+          <Link to="/explore" className="mt-6 inline-flex rounded-md bg-primary px-5 py-3 font-semibold text-white">Explore Active Deals</Link>
+        </main>
+      </div>
+    )
+  }
+
+  return () => { active = false }
+    }
     setLoading(true)
     setApiError('')
     apiRequest(`/api/deals/${id}`)
@@ -40,7 +71,21 @@ export default function FoodDetails() {
         setApiError(error.message || 'Deal not found.')
         setLoading(false)
       })
-    return () => { active = false }
+    if (deal && expired) {
+    return (
+      <div className="min-h-screen">
+        <Navbar/>
+        <main className="container-app py-20 text-center">
+          <AlertTriangle className="mx-auto text-error" size={40}/>
+          <h1 className="mt-4 font-headline text-3xl font-bold">This deal has expired</h1>
+          <p className="mt-2 text-neutral-600">Its expiry time has passed and it has been automatically removed from Left No Crumbs.</p>
+          <Link to="/explore" className="mt-6 inline-flex rounded-md bg-primary px-5 py-3 font-semibold text-white">Explore Active Deals</Link>
+        </main>
+      </div>
+    )
+  }
+
+  return () => { active = false }
   }, [id])
 
   const add = () => {
@@ -68,7 +113,21 @@ export default function FoodDetails() {
   }
 
   if (!deal) {
+    if (deal && expired) {
     return (
+      <div className="min-h-screen">
+        <Navbar/>
+        <main className="container-app py-20 text-center">
+          <AlertTriangle className="mx-auto text-error" size={40}/>
+          <h1 className="mt-4 font-headline text-3xl font-bold">This deal has expired</h1>
+          <p className="mt-2 text-neutral-600">Its expiry time has passed and it has been automatically removed from Left No Crumbs.</p>
+          <Link to="/explore" className="mt-6 inline-flex rounded-md bg-primary px-5 py-3 font-semibold text-white">Explore Active Deals</Link>
+        </main>
+      </div>
+    )
+  }
+
+  return (
       <div className="min-h-screen">
         <Navbar/>
         <main className="container-app py-20 text-center">
@@ -76,6 +135,20 @@ export default function FoodDetails() {
           <p className="mt-2 text-neutral-600">This deal may no longer be available.</p>
           {apiError && <p role="status" className="mt-3 text-sm text-neutral-500">{apiError}</p>}
           <Link to="/explore" className="mt-6 inline-flex rounded-md bg-primary px-5 py-3 font-semibold text-white">Back to Explore</Link>
+        </main>
+      </div>
+    )
+  }
+
+  if (deal && expired) {
+    return (
+      <div className="min-h-screen">
+        <Navbar/>
+        <main className="container-app py-20 text-center">
+          <AlertTriangle className="mx-auto text-error" size={40}/>
+          <h1 className="mt-4 font-headline text-3xl font-bold">This deal has expired</h1>
+          <p className="mt-2 text-neutral-600">Its expiry time has passed and it has been automatically removed from Left No Crumbs.</p>
+          <Link to="/explore" className="mt-6 inline-flex rounded-md bg-primary px-5 py-3 font-semibold text-white">Explore Active Deals</Link>
         </main>
       </div>
     )
@@ -103,8 +176,17 @@ export default function FoodDetails() {
               {apiError && <p role="alert" className="mt-3 text-sm text-error">{apiError}</p>}
               <div className="mt-4 flex items-center gap-2"><Star size={18} className="fill-warning text-warning"/><b>{deal.rating}</b><span className="text-sm text-neutral-500">({deal.ratingCount} reviews)</span></div>
               <p className="mt-5 text-neutral-600">{deal.description}</p>
-              <div className="mt-5 flex flex-wrap gap-5 text-sm">
-                <span className="flex items-center gap-2"><Clock size={17} className="text-primary"/>Pickup by {deal.pickupDeadline}</span>
+              <div className={`mt-5 rounded-md border p-3.5 flex flex-wrap items-center justify-between gap-2 ${expiryInfo?.urgent ? 'border-error bg-error-soft text-red-800' : 'border-primary/25 bg-primary-soft text-primary'}`}>
+                <span className="inline-flex items-center gap-2 text-sm font-bold tabular-nums">
+                  {expiryInfo?.urgent ? <AlertTriangle size={17}/> : <Clock size={17}/>}
+                  {expiryInfo ? expiryInfo.label : `Expires ${expiryDisplay}`}
+                </span>
+                {expiryDisplay && (
+                  <span className="text-xs font-semibold">Valid until {expiryDisplay}</span>
+                )}
+              </div>
+              <div className="mt-4 flex flex-wrap gap-5 text-sm">
+                <span className="flex items-center gap-2"><Clock size={17} className="text-primary"/>Expires {expiryDisplay}</span>
                 <span className="flex items-center gap-2"><MapPin size={17} className="text-primary"/>{deal.distance}</span>
               </div>
               <div className="mt-6 flex items-end justify-between border-t border-outline pt-6">

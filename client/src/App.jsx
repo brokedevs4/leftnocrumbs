@@ -26,6 +26,7 @@ export default function App(){
     <Route path="/" element={<LandingPage/>}/>
     <Route path="/login" element={<CustomerLogin/>}/>
     <Route path="/signup" element={<CustomerSignUp/>}/>
+    <Route path="/register" element={<Navigate to="/signup" replace/>}/>
     <Route path="/business/login" element={<BusinessLogin/>}/>
     <Route path="/business/register" element={<BusinessRegister/>}/>
     <Route path="/explore" element={<ExploreDeals/>}/>

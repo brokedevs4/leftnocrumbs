@@ -1,4 +1,4 @@
-import { apiRequest } from './client'
+import { apiClient, apiRequest } from './client'
 
 export const dealApi = {
   list: (params='') => apiRequest(`/api/deals${params}`),
@@ -37,4 +37,12 @@ export const notificationApi = {
   list: () => apiRequest('/api/notifications'),
   markRead: (id) => apiRequest(`/api/notifications/${id}`, { method:'PATCH' }),
   markAllRead: () => apiRequest('/api/notifications', { method:'PATCH', body:JSON.stringify({all:true}) }),
+}
+
+export const paymentApi = {
+  createPaymentIntent: (body) => apiClient.post('/api/payment/create-payment-intent', body).then((res) => res.data),
+}
+
+export const orderConfirmationApi = {
+  confirm: (body) => apiClient.post('/api/order/confirm', body).then((res) => res.data),
 }

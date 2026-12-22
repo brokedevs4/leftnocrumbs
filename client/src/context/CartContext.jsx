@@ -1,32 +1,45 @@
-import { createContext, useContext, useEffect, useMemo, useState } from 'react'
-
-const CartContext = createContext(null)
+import { useCallback } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
+import {
+  addItem as addItemAction,
+  clearCart as clearCartAction,
+  pruneExpiredItems as pruneExpiredItemsAction,
+  removeItem as removeItemAction,
+  selectCartItemCount,
+  selectCartItems,
+  selectCartSubtotal,
+  updateQuantity as updateQuantityAction,
+} from '../store/cartSlice'
 
 export function CartProvider({ children }) {
-  const [items, setItems] = useState(() => {
-    try { return JSON.parse(localStorage.getItem('lnc_cart')) || [] } catch { return [] }
-  })
-
-  useEffect(() => localStorage.setItem('lnc_cart', JSON.stringify(items)), [items])
-
-  const addItem = (deal, quantity=1) => {
-    setItems(current => {
-      const existing = current.find(item => item.id === deal.id)
-      return existing
-        ? current.map(item => item.id === deal.id ? { ...item, quantity:Math.min(item.quantity + quantity, item.quantityLimit ?? deal.quantity) } : item)
-        : [...current, { ...deal, quantityLimit:deal.quantity, quantity:Math.min(quantity, deal.quantity) }]
-    })
-  }
-
-  const updateQuantity = (id, quantity) => setItems(current => current
-    .map(item => item.id === id ? { ...item, quantity:Math.max(1, Math.min(quantity, item.quantityLimit ?? item.quantity)) } : item)
-  )
-  const removeItem = (id) => setItems(current => current.filter(item => item.id !== id))
-  const clearCart = () => setItems([])
-  const itemCount = useMemo(() => items.reduce((sum, item) => sum + item.quantity, 0), [items])
-  const subtotal = useMemo(() => items.reduce((sum, item) => sum + item.discountedPrice * item.quantity, 0), [items])
-
-  return <CartContext.Provider value={{ items, addItem, updateQuantity, removeItem, clearCart, itemCount, subtotal }}>{children}</CartContext.Provider>
+  return children
 }
 
-export const useCart = () => useContext(CartContext)
+export function useCart() {
+  const dispatch = useDispatch()
+  const items = useSelector(selectCartItems)
+  const itemCount = useSelector(selectCartItemCount)
+  const subtotal = useSelector(selectCartSubtotal)
+
+  const addItem = useCallback((deal, quantity = 1) => {
+    dispatch(addItemAction({ deal, quantity }))
+  }, [dispatch])
+
+  const updateQuantity = useCallback((id, quantity) => {
+    dispatch(updateQuantityAction({ id, quantity }))
+  }, [dispatch])
+
+  const removeItem = useCallback((id) => {
+    dispatch(removeItemAction(id))
+  }, [dispatch])
+
+  const clearCart = useCallback(() => {
+    dispatch(clearCartAction())
+  }, [dispatch])
+
+  const pruneExpiredItems = useCallback(() => {
+    dispatch(pruneExpiredItemsAction())
+  }, [dispatch])
+
+  return { items, addItem, updateQuantity, removeItem, clearCart, pruneExpiredItems, itemCount, subtotal }
+}

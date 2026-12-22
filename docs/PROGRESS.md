@@ -6,9 +6,9 @@
 > 3. Update the **Current Phase** and **Last Updated** fields below after each completed step.
 > 4. Reference specs: [PRD.md](file:///D:/leftnocrumbs/docs/PRD.md) · [TRD.md](file:///D:/leftnocrumbs/docs/TRD.md) · [BACKEND_BLUEPRINT.md](file:///D:/leftnocrumbs/docs/BACKEND_BLUEPRINT.md) · [DATABASE_SCHEMA.md](file:///D:/leftnocrumbs/docs/DATABASE_SCHEMA.md) · [left_no_crumbs_design_system.md](file:///D:/leftnocrumbs/frontendpanels/left_no_crumbs_design_system.md)
 
-**Current Phase:** Phase 7 — Integration Verification (REST complete; Socket.io and expiry deferred)  
-**Overall Progress:** 43 / 48 tasks complete  
-**Last Updated:** 2026-12-07
+**Current Phase:** Phase 7 — Integration Verification (REST + auto-expiry complete; Socket.io and uploads deferred)  
+**Overall Progress:** 44 / 48 tasks complete  
+**Last Updated:** 2026-12-22
 
 ---
 
@@ -86,6 +86,6 @@
 
 ## Phase 7: End-to-End Integration & Verification
 - [x] Verify concurrent checkout oversell prevention (quantity 1 race → one `201`, one `409`; live UI sync is deferred with Socket.io)
-- [ ] Verify 60s listing auto-expiry removes expired deals from `ExploreDeals` and blocks checkout (deferred with the expiry job)
+- [x] Verify listing auto-expiry deletes expired deals from MongoDB, removes them from `ExploreDeals` / `FoodDetails` / cart / business views, and blocks checkout (`409`)
 - [x] Verify both **Pickup** and **Shop Delivery** order lifecycles from `Pending` → `Completed`/`Delivered` + rating submission
 - [x] Verify responsive layout (1440px desktop, tablet, mobile) and PWA installability (`manifest.json` + service worker)

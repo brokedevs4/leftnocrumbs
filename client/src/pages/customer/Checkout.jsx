@@ -1,20 +1,34 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { Elements } from '@stripe/react-stripe-js'
+import { loadStripe } from '@stripe/stripe-js'
 import { Banknote, CreditCard, MapPin, Store, Truck } from 'lucide-react'
 import Navbar from '../../components/Navbar'
+import StripePaymentForm from '../../components/StripePaymentForm'
 import { useAuth } from '../../context/AuthContext'
 import { useCart } from '../../context/CartContext'
 import { addMockOrder } from '../../mockOrderStore'
 import { apiRequest } from '../../api/client'
+import { orderConfirmationApi, paymentApi } from '../../api/endpoints'
+import { isDealExpired } from '../../utils/expiry'
 
 const paymentMethods = [
   ['jazzcash', 'JazzCash'],
   ['easypaisa', 'Easypaisa'],
   ['cash', 'Cash'],
+  ['stripe', 'Card (Stripe)'],
 ]
 
+const stripeKey = import.meta.env.VITE_STRIPE_PUBLIC_KEY || ''
+const isStripeKeyConfigured = Boolean(
+  stripeKey
+  && stripeKey.startsWith('pk_')
+  && !stripeKey.includes('your_stripe_public_key'),
+)
+const stripePromise = isStripeKeyConfigured ? loadStripe(stripeKey) : null
+
 export default function Checkout() {
-  const { items, subtotal, clearCart } = useCart()
+  const { items, subtotal, clearCart, pruneExpiredItems } = useCart()
   const { user } = useAuth()
   const [fulfilment, setFulfilment] = useState('pickup')
   const [payment, setPayment] = useState('cash')
@@ -22,15 +36,71 @@ export default function Checkout() {
   const [done, setDone] = useState(false)
   const [error, setError] = useState('')
   const [submitting, setSubmitting] = useState(false)
+  const [clientSecret, setClientSecret] = useState('')
+  const [stripeLoading, setStripeLoading] = useState(false)
+  const [stripeError, setStripeError] = useState('')
+  const [emailNotice, setEmailNotice] = useState('')
   const navigate = useNavigate()
   const deliveryAvailable = items.length > 0 && items.every((item) => item.supportsDelivery === true)
   const deliveryFee = fulfilment === 'delivery' ? 150 : 0
+  const totalAmount = subtotal + deliveryFee
+
+  useEffect(() => {
+    const checkExpired = () => {
+      if (items.some((item) => isDealExpired(item))) {
+        setError('One or more expired deals were automatically removed from your cart.')
+        pruneExpiredItems()
+      }
+    }
+    checkExpired()
+    const timer = setInterval(checkExpired, 15000)
+    return () => clearInterval(timer)
+  }, [items, pruneExpiredItems])
 
   useEffect(() => {
     if (!deliveryAvailable && fulfilment === 'delivery') setFulfilment('pickup')
   }, [deliveryAvailable, fulfilment])
 
-  const placeOrder = async () => {
+  useEffect(() => {
+    if (payment !== 'stripe' || !items.length || !stripePromise) {
+      setClientSecret('')
+      setStripeError('')
+      setStripeLoading(false)
+      return undefined
+    }
+
+    let active = true
+    setStripeLoading(true)
+    setStripeError('')
+    setClientSecret('')
+
+    paymentApi.createPaymentIntent({
+      cartItems: items,
+      fulfilmentType: fulfilment,
+      deliveryFee,
+    })
+      .then((data) => {
+        if (!active) return
+        if (!data?.clientSecret) {
+          setStripeError('Unable to initialize card payment.')
+          return
+        }
+        setClientSecret(data.clientSecret)
+      })
+      .catch((requestError) => {
+        if (!active) return
+        setStripeError(requestError.message || 'Stripe payment is currently unavailable.')
+      })
+      .finally(() => {
+        if (active) setStripeLoading(false)
+      })
+
+    return () => {
+      active = false
+    }
+  }, [payment, items, fulfilment, deliveryFee])
+
+  const finalizeOrder = async (stripePaymentIntentId = null) => {
     setError('')
     if (!items.length) {
       setError('Your cart is empty.')
@@ -46,43 +116,73 @@ export default function Checkout() {
       return
     }
 
+    const orderSnapshot = [...items]
     setSubmitting(true)
     try {
       const response = await apiRequest('/api/orders', {
         method: 'POST',
         body: JSON.stringify({
-          items: items.map((item) => ({ listingId: item.id, quantity: item.quantity })),
+          items: orderSnapshot.map((item) => ({ listingId: item.id, quantity: item.quantity })),
           fulfilmentType: fulfilment,
           deliveryAddress: { addressLine: address, area: 'Gulberg', city: 'Lahore' },
           paymentMethod: payment,
+          ...(stripePaymentIntentId ? { stripePaymentIntentId } : {}),
         }),
       })
+
+      let firstOrder = null
       if (response) {
         const placedOrders = Array.isArray(response.orders)
           ? response.orders
           : response.order ? [response.order] : [response]
         placedOrders.forEach(addMockOrder)
+        firstOrder = placedOrders[0] || null
       } else {
+        if (payment === 'stripe') {
+          throw new Error('Unable to reach the server to save your Stripe order.')
+        }
         const createdAt = new Date().toISOString()
-        addMockOrder({
+        firstOrder = {
           id: `o${Date.now()}`,
           orderNumber: `LNC${String(Date.now()).slice(-4)}`,
-          title: items.length === 1 ? items[0].title : `${items.length} rescued food items`,
-          businessName: items[0].businessName,
+          title: orderSnapshot.length === 1 ? orderSnapshot[0].title : `${orderSnapshot.length} rescued food items`,
+          businessName: orderSnapshot[0].businessName,
           customerName: user?.name || 'Customer',
           status: 'Pending',
-          totalAmount: subtotal + deliveryFee,
+          totalAmount,
           fulfilmentType: fulfilment,
           paymentMethod: payment,
           createdAt,
-          items: items.map((item) => ({
+          items: orderSnapshot.map((item) => ({
             title: item.title,
             quantity: item.quantity,
             unitPrice: item.discountedPrice,
           })),
           statusHistory: [{ status: 'Pending', timestamp: createdAt }],
-        })
+        }
+        addMockOrder(firstOrder)
       }
+
+      if (user?.email) {
+        try {
+          await orderConfirmationApi.confirm({
+            name: user?.name || 'Customer',
+            email: user.email,
+            cartItems: orderSnapshot,
+            total: totalAmount,
+            orderNumber: firstOrder?.orderNumber,
+            deliveryFee,
+            fulfilmentType: fulfilment,
+            paymentMethod: payment,
+          })
+          setEmailNotice(`A confirmation email has been sent to ${user.email}.`)
+        } catch (emailErr) {
+          setEmailNotice(`Order saved, but confirmation email could not be sent (${emailErr.message || 'email not configured'}).`)
+        }
+      } else {
+        setEmailNotice('')
+      }
+
       setDone(true)
       clearCart()
     } catch (requestError) {
@@ -92,6 +192,8 @@ export default function Checkout() {
     }
   }
 
+  const placeOrder = () => finalizeOrder(null)
+
   if (done) {
     return (
       <div className="min-h-screen">
@@ -100,6 +202,7 @@ export default function Checkout() {
           <div className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-success-soft text-green-700"><CreditCard size={30}/></div>
           <h1 className="mt-5 font-headline text-[32px] font-bold">Order placed!</h1>
           <p className="mt-2 text-neutral-600">We have reserved your food and notified the business.</p>
+          {emailNotice && <p className="mt-3 text-sm text-neutral-600">{emailNotice}</p>}
           <button type="button" onClick={() => navigate('/orders')} className="mt-6 rounded-md bg-primary px-6 py-3 font-semibold text-white">View My Orders</button>
         </main>
       </div>
@@ -138,14 +241,49 @@ export default function Checkout() {
               </section>
               <section className="rounded-lg border border-outline bg-white p-6">
                 <h2 className="font-headline text-xl font-bold">Payment method</h2>
-                <div className="mt-4 grid gap-3 sm:grid-cols-3">
+                <div className="mt-4 grid gap-3 sm:grid-cols-2">
                   {paymentMethods.map(([value, label]) => (
-                    <button key={value} type="button" onClick={() => setPayment(value)} className={`flex items-center gap-2 rounded-md border p-4 ${payment === value ? 'border-primary bg-primary-soft' : 'border-outline'}`}>
+                    <button key={value} type="button" onClick={() => { setPayment(value); setError(''); setStripeError('') }} className={`flex items-center gap-2 rounded-md border p-4 ${payment === value ? 'border-primary bg-primary-soft' : 'border-outline'}`}>
                       {value === 'cash' ? <Banknote size={18}/> : <CreditCard size={18}/>}
                       <b>{label}</b>
                     </button>
                   ))}
                 </div>
+
+                {payment === 'stripe' && (
+                  <div className="mt-5">
+                    {!stripePromise && (
+                      <p role="alert" className="rounded-md bg-error-soft p-3 text-sm text-red-800">
+                        Stripe is not configured. Add a valid <code>VITE_STRIPE_PUBLIC_KEY</code> in <code>client/.env</code> and restart the dev server.
+                      </p>
+                    )}
+                    {stripePromise && stripeLoading && (
+                      <p className="rounded-md bg-surface-muted p-4 text-sm text-neutral-600">Initializing secure Stripe checkout...</p>
+                    )}
+                    {stripePromise && stripeError && (
+                      <p role="alert" className="mb-3 rounded-md bg-error-soft p-3 text-sm text-red-800">{stripeError}</p>
+                    )}
+                    {stripePromise && !stripeLoading && clientSecret && (
+                      <Elements
+                        stripe={stripePromise}
+                        options={{
+                          clientSecret,
+                          appearance: {
+                            theme: 'stripe',
+                            variables: { colorPrimary: '#C2410C' },
+                          },
+                        }}
+                      >
+                        <StripePaymentForm
+                          totalAmount={totalAmount}
+                          submitting={submitting}
+                          onError={(message) => setStripeError(message)}
+                          onPaymentSuccess={(paymentIntent) => finalizeOrder(paymentIntent.id)}
+                        />
+                      </Elements>
+                    )}
+                  </div>
+                )}
               </section>
             </div>
             <aside className="h-fit rounded-lg border border-outline bg-white p-6">
@@ -153,9 +291,15 @@ export default function Checkout() {
               <div className="mt-5 space-y-3 text-sm">
                 <div className="flex justify-between"><span>Subtotal</span><b className="tabular-nums">Rs. {subtotal}</b></div>
                 <div className="flex justify-between"><span>Delivery</span><b className="tabular-nums">Rs. {deliveryFee}</b></div>
-                <div className="flex justify-between border-t border-outline pt-3"><b>Total</b><b className="text-primary tabular-nums">Rs. {subtotal + deliveryFee}</b></div>
+                <div className="flex justify-between border-t border-outline pt-3"><b>Total</b><b className="text-primary tabular-nums">Rs. {totalAmount}</b></div>
               </div>
-              <button type="button" onClick={placeOrder} disabled={submitting} className="mt-6 w-full rounded-md bg-primary py-3 font-semibold text-white disabled:opacity-60">{submitting ? 'Placing order...' : 'Place Order'}</button>
+              {payment === 'stripe' ? (
+                <p className="mt-6 rounded-md bg-surface-muted p-3 text-center text-sm text-neutral-600">
+                  Complete card payment on the left to place your order.
+                </p>
+              ) : (
+                <button type="button" onClick={placeOrder} disabled={submitting} className="mt-6 w-full rounded-md bg-primary py-3 font-semibold text-white disabled:opacity-60">{submitting ? 'Placing order...' : 'Place Order'}</button>
+              )}
             </aside>
           </div>
         </div>

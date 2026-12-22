@@ -15,14 +15,20 @@ export default function BusinessLogin() {
   const { login } = useAuth()
   const navigate = useNavigate()
   const location = useLocation()
-  const returnTo = location.state?.from || '/business/dashboard'
+  const rawFrom = location.state?.from
+  const returnTo = typeof rawFrom === 'string'
+    ? rawFrom
+    : rawFrom?.pathname
+      ? `${rawFrom.pathname}${rawFrom.search || ''}`
+      : '/business/dashboard'
 
   const submit = async (event) => {
     event.preventDefault()
     setError('')
     setResetSent(false)
 
-    if (!email) {
+    const trimmedEmail = email.trim()
+    if (!trimmedEmail) {
       setError('Enter your business email address.')
       return
     }
@@ -30,7 +36,7 @@ export default function BusinessLogin() {
     if (forgot) {
       setLoading(true)
       try {
-        await authApi.forgotPassword({ email })
+        await authApi.forgotPassword({ email: trimmedEmail })
         setResetSent(true)
       } catch (requestError) {
         setError(requestError.message || 'Unable to send password reset instructions.')
@@ -47,8 +53,11 @@ export default function BusinessLogin() {
 
     setLoading(true)
     try {
-      const result = await authApi.login({ email, password })
-      login(result?.user || { id: 'b1', name: 'Butter & Crumb', email, role: 'business' }, result?.token)
+      const result = await authApi.login({ email: trimmedEmail, password, role: 'business' })
+      if (!result?.token || !result?.user) {
+        throw new Error('Server returned an incomplete login response.')
+      }
+      login(result.user, result.token)
       navigate(returnTo, { replace: true })
     } catch (requestError) {
       setError(requestError.message || 'Unable to log in.')
@@ -95,12 +104,12 @@ export default function BusinessLogin() {
           </label>
           {!forgot && <label className="mt-4 block text-sm font-semibold">Password
             <div className="relative mt-2">
-              <input type={showPassword ? 'text' : 'password'} value={password} onChange={(event) => setPassword(event.target.value)} className="w-full rounded-md border border-outline px-4 py-3 pr-12"/>
+              <input type={showPassword ? 'text' : 'password'} required value={password} onChange={(event) => setPassword(event.target.value)} className="w-full rounded-md border border-outline px-4 py-3 pr-12"/>
               <button type="button" onClick={() => setShowPassword((value) => !value)} className="absolute right-3 top-3 text-neutral-500" aria-label={showPassword ? 'Hide password' : 'Show password'}>{showPassword ? <EyeOff size={20}/> : <Eye size={20}/>}</button>
             </div>
           </label>}
           <button type="button" onClick={toggleForgot} className="mt-3 text-sm font-semibold text-primary">{forgot ? 'Back to business login' : 'Forgot password?'}</button>
-          <button disabled={loading} className="mt-6 w-full rounded-md bg-primary py-3 font-semibold text-white disabled:opacity-60">{loading ? (forgot ? 'Sending...' : 'Logging in...') : (forgot ? 'Send reset instructions' : 'Log In')}</button>
+          <button type="submit" disabled={loading} className="mt-6 w-full rounded-md bg-primary py-3 font-semibold text-white disabled:opacity-60">{loading ? (forgot ? 'Sending...' : 'Logging in...') : (forgot ? 'Send reset instructions' : 'Log In')}</button>
           {!forgot && <p className="mt-5 text-center text-sm">New business? <Link to="/business/register" className="font-semibold text-primary">Register your shop</Link></p>}
         </form>
       </section>

@@ -8,7 +8,9 @@ async function protect(req, res, next) {
 
   try {
     const payload = jwt.verify(token, process.env.JWT_SECRET)
-    const user = await User.findById(payload.sub)
+    const userId = payload.sub || payload.id
+    if (!userId) return res.status(401).json({ message: 'Invalid or expired authentication token.' })
+    const user = await User.findById(userId)
     if (!user) return res.status(401).json({ message: 'Account no longer exists.' })
     req.user = user
     next()

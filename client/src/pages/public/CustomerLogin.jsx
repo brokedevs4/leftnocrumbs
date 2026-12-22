@@ -9,27 +9,35 @@ export default function CustomerLogin() {
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
   const [error, setError] = useState('')
+  const [resetSent, setResetSent] = useState(false)
   const [loading, setLoading] = useState(false)
   const [forgot, setForgot] = useState(false)
   const { login } = useAuth()
   const navigate = useNavigate()
   const location = useLocation()
-  const returnTo = location.state?.from || '/explore'
+  const rawFrom = location.state?.from
+  const returnTo = typeof rawFrom === 'string'
+    ? rawFrom
+    : rawFrom?.pathname
+      ? `${rawFrom.pathname}${rawFrom.search || ''}`
+      : '/explore'
 
   const submit = async (event) => {
     event.preventDefault()
     setError('')
+    setResetSent(false)
+
+    const trimmedEmail = email.trim()
+    if (!trimmedEmail) {
+      setError('Enter your email address.')
+      return
+    }
 
     if (forgot) {
-      if (!email) {
-        setError('Enter your email address to reset your password.')
-        return
-      }
       setLoading(true)
       try {
-        await authApi.forgotPassword({ email })
-        setForgot(false)
-        setError('')
+        await authApi.forgotPassword({ email: trimmedEmail })
+        setResetSent(true)
       } catch (requestError) {
         setError(requestError.message || 'Unable to send password reset instructions.')
       } finally {
@@ -38,15 +46,18 @@ export default function CustomerLogin() {
       return
     }
 
-    if (!email || password.length < 6) {
+    if (password.length < 6) {
       setError('Enter a valid email and password of at least 6 characters.')
       return
     }
 
     setLoading(true)
     try {
-      const result = await authApi.login({ email, password })
-      login(result?.user || { id: 'c1', name: 'Ayesha Khan', email, role: 'customer' }, result?.token)
+      const result = await authApi.login({ email: trimmedEmail, password, role: 'customer' })
+      if (!result?.token || !result?.user) {
+        throw new Error('Server returned an incomplete login response.')
+      }
+      login(result.user, result.token)
       navigate(returnTo, { replace: true })
     } catch (requestError) {
       setError(requestError.message || 'Unable to log in.')
@@ -57,6 +68,7 @@ export default function CustomerLogin() {
 
   const toggleForgot = () => {
     setError('')
+    setResetSent(false)
     setForgot((current) => !current)
   }
 
@@ -86,17 +98,18 @@ export default function CustomerLogin() {
           <h2 className="mt-8 font-headline text-[28px] font-bold">{forgot ? 'Reset your password' : 'Log in'}</h2>
           <p className="mt-2 text-neutral-600">{forgot ? 'Enter your email and we will send a reset link.' : 'Welcome back. Continue saving good food.'}</p>
           {error && <p role="alert" className="mt-4 rounded-md bg-error-soft p-3 text-sm text-red-800">{error}</p>}
+          {resetSent && <p role="status" className="mt-4 rounded-md bg-success-soft p-3 text-sm text-green-800">If an account exists for this email, password reset instructions have been sent.</p>}
           <label className="mt-6 block text-sm font-semibold">Email address
             <input type="email" required value={email} onChange={(event) => setEmail(event.target.value)} className="mt-2 w-full rounded-md border border-outline px-4 py-3" placeholder="you@example.com"/>
           </label>
           {!forgot && <label className="mt-4 block text-sm font-semibold">Password
             <div className="relative mt-2">
-              <input type={showPassword ? 'text' : 'password'} value={password} onChange={(event) => setPassword(event.target.value)} className="w-full rounded-md border border-outline px-4 py-3 pr-12" placeholder="At least 6 characters"/>
+              <input type={showPassword ? 'text' : 'password'} required value={password} onChange={(event) => setPassword(event.target.value)} className="w-full rounded-md border border-outline px-4 py-3 pr-12" placeholder="At least 6 characters"/>
               <button type="button" onClick={() => setShowPassword((value) => !value)} className="absolute right-3 top-3 text-neutral-500" aria-label={showPassword ? 'Hide password' : 'Show password'}>{showPassword ? <EyeOff size={20}/> : <Eye size={20}/>}</button>
             </div>
           </label>}
           <button type="button" onClick={toggleForgot} className="mt-3 text-sm font-semibold text-primary">{forgot ? 'Back to login' : 'Forgot password?'}</button>
-          <button disabled={loading} className="mt-6 w-full rounded-md bg-primary py-3 font-semibold text-white disabled:opacity-60">{loading ? (forgot ? 'Sending...' : 'Logging in...') : (forgot ? 'Send reset link' : 'Log In')}</button>
+          <button type="submit" disabled={loading} className="mt-6 w-full rounded-md bg-primary py-3 font-semibold text-white disabled:opacity-60">{loading ? (forgot ? 'Sending...' : 'Logging in...') : (forgot ? 'Send reset link' : 'Log In')}</button>
           {!forgot && <p className="mt-5 text-center text-sm text-neutral-600">New here? <Link to="/signup" className="font-semibold text-primary">Create an account</Link></p>}
         </form>
       </section>

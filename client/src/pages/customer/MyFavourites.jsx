@@ -4,6 +4,7 @@ import DealCard from '../../components/DealCard'
 import { mockDeals } from '../../mockData'
 import { getFavouriteIds, setFavouriteIds } from '../../favouriteStore'
 import { apiRequest } from '../../api/client'
+import { isDealExpired, useNow } from '../../utils/expiry'
 
 const isMongoId = (id) => /^[a-f\d]{24}$/i.test(String(id))
 
@@ -11,6 +12,7 @@ export default function MyFavourites() {
   const [favouriteIds, setIds] = useState(() => getFavouriteIds())
   const [favouriteDeals, setFavouriteDeals] = useState(null)
   const [apiError, setApiError] = useState('')
+  const now = useNow(10000)
 
   useEffect(() => {
     apiRequest('/api/customer/favourites')
@@ -51,9 +53,10 @@ export default function MyFavourites() {
       }
     }
   }
-  const favourites = favouriteDeals === null
+  const favourites = (favouriteDeals === null
     ? mockDeals.filter((deal) => favouriteIds.includes(deal.businessId || deal.id))
     : favouriteDeals
+  ).filter((deal) => !isDealExpired(deal, now))
 
   return (
     <div className="min-h-screen">

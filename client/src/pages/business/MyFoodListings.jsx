@@ -4,6 +4,7 @@ import { Edit3, Pause, Play, Plus, Trash2, X } from 'lucide-react'
 import { mockDeals } from '../../mockData'
 import StatusBadge from '../../components/StatusBadge'
 import { apiRequest } from '../../api/client'
+import { formatExpiryDateTime, formatTimeRemaining, isDealExpired, toDateTimeLocalValue, useNow } from '../../utils/expiry'
 
 const isMongoId = (id) => /^[a-f\d]{24}$/i.test(String(id))
 
@@ -11,9 +12,10 @@ export default function MyFoodListings() {
   const [listings, setListings] = useState(mockDeals.map((deal) => ({ ...deal, status: 'active' })))
   const [editing, setEditing] = useState(null)
   const [deleting, setDeleting] = useState(null)
-  const [editForm, setEditForm] = useState({ title: '', originalPrice: '', discountedPrice: '', quantity: '' })
+  const [editForm, setEditForm] = useState({ title: '', originalPrice: '', discountedPrice: '', quantity: '', expiresAt: '' })
   const [editErrors, setEditErrors] = useState({})
   const [apiError, setApiError] = useState('')
+  const now = useNow(10000)
 
   useEffect(() => {
     apiRequest('/api/listings/mine')
@@ -49,6 +51,7 @@ export default function MyFoodListings() {
       originalPrice: listing.originalPrice == null ? '' : String(listing.originalPrice),
       discountedPrice: listing.discountedPrice == null ? '' : String(listing.discountedPrice),
       quantity: listing.quantity == null ? '' : String(listing.quantity),
+      expiresAt: toDateTimeLocalValue(listing.expiresAt) || toDateTimeLocalValue(new Date(Date.now() + 2 * 60 * 60 * 1000)),
     })
   }
 
@@ -63,15 +66,27 @@ export default function MyFoodListings() {
     if (!Number.isFinite(discountedPrice) || discountedPrice <= 0) nextErrors.discountedPrice = 'Selling price must be greater than Rs. 0.'
     else if (Number.isFinite(originalPrice) && originalPrice > 0 && discountedPrice >= originalPrice) nextErrors.discountedPrice = 'Selling price must be less than the original price.'
     if (editForm.quantity.trim() === '' || !Number.isFinite(quantity) || quantity < 0) nextErrors.quantity = 'Quantity must be zero or more.'
+    const expiryDate = editForm.expiresAt ? new Date(editForm.expiresAt) : null
+    if (!expiryDate || Number.isNaN(expiryDate.getTime())) nextErrors.expiresAt = 'Select a valid expiry date and time.'
+    else if (expiryDate <= new Date()) nextErrors.expiresAt = 'Expiry date and time must be in the future.'
     setEditErrors(nextErrors)
     if (Object.keys(nextErrors).length) return
 
     const listingId = getId(editing)
-    const updates = { ...editForm, originalPrice, discountedPrice, quantity }
+    const isoExpiry = expiryDate.toISOString()
+    const updates = {
+      title: editForm.title,
+      originalPrice,
+      discountedPrice,
+      quantity,
+      expiresAt: isoExpiry,
+      pickupDeadline: isoExpiry,
+    }
     setApiError('')
+    let updatedListing = null
     if (isMongoId(listingId)) {
       try {
-        await apiRequest(`/api/listings/${listingId}`, {
+        updatedListing = await apiRequest(`/api/listings/${listingId}`, {
           method: 'PATCH',
           body: JSON.stringify(updates),
         })
@@ -80,7 +95,9 @@ export default function MyFoodListings() {
         return
       }
     }
-    setListings((current) => current.map((item) => getId(item) === listingId ? { ...item, ...updates } : item))
+    setListings((current) => current.map((item) => getId(item) === listingId
+      ? (updatedListing || { ...item, ...updates, pickupDeadline: formatExpiryDateTime(isoExpiry) })
+      : item))
     setEditing(null)
   }
 
@@ -110,20 +127,26 @@ export default function MyFoodListings() {
       </div>
       {apiError && <p role="alert" className="mt-4 rounded-md bg-error-soft p-3 text-sm text-red-800">{apiError}</p>}
       <div className="mt-6 grid gap-4">
-        {listings.map((deal) => (
-          <article key={getId(deal)} className="flex flex-wrap items-center gap-4 rounded-lg border border-outline bg-white p-4">
-            <img src={deal.imageUrl} alt={deal.title} className="h-20 w-24 rounded-md object-cover"/>
-            <div className="min-w-[180px] flex-1">
-              <h2 className="font-headline font-bold">{deal.title}</h2>
-              <p className="text-sm text-neutral-500">{deal.quantity} left · Pickup by {deal.pickupDeadline}</p>
-            </div>
-            <p className="font-headline font-bold text-primary tabular-nums">Rs. {deal.discountedPrice}</p>
-            <StatusBadge status={deal.status}/>
-            <button type="button" onClick={() => startEdit(deal)} className="inline-flex h-10 items-center gap-2 rounded-md border border-outline px-3 text-sm font-semibold" aria-label={`Edit ${deal.title}`}><Edit3 size={16}/>Edit</button>
-            <button type="button" onClick={() => toggle(deal)} className="grid h-10 w-10 place-items-center rounded-md border border-outline" title={deal.status === 'paused' ? 'Resume' : 'Pause'} aria-label={`${deal.status === 'paused' ? 'Resume' : 'Pause'} ${deal.title}`}>{deal.status === 'paused' ? <Play size={18}/> : <Pause size={18}/>}</button>
-            <button type="button" onClick={() => setDeleting(deal)} className="grid h-10 w-10 place-items-center rounded-md border border-error text-error" title="Delete" aria-label={`Delete ${deal.title}`}><Trash2 size={18}/></button>
-          </article>
-        ))}
+        {listings.filter((deal) => !isDealExpired(deal, now)).map((deal) => {
+          const expiryInfo = deal.expiresAt ? formatTimeRemaining(deal.expiresAt, now) : null
+          const expiryDisplay = formatExpiryDateTime(deal.expiresAt) || deal.pickupDeadline
+          return (
+            <article key={getId(deal)} className="flex flex-wrap items-center gap-4 rounded-lg border border-outline bg-white p-4">
+              <img src={deal.imageUrl} alt={deal.title} className="h-20 w-24 rounded-md object-cover"/>
+              <div className="min-w-[180px] flex-1">
+                <h2 className="font-headline font-bold">{deal.title}</h2>
+                <p className="text-sm text-neutral-500">
+                  {deal.quantity} left · {expiryInfo ? <span className={expiryInfo.urgent ? 'font-semibold text-error' : ''}>{expiryInfo.label}</span> : null}{expiryInfo && expiryDisplay ? ' · ' : ''}{expiryDisplay ? `Until ${expiryDisplay}` : ''}
+                </p>
+              </div>
+              <p className="font-headline font-bold text-primary tabular-nums">Rs. {deal.discountedPrice}</p>
+              <StatusBadge status={deal.status}/>
+              <button type="button" onClick={() => startEdit(deal)} className="inline-flex h-10 items-center gap-2 rounded-md border border-outline px-3 text-sm font-semibold" aria-label={`Edit ${deal.title}`}><Edit3 size={16}/>Edit</button>
+              <button type="button" onClick={() => toggle(deal)} className="grid h-10 w-10 place-items-center rounded-md border border-outline" title={deal.status === 'paused' ? 'Resume' : 'Pause'} aria-label={`${deal.status === 'paused' ? 'Resume' : 'Pause'} ${deal.title}`}>{deal.status === 'paused' ? <Play size={18}/> : <Pause size={18}/>}</button>
+              <button type="button" onClick={() => setDeleting(deal)} className="grid h-10 w-10 place-items-center rounded-md border border-error text-error" title="Delete" aria-label={`Delete ${deal.title}`}><Trash2 size={18}/></button>
+            </article>
+          )
+        })}
       </div>
 
       {editing && (
@@ -143,6 +166,21 @@ export default function MyFoodListings() {
                 {editErrors[key] && <span id={`edit-${key}-error`} className="mt-1 block text-sm text-error">{editErrors[key]}</span>}
               </label>
             ))}
+            <label className="mt-4 block text-sm font-semibold">Expiry date &amp; time
+              <input
+                type="datetime-local"
+                min={toDateTimeLocalValue(new Date())}
+                value={editForm.expiresAt}
+                onChange={(event) => {
+                  setEditForm((current) => ({ ...current, expiresAt: event.target.value }))
+                  setEditErrors((current) => ({ ...current, expiresAt: '' }))
+                }}
+                aria-invalid={Boolean(editErrors.expiresAt)}
+                aria-describedby={editErrors.expiresAt ? 'edit-expiresAt-error' : undefined}
+                className={`mt-2 w-full rounded-md border px-4 py-3 ${editErrors.expiresAt ? 'border-error' : 'border-outline'}`}
+              />
+              {editErrors.expiresAt && <span id="edit-expiresAt-error" className="mt-1 block text-sm text-error">{editErrors.expiresAt}</span>}
+            </label>
             <div className="mt-6 flex justify-end gap-3">
               <button type="button" onClick={() => setEditing(null)} className="rounded-md border border-outline px-4 py-2 font-semibold">Cancel</button>
               <button className="rounded-md bg-primary px-4 py-2 font-semibold text-white">Save Changes</button>

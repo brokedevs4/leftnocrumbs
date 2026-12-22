@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { startTransition, useState } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { Bell, Croissant, Menu, ShoppingCart, X } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
@@ -9,6 +9,11 @@ export default function Navbar() {
   const { user, logout } = useAuth()
   const { itemCount } = useCart()
   const navigate = useNavigate()
+  const handleLogout = () => {
+    setOpen(false)
+    navigate('/', { replace: true })
+    startTransition(() => logout())
+  }
   const linkClass = ({ isActive }) => `font-body text-[15px] font-semibold ${isActive ? 'text-primary' : 'text-charcoal hover:text-primary'}`
 
   return (
@@ -30,7 +35,7 @@ export default function Navbar() {
             {user.role === 'customer' && <button onClick={() => navigate('/cart')} className="relative w-10 h-10 grid place-items-center rounded-md border border-outline" aria-label="Cart"><ShoppingCart size={18}/>{itemCount > 0 && <span className="absolute -top-2 -right-2 min-w-5 h-5 px-1 rounded-full bg-primary text-white text-xs grid place-items-center">{itemCount}</span>}</button>}
             {user.role === 'customer' && <div className="flex items-center gap-3 text-sm font-semibold"><Link to="/orders" className="hover:text-primary">Orders</Link><Link to="/favourites" className="hover:text-primary">Favourites</Link><Link to="/profile" className="hover:text-primary">Profile</Link></div>}
             {user.role === 'business' && <Link to="/business/dashboard" className="px-3 py-2 text-sm font-semibold hover:text-primary">Business Portal</Link>}
-            <button onClick={logout} className="px-4 py-2.5 rounded-md border border-outline text-[15px] font-semibold">Log Out</button>
+            <button onClick={handleLogout} className="px-4 py-2.5 rounded-md border border-outline text-[15px] font-semibold">Log Out</button>
           </> : <>
             <button onClick={() => navigate('/login')} className="px-4 py-2.5 rounded-md border border-outline text-[15px] font-semibold">Log In</button>
             <button onClick={() => navigate('/signup')} className="px-4 py-2.5 rounded-md bg-primary text-white text-[15px] font-semibold">Sign Up</button>
@@ -53,7 +58,7 @@ export default function Navbar() {
             <Link onClick={() => setOpen(false)} className="px-3 py-2" to="/business/dashboard">Business Portal</Link>
             <Link onClick={() => setOpen(false)} className="px-3 py-2 flex items-center gap-2" to="/notifications"><Bell size={17}/>Notifications</Link>
           </>}
-          {user ? <button onClick={() => {logout();setOpen(false)}} className="px-3 py-2 text-left">Log Out</button> : <>
+          {user ? <button onClick={handleLogout} className="px-3 py-2 text-left">Log Out</button> : <>
             <Link onClick={() => setOpen(false)} className="px-3 py-2" to="/login">Log In</Link>
             <Link onClick={() => setOpen(false)} className="px-3 py-2" to="/signup">Sign Up</Link>
             <div className="my-1 border-t border-outline"/>
